@@ -136,7 +136,7 @@ select {
   display: none;
 }
 
-.suprematist-canvas-vectors {
+.suprematist-canvas-container {
   display: none;
 }
 
@@ -149,7 +149,10 @@ select {
 }
 
 .functionalist-speaker-grille,
-.functionalist-control-panel {
+.functionalist-control-panel,
+.skeuomorphic-meter-panel,
+.brushed-metal-canvas,
+.aqua-liquid-canvas {
   display: none;
 }
 
@@ -538,14 +541,20 @@ html[data-theme="suprematism"] body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Background floating non-objective geometric composition */
-html[data-theme="suprematism"] .suprematist-canvas-vectors {
+/* Background floating non-objective geometric composition (HTML5 Canvas Engine) */
+html[data-theme="suprematism"] .suprematist-canvas-container {
   display: block;
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+}
+
+html[data-theme="suprematism"] .suprematist-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* The Black Square — High Corner Anchor (0,10 Petrograd 'Krasny Ugol') */
@@ -568,148 +577,6 @@ html[data-theme="suprematism"] .sup-corner-square:hover {
   box-shadow: 8px 8px 0 var(--sup-blue);
 }
 
-html[data-theme="suprematism"] .sup-vec-beam {
-  position: absolute;
-  top: -100px;
-  right: -60px;
-  width: 100px;
-  height: 950px;
-  background: var(--sup-ink);
-  transform: rotate(24deg);
-  opacity: 0.88;
-  will-change: transform;
-}
-
-html[data-theme="suprematism"] .sup-vec-red-bar {
-  position: absolute;
-  top: 260px;
-  right: 100px;
-  width: 420px;
-  height: 26px;
-  background: var(--sup-red);
-  transform: rotate(-18deg);
-  opacity: 0.95;
-  will-change: transform;
-}
-
-html[data-theme="suprematism"] .sup-vec-yellow-wedge {
-  position: absolute;
-  top: 580px;
-  right: 25px;
-  width: 75px;
-  height: 200px;
-  background: var(--sup-yellow);
-  transform: rotate(14deg);
-  will-change: transform;
-}
-
-html[data-theme="suprematism"] .sup-vec-blue-rect {
-  position: absolute;
-  top: 180px;
-  left: -40px;
-  width: 190px;
-  height: 48px;
-  background: var(--sup-blue);
-  transform: rotate(-8deg);
-  opacity: 0.9;
-  will-change: transform;
-}
-
-html[data-theme="suprematism"] .sup-vec-red-circle {
-  position: absolute;
-  top: 600px;
-  left: 4vw;
-  width: 76px;
-  height: 76px;
-  background: var(--sup-red);
-  border-radius: 50%;
-  opacity: 0.95;
-  will-change: transform;
-}
-
-html[data-theme="suprematism"] .sup-vec-cross {
-  position: absolute;
-  top: 1150px;
-  right: 6vw;
-  width: 140px;
-  height: 18px;
-  background: var(--sup-ink);
-  transform: rotate(32deg);
-  opacity: 0.9;
-  will-change: transform;
-}
-
-html[data-theme="suprematism"] .sup-vec-cross::after {
-  content: "";
-  position: absolute;
-  top: -42px;
-  left: 55px;
-  width: 18px;
-  height: 102px;
-  background: var(--sup-red);
-}
-
-@media (max-width: 768px) {
-  html[data-theme="suprematism"] .sup-vec-beam,
-  html[data-theme="suprematism"] .sup-vec-cross {
-    display: none;
-  }
-}
-
-/* Native CSS Scroll-Driven Parallax Drift */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    html[data-theme="suprematism"] .sup-vec-beam {
-      animation: driftBeam linear both;
-      animation-timeline: scroll(root);
-    }
-    html[data-theme="suprematism"] .sup-vec-red-bar {
-      animation: driftRedBar linear both;
-      animation-timeline: scroll(root);
-    }
-    html[data-theme="suprematism"] .sup-vec-yellow-wedge {
-      animation: driftYellowWedge linear both;
-      animation-timeline: scroll(root);
-    }
-    html[data-theme="suprematism"] .sup-vec-blue-rect {
-      animation: driftBlueRect linear both;
-      animation-timeline: scroll(root);
-    }
-    html[data-theme="suprematism"] .sup-vec-red-circle {
-      animation: driftRedCircle linear both;
-      animation-timeline: scroll(root);
-    }
-    html[data-theme="suprematism"] .sup-vec-cross {
-      animation: driftCross linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-}
-
-@keyframes driftBeam {
-  from { transform: translateY(0px) rotate(24deg); }
-  to { transform: translateY(220px) rotate(24deg); }
-}
-@keyframes driftRedBar {
-  from { transform: translateY(0px) rotate(-18deg); }
-  to { transform: translateY(-160px) rotate(-18deg); }
-}
-@keyframes driftYellowWedge {
-  from { transform: translateY(0px) rotate(14deg); }
-  to { transform: translateY(300px) rotate(14deg); }
-}
-@keyframes driftBlueRect {
-  from { transform: translateY(0px) rotate(-8deg); }
-  to { transform: translateY(-180px) rotate(-8deg); }
-}
-@keyframes driftRedCircle {
-  from { transform: translateY(0px); }
-  to { transform: translateY(140px); }
-}
-@keyframes driftCross {
-  from { transform: translateY(0px) rotate(32deg); }
-  to { transform: translateY(-180px) rotate(32deg); }
-}
 
 /* Header & Identity */
 html[data-theme="suprematism"] header {
@@ -1127,18 +994,39 @@ html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) main-container {
   padding: 0;
 }
 
-/* Window Chrome Titlebar */
+/* Window Chrome Titlebar with Dynamic Anisotropic Brushed Metal Canvas */
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .aqua-liquid-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+}
+
 html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .aqua-window-chrome {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #ededed 0%, #cacaca 100%);
+  position: relative;
+  overflow: hidden;
   border-bottom: 1px solid #999999;
   padding: 0.85rem 1.25rem;
   box-shadow: inset 0 1px 0 #ffffff;
 }
 
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .brushed-metal-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .window-title {
+  position: relative;
+  z-index: 1;
   font-size: 0.85rem;
   font-weight: 700;
   color: #3b3d42;
@@ -1241,7 +1129,48 @@ html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) address {
   color: #ffd8b3;
   letter-spacing: 0.05em;
   opacity: 0.9;
-  text-shadow: 0 -1px 0 rgba(0,0,0,0.8);
+/* Tactile Analog VU Meter Panel (Inset Dark Bezel in Leather Header) */
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .skeuomorphic-meter-panel {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.25rem;
+  background: #181410;
+  border: 2px solid #0f0c08;
+  border-radius: 9px;
+  padding: 8px 10px 6px;
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .skeuomorphic-meter-panel:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.9),
+    0 0 12px rgba(245, 201, 107, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .skeuomorphic-vu-canvas {
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 0 12px rgba(224, 170, 56, 0.25);
+}
+
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .skeuomorphic-meter-label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #dfaa38;
+  letter-spacing: 0.14em;
+  margin-top: 5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
 /* Theme Selector Widget — Brushed Metal Segment Pill */

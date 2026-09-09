@@ -4,6 +4,11 @@
  * and Functionalist Style mechanical microswitch audio & hardware switch interactions.
  */
 
+import { initSuprematistCanvas } from './suprematism-canvas.js';
+import { initSkeuomorphicVuMeter, pulseVuMeter } from './skeuomorphic-vu-meter.js';
+import { initBrushedMetalCanvas } from './brushed-metal-canvas.js';
+import { initAquaLiquidCanvas } from './aqua-liquid-canvas.js';
+
 // Migrate legacy 'rams' and 'aqua' theme keys and apply saved theme
 let initialTheme = localStorage.getItem('theme') || 'brutalist';
 if (initialTheme === 'rams') {
@@ -36,59 +41,19 @@ export function initTheme() {
       const newTheme = e.target.value;
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
+      initSuprematistCanvas();
+      initSkeuomorphicVuMeter();
+      initBrushedMetalCanvas();
+      initAquaLiquidCanvas();
     });
   }
 }
 
 /**
- * Malevich Kinetic Parallax Engine (Differential Vector Motion)
+ * Malevich Kinetic Parallax Engine (HTML5 Canvas Engine)
  */
-export function initParallax() {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
-
-  let ticking = false;
-  function updateParallax() {
-    if (document.documentElement.getAttribute('data-theme') === 'suprematism') {
-      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      const beam = document.querySelector('.sup-vec-beam');
-      const redBar = document.querySelector('.sup-vec-red-bar');
-      const yellowWedge = document.querySelector('.sup-vec-yellow-wedge');
-      const blueRect = document.querySelector('.sup-vec-blue-rect');
-      const redCircle = document.querySelector('.sup-vec-red-circle');
-      const cross = document.querySelector('.sup-vec-cross');
-
-      if (beam) beam.style.transform = `translate3d(0, ${scrollY * 0.18}px, 0) rotate(24deg)`;
-      if (redBar) redBar.style.transform = `translate3d(0, ${scrollY * -0.12}px, 0) rotate(-18deg)`;
-      if (yellowWedge) yellowWedge.style.transform = `translate3d(0, ${scrollY * 0.28}px, 0) rotate(14deg)`;
-      if (blueRect) blueRect.style.transform = `translate3d(0, ${scrollY * -0.2}px, 0) rotate(-8deg)`;
-      if (redCircle) redCircle.style.transform = `translate3d(0, ${scrollY * 0.1}px, 0)`;
-      if (cross) cross.style.transform = `translate3d(0, ${scrollY * -0.15}px, 0) rotate(32deg)`;
-    }
-    ticking = false;
-  }
-
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateParallax);
-      }
-    },
-    { passive: true }
-  );
-
-  // Update when theme changes
-  const themeSelect = document.getElementById('theme');
-  if (themeSelect) {
-    themeSelect.addEventListener('change', () => {
-      requestAnimationFrame(updateParallax);
-    });
-  }
-
-  updateParallax();
-}
+export const initParallax = initSuprematistCanvas;
+export { initSuprematistCanvas };
 
 /**
  * Skeuomorphic Web Audio Plink FX
@@ -116,7 +81,10 @@ export function initSkeuomorphicAudio() {
       gain.connect(audioCtx.destination);
       osc.start();
       osc.stop(audioCtx.currentTime + 0.12);
-    } catch (e) {}
+      pulseVuMeter(1.8);
+    } catch (e) {
+      pulseVuMeter(1.5);
+    }
   }
 
   document.addEventListener('click', (e) => {
@@ -127,6 +95,7 @@ export function initSkeuomorphicAudio() {
   });
 }
 export const initAquaAudio = initSkeuomorphicAudio;
+export { initSkeuomorphicVuMeter, pulseVuMeter };
 
 /**
  * Functionalist Style Mechanical Microswitch Audio & Hardware Switch
@@ -195,16 +164,18 @@ export function initFunctionalistSwitch() {
 }
 
 // Initialize all features once the DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-    initParallax();
-    initAquaAudio();
-    initFunctionalistSwitch();
-  });
-} else {
+function bootstrap() {
   initTheme();
   initParallax();
+  initSkeuomorphicVuMeter();
+  initBrushedMetalCanvas();
+  initAquaLiquidCanvas();
   initAquaAudio();
   initFunctionalistSwitch();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
 }
