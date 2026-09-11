@@ -8,6 +8,7 @@ import { initSuprematistCanvas } from './suprematism-canvas.js';
 import { initSkeuomorphicVuMeter, pulseVuMeter } from './skeuomorphic-vu-meter.js';
 import { initBrushedMetalCanvas } from './brushed-metal-canvas.js';
 import { initAquaLiquidCanvas } from './aqua-liquid-canvas.js';
+import { logger } from './logger.js';
 
 // Migrate legacy 'rams' and 'aqua' theme keys and apply saved theme
 let initialTheme = localStorage.getItem('theme') || 'brutalist';
@@ -20,6 +21,7 @@ if (initialTheme === 'aqua' || initialTheme === 'skeuemorphic') {
   localStorage.setItem('theme', 'skeuomorphic');
 }
 document.documentElement.setAttribute('data-theme', initialTheme);
+logger.info('Portfolio site loaded', { theme: initialTheme });
 
 /**
  * Initializes theme selector dropdown and synchronization with localStorage
@@ -39,6 +41,7 @@ export function initTheme() {
     themeSelect.value = currentTheme;
     themeSelect.addEventListener('change', (e) => {
       const newTheme = e.target.value;
+      logger.info('Theme switched', { from: currentTheme, to: newTheme });
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
       initSuprematistCanvas();
