@@ -10,15 +10,21 @@ import { initBrushedMetalCanvas } from './brushed-metal-canvas.js';
 import { initAquaLiquidCanvas } from './aqua-liquid-canvas.js';
 import { logger } from './logger.js';
 
-// Migrate legacy 'rams' and 'aqua' theme keys and apply saved theme
-let initialTheme = localStorage.getItem('theme') || 'brutalist';
-if (initialTheme === 'rams') {
-  initialTheme = 'functionalist';
-  localStorage.setItem('theme', 'functionalist');
+// Valid themes and fallback resolution
+export const VALID_THEMES = ['brutalist', 'supergraphics', 'suprematism', 'skeuomorphic', 'functionalist'];
+
+export function resolveTheme(themeKey) {
+  if (themeKey === 'rams') return 'functionalist';
+  if (themeKey === 'aqua' || themeKey === 'skeuemorphic') return 'skeuomorphic';
+  if (VALID_THEMES.includes(themeKey)) return themeKey;
+  return 'brutalist';
 }
-if (initialTheme === 'aqua' || initialTheme === 'skeuemorphic') {
-  initialTheme = 'skeuomorphic';
-  localStorage.setItem('theme', 'skeuomorphic');
+
+// Migrate legacy theme keys and apply saved theme immediately
+const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
+let initialTheme = resolveTheme(storedTheme);
+if (storedTheme === 'rams' || storedTheme === 'aqua' || storedTheme === 'skeuemorphic') {
+  localStorage.setItem('theme', initialTheme);
 }
 document.documentElement.setAttribute('data-theme', initialTheme);
 logger.info('Portfolio site loaded', { theme: initialTheme });
@@ -29,19 +35,12 @@ logger.info('Portfolio site loaded', { theme: initialTheme });
 export function initTheme() {
   const themeSelect = document.getElementById('theme');
   if (themeSelect) {
-    let currentTheme = localStorage.getItem('theme') || 'brutalist';
-    if (currentTheme === 'rams') {
-      currentTheme = 'functionalist';
-      localStorage.setItem('theme', 'functionalist');
-    }
-    if (currentTheme === 'aqua' || currentTheme === 'skeuemorphic') {
-      currentTheme = 'skeuomorphic';
-      localStorage.setItem('theme', 'skeuomorphic');
-    }
+    let currentTheme = resolveTheme(localStorage.getItem('theme'));
     themeSelect.value = currentTheme;
     themeSelect.addEventListener('change', (e) => {
-      const newTheme = e.target.value;
+      const newTheme = resolveTheme(e.target.value);
       logger.info('Theme switched', { from: currentTheme, to: newTheme });
+      currentTheme = newTheme;
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
       initSuprematistCanvas();
