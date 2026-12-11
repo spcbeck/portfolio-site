@@ -32,6 +32,11 @@ code, pre {
 }
 a { color: var(--ink); text-decoration: none; }
 a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
 .layout {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
@@ -152,6 +157,20 @@ a:hover { text-decoration: underline; }
   padding-bottom: 6px;
   margin: 36px 0 18px;
 }
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
 .servers {
   display: flex;
   flex-wrap: wrap;
@@ -181,10 +200,14 @@ a:hover { text-decoration: underline; }
 .m-post { background: var(--red); }
 .m-patch, .m-put { background: var(--yellow); color: var(--ink); }
 .m-delete { background: var(--ink); color: #ffffff; }
-.card {
+.card, .schema-card {
   border: 2px solid var(--border);
   margin-bottom: 20px;
   background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
 }
 .card-head {
   display: flex;
@@ -205,6 +228,15 @@ a:hover { text-decoration: underline; }
   text-transform: uppercase;
   letter-spacing: 0.07em;
   margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
 }
 table {
   width: 100%;
@@ -240,13 +272,14 @@ summary {
   list-style: none;
 }
 summary::-webkit-details-marker { display: none; }
-details[open] summary { border-bottom: 1px solid var(--border); }
+details[open] > summary { border-bottom: 1px solid var(--border); }
 pre {
   margin: 0;
   padding: 12px;
   overflow-x: auto;
   background: #fafafa;
   line-height: 1.45;
+  border: 1px solid var(--grid);
 }
 .status-tag {
   display: inline-block;
@@ -283,7 +316,7 @@ pre {
 <div class="meta-line">v0.1.0 &middot; JSON:API v1.1</div>
 <a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
 <div class="nav-group">
-<div class="nav-title">Endpoints</div>
+<div class="nav-title"><a href="#tag-catalog">Catalog</a></div>
 <ul class="nav-list">
 <li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/artists</span></a></li>
 <li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/artists/{id}</span></a></li>
@@ -295,6 +328,11 @@ pre {
 <li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/genres/{id}</span></a></li>
 <li><a class="nav-item" href="#op-8"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/media-types</span></a></li>
 <li><a class="nav-item" href="#op-9"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/media-types/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-playlists">Playlists</a></div>
+<ul class="nav-list">
 <li><a class="nav-item" href="#op-10"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/playlists</span></a></li>
 <li><a class="nav-item" href="#op-11"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/playlists/{id}</span></a></li>
 <li><a class="nav-item" href="#op-12"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/api/playlists</span></a></li>
@@ -308,7 +346,7 @@ pre {
 </ul>
 </div>
 <div class="nav-group">
-<div class="nav-title">Resources</div>
+<div class="nav-title"><a href="#resources">Resources</a></div>
 <ul class="nav-list">
 <li><a class="nav-item" href="#res-artists"><code>artists</code></a></li>
 <li><a class="nav-item" href="#res-albums"><code>albums</code></a></li>
@@ -316,6 +354,32 @@ pre {
 <li><a class="nav-item" href="#res-media-types"><code>media-types</code></a></li>
 <li><a class="nav-item" href="#res-tracks"><code>tracks</code></a></li>
 <li><a class="nav-item" href="#res-playlists"><code>playlists</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-JsonApiObject"><code>JsonApiObject</code></a></li>
+<li><a class="nav-item" href="#schema-LinkObject"><code>LinkObject</code></a></li>
+<li><a class="nav-item" href="#schema-Link"><code>Link</code></a></li>
+<li><a class="nav-item" href="#schema-Links"><code>Links</code></a></li>
+<li><a class="nav-item" href="#schema-PaginationLinks"><code>PaginationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ResourceIdentifier"><code>ResourceIdentifier</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorSource"><code>ErrorSource</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorObject"><code>ErrorObject</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorDocument"><code>ErrorDocument</code></a></li>
+<li><a class="nav-item" href="#schema-ArtistDocument"><code>ArtistDocument</code></a></li>
+<li><a class="nav-item" href="#schema-ArtistCollectionDocument"><code>ArtistCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-AlbumDocument"><code>AlbumDocument</code></a></li>
+<li><a class="nav-item" href="#schema-AlbumCollectionDocument"><code>AlbumCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-GenreDocument"><code>GenreDocument</code></a></li>
+<li><a class="nav-item" href="#schema-GenreCollectionDocument"><code>GenreCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-MediaTypeDocument"><code>MediaTypeDocument</code></a></li>
+<li><a class="nav-item" href="#schema-MediaTypeCollectionDocument"><code>MediaTypeCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-TrackDocument"><code>TrackDocument</code></a></li>
+<li><a class="nav-item" href="#schema-TrackCollectionDocument"><code>TrackCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-PlaylistDocument"><code>PlaylistDocument</code></a></li>
+<li><a class="nav-item" href="#schema-PlaylistCollectionDocument"><code>PlaylistCollectionDocument</code></a></li>
 </ul>
 </div>
 </aside>
@@ -330,7 +394,8 @@ pre {
 <div class="server-chip"><code>http://localhost:3000</code></div>
 </div>
 </section>
-<h3 class="section-heading">Endpoints</h3>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-catalog">Catalog</h4>
 <article class="card" id="op-0">
 <div class="card-head">
 <span class="badge m-get">GET</span>
@@ -352,26 +417,89 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;artists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;AC/DC&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;albums&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;albums&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;albums&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;artist&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;artists&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
       }
     },
     &quot;included&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -382,12 +510,48 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-1">
@@ -406,16 +570,74 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;artists&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;AC/DC&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;albums&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;albums&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;albums&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;artist&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;artists&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;anyOf&quot;: [
         {
-          &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
         },
         {
           &quot;type&quot;: &quot;null&quot;
@@ -425,11 +647,11 @@ pre {
     &quot;included&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -440,15 +662,68 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-2">
@@ -474,16 +749,113 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;albums&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;artist&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;artists&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;artists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;AC/DC&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;albums&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;albums&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;For Those About To Rock (We Salute You)&quot;,
+        &quot;composer&quot;: &quot;Angus Young, Malcolm Young, Brian Johnson&quot;,
+        &quot;milliseconds&quot;: 343719,
+        &quot;bytes&quot;: 11170334,
+        &quot;unit_price&quot;: 0.99
+      },
+      &quot;relationships&quot;: {
+        &quot;album&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;albums&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;genre&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;genres&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;media-type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media-types&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
       }
     },
     &quot;included&quot;: {
@@ -491,16 +863,16 @@ pre {
       &quot;items&quot;: {
         &quot;oneOf&quot;: [
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
           }
         ]
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -511,12 +883,48 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-3">
@@ -535,16 +943,108 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;albums&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;artist&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;artists&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        }
+      },
+      &quot;tracks&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;tracks&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;artists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;AC/DC&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;albums&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;albums&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;For Those About To Rock (We Salute You)&quot;,
+        &quot;composer&quot;: &quot;Angus Young, Malcolm Young, Brian Johnson&quot;,
+        &quot;milliseconds&quot;: 343719,
+        &quot;bytes&quot;: 11170334,
+        &quot;unit_price&quot;: 0.99
+      },
+      &quot;relationships&quot;: {
+        &quot;album&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;albums&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;genre&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;genres&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;media-type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media-types&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;anyOf&quot;: [
         {
-          &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
         },
         {
           &quot;type&quot;: &quot;null&quot;
@@ -556,16 +1056,16 @@ pre {
       &quot;items&quot;: {
         &quot;oneOf&quot;: [
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
           }
         ]
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -576,15 +1076,68 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-4">
@@ -614,16 +1167,133 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;For Those About To Rock (We Salute You)&quot;,
+        &quot;composer&quot;: &quot;Angus Young, Malcolm Young, Brian Johnson&quot;,
+        &quot;milliseconds&quot;: 343719,
+        &quot;bytes&quot;: 11170334,
+        &quot;unit_price&quot;: 0.99
+      },
+      &quot;relationships&quot;: {
+        &quot;album&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;albums&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;genre&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;genres&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;media-type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media-types&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;albums&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;artist&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;artists&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;artists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;AC/DC&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;albums&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;albums&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;genres&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Rock&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;media-types&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;MPEG audio file&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
       }
     },
     &quot;included&quot;: {
@@ -631,22 +1301,22 @@ pre {
       &quot;items&quot;: {
         &quot;oneOf&quot;: [
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genres">#/components/schemas/GenreResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-media-types">#/components/schemas/MediaTypeResource</a>&quot;
           }
         ]
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -657,12 +1327,48 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-5">
@@ -681,16 +1387,128 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;tracks&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;For Those About To Rock (We Salute You)&quot;,
+      &quot;composer&quot;: &quot;Angus Young, Malcolm Young, Brian Johnson&quot;,
+      &quot;milliseconds&quot;: 343719,
+      &quot;bytes&quot;: 11170334,
+      &quot;unit_price&quot;: 0.99
+    },
+    &quot;relationships&quot;: {
+      &quot;album&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;albums&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        }
+      },
+      &quot;genre&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;genres&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        }
+      },
+      &quot;media-type&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;media-types&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;albums&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;artist&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;artists&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;artists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;AC/DC&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;albums&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;albums&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;genres&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Rock&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;media-types&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;MPEG audio file&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;anyOf&quot;: [
         {
-          &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
         },
         {
           &quot;type&quot;: &quot;null&quot;
@@ -702,22 +1520,22 @@ pre {
       &quot;items&quot;: {
         &quot;oneOf&quot;: [
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genres">#/components/schemas/GenreResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-media-types">#/components/schemas/MediaTypeResource</a>&quot;
           }
         ]
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -728,15 +1546,68 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-6">
@@ -758,20 +1629,45 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;genres&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Rock&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genres">#/components/schemas/GenreResource</a>&quot;
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -782,12 +1678,48 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-7">
@@ -805,15 +1737,71 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/GenreDocument&quot;
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;genres&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Rock&quot;
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenreDocument">#/components/schemas/GenreDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-8">
@@ -834,20 +1822,45 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;media-types&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;MPEG audio file&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-media-types">#/components/schemas/MediaTypeResource</a>&quot;
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -858,12 +1871,48 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-9">
@@ -881,17 +1930,74 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeDocument&quot;
-}</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
-}</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;media-types&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;MPEG audio file&quot;
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-MediaTypeDocument">#/components/schemas/MediaTypeDocument</a>&quot;
 }</pre></details>
 </div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
 </article>
+<h4 class="tag-heading" id="tag-playlists">Playlists</h4>
 <article class="card" id="op-10">
 <div class="card-head">
 <span class="badge m-get">GET</span>
@@ -916,16 +2022,146 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;playlists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Music&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;For Those About To Rock (We Salute You)&quot;,
+        &quot;composer&quot;: &quot;Angus Young, Malcolm Young, Brian Johnson&quot;,
+        &quot;milliseconds&quot;: 343719,
+        &quot;bytes&quot;: 11170334,
+        &quot;unit_price&quot;: 0.99
+      },
+      &quot;relationships&quot;: {
+        &quot;album&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;albums&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;genre&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;genres&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;media-type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media-types&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;albums&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;artist&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;artists&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;artists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;AC/DC&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;albums&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;albums&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;genres&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Rock&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/PlaylistResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-playlists">#/components/schemas/PlaylistResource</a>&quot;
       }
     },
     &quot;included&quot;: {
@@ -933,22 +2169,22 @@ pre {
       &quot;items&quot;: {
         &quot;oneOf&quot;: [
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genres">#/components/schemas/GenreResource</a>&quot;
           }
         ]
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -959,12 +2195,48 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-11">
@@ -983,16 +2255,141 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;playlists&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Music&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;tracks&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;tracks&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;For Those About To Rock (We Salute You)&quot;,
+        &quot;composer&quot;: &quot;Angus Young, Malcolm Young, Brian Johnson&quot;,
+        &quot;milliseconds&quot;: 343719,
+        &quot;bytes&quot;: 11170334,
+        &quot;unit_price&quot;: 0.99
+      },
+      &quot;relationships&quot;: {
+        &quot;album&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;albums&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;genre&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;genres&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;media-type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media-types&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;albums&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;artist&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;artists&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;artists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;AC/DC&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;albums&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;albums&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;genres&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Rock&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;anyOf&quot;: [
         {
-          &quot;$ref&quot;: &quot;#/components/schemas/PlaylistResource&quot;
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-playlists">#/components/schemas/PlaylistResource</a>&quot;
         },
         {
           &quot;type&quot;: &quot;null&quot;
@@ -1004,22 +2401,22 @@ pre {
       &quot;items&quot;: {
         &quot;oneOf&quot;: [
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genres">#/components/schemas/GenreResource</a>&quot;
           }
         ]
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -1030,15 +2427,68 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-12">
@@ -1049,7 +2499,30 @@ pre {
 </div>
 <div class="card-body">
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
-<details><summary>Payload Schema</summary><pre>{
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;playlists&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;tracks&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;tracks&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;data&quot;: {
@@ -1096,7 +2569,7 @@ pre {
                   }
                 },
                 &quot;links&quot;: {
-                  &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+                  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
                 },
                 &quot;meta&quot;: {
                   &quot;type&quot;: &quot;object&quot;,
@@ -1118,19 +2591,110 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+</div>
+</details>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">201</span>Created</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/PlaylistDocument&quot;
+<details><summary><span class="status-tag">201</span>Created</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;playlists&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Music&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;tracks&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;tracks&quot;,
+            &quot;id&quot;: {}
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PlaylistDocument">#/components/schemas/PlaylistDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;415&quot;,
+      &quot;code&quot;: &quot;unsupported_media_type&quot;,
+      &quot;title&quot;: &quot;Unsupported Media Type&quot;,
+      &quot;detail&quot;: &quot;Content-Type must be application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;422&quot;,
+      &quot;code&quot;: &quot;validation_failed&quot;,
+      &quot;title&quot;: &quot;Validation Failed&quot;,
+      &quot;detail&quot;: &quot;Attribute failed validation.&quot;,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;/data/attributes/name&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-13">
@@ -1148,7 +2712,31 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
-<details><summary>Payload Schema</summary><pre>{
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;playlists&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;tracks&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;tracks&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;data&quot;: {
@@ -1198,7 +2786,7 @@ pre {
                   }
                 },
                 &quot;links&quot;: {
-                  &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+                  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
                 },
                 &quot;meta&quot;: {
                   &quot;type&quot;: &quot;object&quot;,
@@ -1220,22 +2808,130 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+</div>
+</details>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/PlaylistDocument&quot;
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;playlists&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Music&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;tracks&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;tracks&quot;,
+            &quot;id&quot;: {}
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PlaylistDocument">#/components/schemas/PlaylistDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;415&quot;,
+      &quot;code&quot;: &quot;unsupported_media_type&quot;,
+      &quot;title&quot;: &quot;Unsupported Media Type&quot;,
+      &quot;detail&quot;: &quot;Content-Type must be application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;422&quot;,
+      &quot;code&quot;: &quot;validation_failed&quot;,
+      &quot;title&quot;: &quot;Validation Failed&quot;,
+      &quot;detail&quot;: &quot;Attribute failed validation.&quot;,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;/data/attributes/name&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-14">
@@ -1254,12 +2950,46 @@ pre {
 </table>
 <div class="sublabel">Responses</div>
 <div style="padding:6px 0"><span class="status-tag">204</span>No Content</div>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-15">
@@ -1290,16 +3020,133 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;For Those About To Rock (We Salute You)&quot;,
+        &quot;composer&quot;: &quot;Angus Young, Malcolm Young, Brian Johnson&quot;,
+        &quot;milliseconds&quot;: 343719,
+        &quot;bytes&quot;: 11170334,
+        &quot;unit_price&quot;: 0.99
+      },
+      &quot;relationships&quot;: {
+        &quot;album&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;albums&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;genre&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;genres&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;media-type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media-types&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;included&quot;: [
+    {
+      &quot;type&quot;: &quot;albums&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;For Those About To Rock We Salute You&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;artist&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;artists&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;tracks&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;tracks&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;artists&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;AC/DC&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;albums&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;albums&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;genres&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Rock&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;media-types&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;MPEG audio file&quot;
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
       &quot;items&quot;: {
-        &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
       }
     },
     &quot;included&quot;: {
@@ -1307,22 +3154,22 @@ pre {
       &quot;items&quot;: {
         &quot;oneOf&quot;: [
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genres">#/components/schemas/GenreResource</a>&quot;
           },
           {
-            &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeResource&quot;
+            &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-media-types">#/components/schemas/MediaTypeResource</a>&quot;
           }
         ]
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -1333,15 +3180,68 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-16">
@@ -1359,11 +3259,27 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
@@ -1385,7 +3301,7 @@ pre {
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -1396,12 +3312,48 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;406&quot;,
+      &quot;code&quot;: &quot;not_acceptable&quot;,
+      &quot;title&quot;: &quot;Not Acceptable&quot;,
+      &quot;detail&quot;: &quot;Accept header rejects application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-17">
@@ -1419,11 +3371,27 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
-<details><summary>Payload Schema</summary><pre>{
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
@@ -1445,7 +3413,7 @@ pre {
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -1456,12 +3424,30 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+</div>
+</details>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
@@ -1483,7 +3469,7 @@ pre {
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -1494,18 +3480,91 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;415&quot;,
+      &quot;code&quot;: &quot;unsupported_media_type&quot;,
+      &quot;title&quot;: &quot;Unsupported Media Type&quot;,
+      &quot;detail&quot;: &quot;Content-Type must be application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;422&quot;,
+      &quot;code&quot;: &quot;validation_failed&quot;,
+      &quot;title&quot;: &quot;Validation Failed&quot;,
+      &quot;detail&quot;: &quot;Attribute failed validation.&quot;,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;/data/attributes/name&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-18">
@@ -1523,11 +3582,27 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
-<details><summary>Payload Schema</summary><pre>{
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
@@ -1549,7 +3624,7 @@ pre {
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -1560,12 +3635,30 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+</div>
+</details>
 <div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
@@ -1587,7 +3680,7 @@ pre {
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -1598,18 +3691,91 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;415&quot;,
+      &quot;code&quot;: &quot;unsupported_media_type&quot;,
+      &quot;title&quot;: &quot;Unsupported Media Type&quot;,
+      &quot;detail&quot;: &quot;Content-Type must be application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
-<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+</div>
+</details>
+<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;422&quot;,
+      &quot;code&quot;: &quot;validation_failed&quot;,
+      &quot;title&quot;: &quot;Validation Failed&quot;,
+      &quot;detail&quot;: &quot;Attribute failed validation.&quot;,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;/data/attributes/name&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
 }</pre></details>
+</div>
+</details>
 </div>
 </article>
 <article class="card" id="op-19">
@@ -1627,11 +3793,27 @@ pre {
 </tbody>
 </table>
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
-<details><summary>Payload Schema</summary><pre>{
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;properties&quot;: {
     &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
     },
     &quot;data&quot;: {
       &quot;type&quot;: &quot;array&quot;,
@@ -1653,7 +3835,7 @@ pre {
       }
     },
     &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
     },
     &quot;meta&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -1663,57 +3845,128 @@ pre {
   &quot;required&quot;: [
     &quot;data&quot;
   ]
-}</pre></details>
-<div class="sublabel">Responses</div>
-<details><summary><span class="status-tag">200</span>OK</summary><pre>{
-  &quot;type&quot;: &quot;object&quot;,
-  &quot;properties&quot;: {
-    &quot;jsonapi&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
-    },
-    &quot;data&quot;: {
-      &quot;type&quot;: &quot;array&quot;,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;object&quot;,
-        &quot;properties&quot;: {
-          &quot;type&quot;: {
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;const&quot;: &quot;tracks&quot;
-          },
-          &quot;id&quot;: {
-            &quot;type&quot;: &quot;string&quot;
-          }
-        },
-        &quot;required&quot;: [
-          &quot;type&quot;,
-          &quot;id&quot;
-        ]
-      }
-    },
-    &quot;links&quot;: {
-      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
-    },
-    &quot;meta&quot;: {
-      &quot;type&quot;: &quot;object&quot;,
-      &quot;additionalProperties&quot;: true
-    }
-  },
-  &quot;required&quot;: [
-    &quot;data&quot;
-  ]
-}</pre></details>
-<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
-}</pre></details>
-<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
-}</pre></details>
-<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
-  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
 }</pre></details>
 </div>
+</details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;tracks&quot;,
+      &quot;id&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;tracks&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;id&quot;
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;415&quot;,
+      &quot;code&quot;: &quot;unsupported_media_type&quot;,
+      &quot;title&quot;: &quot;Unsupported Media Type&quot;,
+      &quot;detail&quot;: &quot;Content-Type must be application/vnd.api+json.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
 </article>
-<h3 class="section-heading">Resources</h3>
+<h3 class="section-heading" id="resources">Resources</h3>
 <article class="card" id="res-artists">
 <div class="card-head"><code class="op-path">artists</code><span class="op-summary">Schema: <code>ArtistResource</code></span></div>
 <div class="card-body">
@@ -1729,7 +3982,7 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>albums</code></td><td>to-many</td><td><code>albums</code></td><td>Albums released by this artist.</td></tr>
+<tr><td><code>albums</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-albums">albums</a></code></td><td>Albums released by this artist.</td></tr>
 </tbody>
 </table>
 </div>
@@ -1749,8 +4002,8 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>artist</code></td><td>to-one</td><td><code>artists</code></td><td>Primary artist who released the album.</td></tr>
-<tr><td><code>tracks</code></td><td>to-many</td><td><code>tracks</code></td><td>Tracks included on this album.</td></tr>
+<tr><td><code>artist</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-artists">artists</a></code></td><td>Primary artist who released the album.</td></tr>
+<tr><td><code>tracks</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-tracks">tracks</a></code></td><td>Tracks included on this album.</td></tr>
 </tbody>
 </table>
 </div>
@@ -1800,9 +4053,9 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>album</code></td><td>to-one</td><td><code>albums</code></td><td>Album containing this track.<br><span class="meta-note">nullable</span></td></tr>
-<tr><td><code>genre</code></td><td>to-one</td><td><code>genres</code></td><td>Musical genre assigned to this track.<br><span class="meta-note">nullable</span></td></tr>
-<tr><td><code>media-type</code></td><td>to-one</td><td><code>media-types</code></td><td>Encoding format of this audio file.</td></tr>
+<tr><td><code>album</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-albums">albums</a></code></td><td>Album containing this track.<br><span class="meta-note">nullable</span></td></tr>
+<tr><td><code>genre</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-genres">genres</a></code></td><td>Musical genre assigned to this track.<br><span class="meta-note">nullable</span></td></tr>
+<tr><td><code>media-type</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-media-types">media-types</a></code></td><td>Encoding format of this audio file.</td></tr>
 </tbody>
 </table>
 </div>
@@ -1822,11 +4075,524 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>tracks</code></td><td>to-many</td><td><code>tracks</code></td><td>Tracks curated in this playlist.<br><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>tracks</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-tracks">tracks</a></code></td><td>Tracks curated in this playlist.<br><span class="meta-note">includes links</span></td></tr>
 </tbody>
 </table>
 </div>
 </article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-JsonApiObject"><summary><code>JsonApiObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;1.1&quot;
+    },
+    &quot;ext&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;profile&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-LinkObject"><summary><code>LinkObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;href&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    &quot;rel&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;describedby&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hreflang&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      ]
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;href&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Link"><summary><code>Link</code></summary><pre>{
+  &quot;anyOf&quot;: [
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-LinkObject">#/components/schemas/LinkObject</a>&quot;
+    },
+    {
+      &quot;type&quot;: &quot;null&quot;
+    }
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Links"><summary><code>Links</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaginationLinks"><summary><code>PaginationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;self&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;first&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;prev&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;next&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;last&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ResourceIdentifier"><summary><code>ResourceIdentifier</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;lid&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ErrorSource"><summary><code>ErrorSource</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;pointer&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;parameter&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;header&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorObject"><summary><code>ErrorObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;detail&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;source&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorSource">#/components/schemas/ErrorSource</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorDocument"><summary><code>ErrorDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;errors&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorObject">#/components/schemas/ErrorObject</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;errors&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ArtistDocument"><summary><code>ArtistDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ArtistCollectionDocument"><summary><code>ArtistCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-artists">#/components/schemas/ArtistResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-AlbumDocument"><summary><code>AlbumDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-AlbumCollectionDocument"><summary><code>AlbumCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-albums">#/components/schemas/AlbumResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-GenreDocument"><summary><code>GenreDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genres">#/components/schemas/GenreResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-GenreCollectionDocument"><summary><code>GenreCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genres">#/components/schemas/GenreResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-MediaTypeDocument"><summary><code>MediaTypeDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-media-types">#/components/schemas/MediaTypeResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-MediaTypeCollectionDocument"><summary><code>MediaTypeCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-media-types">#/components/schemas/MediaTypeResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-TrackDocument"><summary><code>TrackDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-TrackCollectionDocument"><summary><code>TrackCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-tracks">#/components/schemas/TrackResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-PlaylistDocument"><summary><code>PlaylistDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-playlists">#/components/schemas/PlaylistResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-PlaylistCollectionDocument"><summary><code>PlaylistCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-playlists">#/components/schemas/PlaylistResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
 </main>
 </div>
 </body>
