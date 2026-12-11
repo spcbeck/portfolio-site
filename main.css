@@ -78,19 +78,19 @@ select {
 }
 
 /* ==========================================================================
-   Supergraphics Theme (1960s-1970s Environmental Modernism)
+   Supergraphics Theme (1960s-1970s Sea Ranch Architectural Wall Style)
    ========================================================================== */
 
 :root {
-  --sg-bg: #f7efe1;
-  --sg-ink: #25150e;
-  --sg-card-bg: #eddcc6;
-  --sg-card-border: #25150e;
-  --sg-muted: #785a49;
-  --sg-stripe-1: #eca827; /* Mustard Ochre */
-  --sg-stripe-2: #e05822; /* Tangerine */
-  --sg-stripe-3: #b9311f; /* Rust Vermilion */
-  --sg-stripe-4: #5a1e17; /* Mahogany */
+  --sg-bg: #ffffff;
+  --sg-ink: #111111;
+  --sg-surface: #ffffff;
+  --sg-surface-alt: #f5f5f2;
+  --sg-muted: #4a4a4a;
+  --sg-blue: #0052cc;
+  --sg-red: #d92018;
+  --sg-orange: #ff5c00;
+  --sg-yellow: #ffd000;
 
   /* Suprematism Design Tokens (Malevich 1915) */
   --sup-canvas: #f4f0e8;
@@ -128,7 +128,7 @@ select {
 }
 
 /* Base states for theme-specific elements */
-.supergraphics-edge-ribbon {
+.supergraphics-mural-container {
   display: none;
 }
 
@@ -165,188 +165,220 @@ html[data-theme="supergraphics"] {
 html[data-theme="supergraphics"] body {
   background-color: var(--sg-bg);
   color: var(--sg-ink);
-  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
+  position: relative;
 }
 
-/* Viewport Edge Racing Stripe */
-html[data-theme="supergraphics"] .supergraphics-edge-ribbon {
+html[data-theme="supergraphics"] .supergraphics-mural-container {
   display: block;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 8px;
-  background: linear-gradient(
-    to right,
-    var(--sg-stripe-1) 0% 25%,
-    var(--sg-stripe-2) 25% 50%,
-    var(--sg-stripe-3) 50% 75%,
-    var(--sg-stripe-4) 75% 100%
-  );
-  z-index: 999;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
 }
 
-@media (min-width: 768px) {
-  html[data-theme="supergraphics"] .supergraphics-edge-ribbon {
-    width: 18px;
-    height: 100vh;
-    background: linear-gradient(
-      to right,
-      var(--sg-stripe-1) 0% 25%,
-      var(--sg-stripe-2) 25% 50%,
-      var(--sg-stripe-3) 50% 75%,
-      var(--sg-stripe-4) 75% 100%
-    );
-  }
+html[data-theme="supergraphics"] .supergraphics-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html[data-theme="supergraphics"] main-container {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: auto;
+  padding: 0;
+  margin: 0 auto;
 }
 
 /* Header & Identity */
 html[data-theme="supergraphics"] header {
-  padding-top: 3.5rem;
+  text-align: left;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 2.5rem;
   position: relative;
+  z-index: 10;
 }
 
 html[data-theme="supergraphics"] h1 {
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: clamp(3.2rem, 8vw, 6rem);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.85rem, 10.5vw, 8.75rem);
   text-transform: uppercase;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  letter-spacing: -0.055em;
+  line-height: 0.85;
   color: var(--sg-ink);
-  margin-bottom: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
 }
 
 html[data-theme="supergraphics"] .profession {
-  font-family: "Syne", sans-serif;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.12em;
+  display: inline-block;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--sg-stripe-4);
-  display: inline-flex;
-  align-items: center;
-  background: var(--sg-card-bg);
-  padding: 0.4rem 1.25rem;
-  border: 2px solid var(--sg-ink);
-  border-radius: 999px;
-  box-shadow: 3px 3px 0 var(--sg-ink);
-  margin-bottom: 0.75rem;
+  color: #ffffff;
+  background: var(--sg-blue);
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0 0 1.15rem;
 }
 
 html[data-theme="supergraphics"] address {
-  font-family: "Space Grotesk", sans-serif;
+  display: block;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--sg-muted);
+  color: var(--sg-ink);
+  border-left: 8px solid var(--sg-red);
+  padding-left: 0.85rem;
 }
 
-/* Architectural Header Stripe Accent */
+/* Full-width Architectural Enamel Structural Bar */
 html[data-theme="supergraphics"] header::after {
   content: "";
   display: block;
-  max-width: 520px;
-  height: 16px;
-  margin: 2.5rem auto 0;
+  width: 100%;
+  height: 24px;
+  margin: 2.75rem 0 0;
+  border: none;
+  border-radius: 0;
   background: linear-gradient(
-    to bottom,
-    var(--sg-stripe-1) 0% 25%,
-    var(--sg-stripe-2) 25% 50%,
-    var(--sg-stripe-3) 50% 75%,
-    var(--sg-stripe-4) 75% 100%
+    to right,
+    var(--sg-blue) 0% 25%,
+    var(--sg-red) 25% 50%,
+    var(--sg-orange) 50% 75%,
+    var(--sg-yellow) 75% 100%
   );
-  border-radius: 999px;
-  border: 2px solid var(--sg-ink);
 }
 
-/* Section Architecture & Giant Numerals */
+/* Section Layout & Wayfinding Headings */
+html[data-theme="supergraphics"] section {
+  position: relative;
+  z-index: 10;
+  max-width: 960px;
+  padding: 4.5rem 1.5rem;
+  margin: 0 auto;
+}
+
+html[data-theme="supergraphics"] section.about {
+  padding-top: 4rem;
+}
+
 html[data-theme="supergraphics"] section h2 {
   counter-increment: sg-section;
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 3.6rem);
   text-transform: uppercase;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
   color: var(--sg-ink);
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 3px solid var(--sg-ink);
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0.75rem 1rem 0.9rem;
+  background: var(--sg-surface);
+  border-bottom: 8px solid var(--sg-ink);
 }
 
 html[data-theme="supergraphics"] section h2::before {
   content: "0" counter(sg-section);
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-  line-height: 1;
-  color: var(--sg-stripe-2);
-  margin-right: 0.25rem;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.2rem, 7.5vw, 5.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
   flex-shrink: 0;
 }
 
-/* Multi-Stripe Divider */
-html[data-theme="supergraphics"] hr {
-  border: none;
-  height: 16px;
-  margin: 3.5rem 0;
-  background: linear-gradient(
-    to bottom,
-    var(--sg-stripe-1) 0% 25%,
-    var(--sg-stripe-2) 25% 50%,
-    var(--sg-stripe-3) 50% 75%,
-    var(--sg-stripe-4) 75% 100%
-  );
-  border-radius: 4px;
-  border: 1.5px solid var(--sg-ink);
+html[data-theme="supergraphics"] section:nth-of-type(1) h2::before {
+  color: var(--sg-red);
 }
 
-/* Modular Three-Column Grid Cards */
+html[data-theme="supergraphics"] section:nth-of-type(2) h2::before {
+  color: var(--sg-blue);
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(3) h2::before {
+  color: var(--sg-orange);
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(4) h2::before {
+  color: var(--sg-ink);
+  background: var(--sg-yellow);
+  padding: 0.12em 0.18em;
+}
+
+/* Hide HRs so architectural mural flows cleanly between sections */
+html[data-theme="supergraphics"] hr {
+  display: none;
+}
+
+/* About Statement & Modular Three-Column Architectural Planes */
+html[data-theme="supergraphics"] section.about > p {
+  background: var(--sg-surface);
+  padding: 1.75rem 2rem;
+  margin: 0 0 2.5rem;
+  border-left: 14px solid var(--sg-red);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--sg-ink);
+}
+
+html[data-theme="supergraphics"] .three-col-grid {
+  gap: 24px;
+}
+
 html[data-theme="supergraphics"] .three-col-grid > div {
-  background: var(--sg-card-bg);
-  border: 2px solid var(--sg-ink);
-  border-radius: 24px 0 24px 0;
-  padding: 1.75rem 1.5rem;
-  box-shadow: 4px 4px 0 var(--sg-ink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: var(--sg-surface);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.75rem 1.5rem 2rem;
+  border-top: 14px solid var(--sg-red);
+  transition: background-color 0.15s ease;
 }
 
 html[data-theme="supergraphics"] .three-col-grid > div:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--sg-ink);
+  background: var(--sg-surface-alt);
 }
 
 html[data-theme="supergraphics"] .three-col-grid > div:nth-child(1) {
-  border-top: 6px solid var(--sg-stripe-1);
+  border-top-color: var(--sg-red);
 }
 
 html[data-theme="supergraphics"] .three-col-grid > div:nth-child(2) {
-  border-top: 6px solid var(--sg-stripe-2);
+  border-top-color: var(--sg-blue);
 }
 
 html[data-theme="supergraphics"] .three-col-grid > div:nth-child(3) {
-  border-top: 6px solid var(--sg-stripe-3);
+  border-top-color: var(--sg-yellow);
 }
 
 html[data-theme="supergraphics"] .three-col-grid > div > p {
-  font-family: "Syne", sans-serif;
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
-  margin-top: 0;
-  margin-bottom: 1.25rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 1.25rem;
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--sg-ink);
+  border-bottom: 3px solid var(--sg-ink);
   color: var(--sg-ink);
 }
 
@@ -357,106 +389,208 @@ html[data-theme="supergraphics"] .three-col-grid ul {
 }
 
 html[data-theme="supergraphics"] .three-col-grid li {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.6rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
+  color: var(--sg-ink);
 }
 
 html[data-theme="supergraphics"] .three-col-grid li:not(:has(i))::before {
   content: "";
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--sg-stripe-2);
-  margin-right: 0.5rem;
-  border-radius: 1px;
+  width: 8px;
+  height: 8px;
+  background: var(--sg-blue);
+  margin-right: 0.55rem;
+  border-radius: 0;
   vertical-align: middle;
 }
 
-html[data-theme="supergraphics"] .three-col-grid li i {
-  color: var(--sg-stripe-3);
+html[data-theme="supergraphics"] .three-col-grid > div:nth-child(1) li i {
+  color: var(--sg-red);
   margin-right: 0.35rem;
 }
 
-/* Work Experience Cards */
+html[data-theme="supergraphics"] .three-col-grid > div:nth-child(2) li i {
+  color: var(--sg-blue);
+  margin-right: 0.35rem;
+}
+
+html[data-theme="supergraphics"] .three-col-grid > div:nth-child(3) li i {
+  color: var(--sg-orange);
+  margin-right: 0.35rem;
+}
+
+/* Work Experience Flat Architectural Panels */
 html[data-theme="supergraphics"] section:nth-of-type(2) > div {
-  background: var(--sg-card-bg);
-  border: 2px solid var(--sg-ink);
-  border-radius: 0 24px 0 24px;
-  padding: 2rem;
-  box-shadow: 4px 4px 0 var(--sg-ink);
+  background: var(--sg-surface);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2rem 2rem 2rem 2.25rem;
+  margin-bottom: 3rem;
+  border-left: 14px solid var(--sg-red);
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(1) {
+  border-left-color: var(--sg-red);
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(2) {
+  border-left-color: var(--sg-blue);
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(3) {
+  border-left-color: var(--sg-orange);
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(4) {
+  border-left-color: var(--sg-yellow);
 }
 
 html[data-theme="supergraphics"] h3 {
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: 1.75rem;
-  letter-spacing: -0.02em;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
   color: var(--sg-ink);
-  margin-top: 0;
-  margin-bottom: 0.5rem;
+  margin: 0 0 0.5rem;
 }
 
 html[data-theme="supergraphics"] h3 + p {
-  font-weight: 700;
-  color: var(--sg-stripe-4);
-  font-size: 1.05rem;
-  margin-bottom: 0.35rem;
+  font-weight: 800;
+  color: var(--sg-blue);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 0.35rem;
 }
 
 html[data-theme="supergraphics"] h3 + p + p {
-  font-size: 0.95rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--sg-muted);
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--sg-ink);
 }
 
 html[data-theme="supergraphics"] section:nth-of-type(2) i {
-  color: var(--sg-stripe-2);
+  color: var(--sg-red);
+  margin-right: 0.3rem;
 }
 
-/* Other Activities & Contact Cards */
+/* Other Activities Wayfinding Link Tiles & Contact Plane */
+html[data-theme="supergraphics"] section:nth-of-type(3) h3 {
+  background: var(--sg-surface);
+  display: inline-block;
+  padding: 0.35rem 0.75rem 0.35rem 0;
+  margin-bottom: 1.25rem;
+}
+
 html[data-theme="supergraphics"] section:nth-of-type(3) ul {
-  background: var(--sg-card-bg);
-  border: 2px solid var(--sg-ink);
-  border-radius: 24px 0 24px 0;
-  padding: 1.5rem 2rem;
-  box-shadow: 4px 4px 0 var(--sg-ink);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
-  margin: 0;
+  gap: 1rem;
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(3) ul a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--sg-ink);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 1rem 1.75rem;
+  text-decoration: none;
+  border-radius: 0;
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(3) ul a::after {
+  content: "↗";
+  font-weight: 900;
+}
+
+html[data-theme="supergraphics"] section:nth-of-type(3) ul a:hover,
+html[data-theme="supergraphics"] section:nth-of-type(3) ul a:focus-visible {
+  background-color: var(--sg-red);
+  color: #ffffff;
+  padding: 1rem 1.75rem;
 }
 
 html[data-theme="supergraphics"] section:nth-of-type(4) p {
-  background: var(--sg-card-bg);
-  border: 2px solid var(--sg-ink);
-  border-radius: 24px 0 24px 0;
-  padding: 1.5rem 2rem;
-  box-shadow: 4px 4px 0 var(--sg-ink);
-  font-size: 1.15rem;
+  background: var(--sg-surface);
+  border: none;
+  border-left: 14px solid var(--sg-yellow);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.75rem 2rem;
+  font-size: 1.2rem;
+  font-weight: 500;
   margin: 0;
 }
 
-/* High-Contrast Interactive Links */
+/* High-Contrast Architectural Links */
 html[data-theme="supergraphics"] a {
-  color: var(--sg-stripe-3);
+  color: var(--sg-blue);
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
   text-underline-offset: 4px;
-  transition: all 0.15s ease;
+  transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 html[data-theme="supergraphics"] a:hover,
 html[data-theme="supergraphics"] a:focus-visible {
-  background-color: var(--sg-stripe-2);
+  background-color: var(--sg-red);
   color: #ffffff;
   text-decoration: none;
   outline: none;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 0;
+}
+
+@media (min-width: 768px) {
+  html[data-theme="supergraphics"] header {
+    max-width: min(960px, calc(100vw - 260px));
+    padding: 6rem 2rem 3.5rem;
+  }
+
+  html[data-theme="supergraphics"] section {
+    max-width: min(960px, calc(100vw - 260px));
+    padding: 5.5rem 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  html[data-theme="supergraphics"] header {
+    padding: 5.5rem 1.25rem 2rem 4.25rem;
+  }
+
+  html[data-theme="supergraphics"] section {
+    padding: 3rem 1rem;
+  }
+
+  html[data-theme="supergraphics"] section.about > p,
+  html[data-theme="supergraphics"] section:nth-of-type(2) > div,
+  html[data-theme="supergraphics"] section:nth-of-type(4) p {
+    padding: 1.5rem 1.25rem 1.5rem 1.5rem;
+    border-left-width: 10px;
+  }
 }
 
 /* 70s Hi-Fi Theme Selector */
@@ -471,54 +605,54 @@ html[data-theme="supergraphics"] a:focus-visible {
 }
 
 html[data-theme="supergraphics"] .theme-selector {
-  background: var(--sg-bg);
+  background: #ffffff;
   border: 2px solid var(--sg-ink);
-  border-radius: 20px 0 20px 0;
-  padding: 0.4rem 0.85rem;
-  box-shadow: 3px 3px 0 var(--sg-ink);
+  border-radius: 0;
+  padding: 0.45rem 0.85rem;
+  box-shadow: none;
 }
 
 html[data-theme="supergraphics"] .theme-stripe-indicator {
   display: inline-block;
-  width: 14px;
-  height: 18px;
+  width: 16px;
+  height: 20px;
   background: linear-gradient(
     to right,
-    var(--sg-stripe-1) 0% 25%,
-    var(--sg-stripe-2) 25% 50%,
-    var(--sg-stripe-3) 50% 75%,
-    var(--sg-stripe-4) 75% 100%
+    var(--sg-blue) 0% 25%,
+    var(--sg-red) 25% 50%,
+    var(--sg-orange) 50% 75%,
+    var(--sg-yellow) 75% 100%
   );
-  border-radius: 2px;
-  border: 1px solid var(--sg-ink);
+  border-radius: 0;
+  border: none;
   flex-shrink: 0;
 }
 
 html[data-theme="supergraphics"] .theme-selector label {
-  font-family: "Syne", sans-serif;
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--sg-stripe-4);
+  letter-spacing: 0.1em;
+  color: var(--sg-ink);
 }
 
 html[data-theme="supergraphics"] select {
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 600;
-  font-size: 0.85rem;
-  background: transparent;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  background: #ffffff;
   color: var(--sg-ink);
-  border: 1.5px solid var(--sg-ink);
-  border-radius: 6px;
-  padding: 0.35rem 0.6rem;
+  border: 2px solid var(--sg-ink);
+  border-radius: 0;
+  padding: 0.3rem 0.55rem;
   cursor: pointer;
   outline: none;
 }
 
 html[data-theme="supergraphics"] select:focus-visible {
-  border-color: var(--sg-stripe-2);
-  box-shadow: 0 0 0 2px var(--sg-stripe-2);
+  border-color: var(--sg-blue);
+  box-shadow: 0 0 0 2px var(--sg-blue);
 }
 
 /* ==========================================================================

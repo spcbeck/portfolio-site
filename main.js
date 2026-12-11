@@ -1,9 +1,10 @@
 /**
  * Main application module for Sean Beck's portfolio site.
- * Handles theme persistence, Suprematist kinetic parallax, Skeuomorphic audio FX,
+ * Handles theme persistence, Supergraphics architectural mural canvas, Suprematist kinetic parallax, Skeuomorphic audio FX,
  * and Functionalist Style mechanical microswitch audio & hardware switch interactions.
  */
 
+import { initSupergraphicsCanvas } from './supergraphics-canvas.js';
 import { initSuprematistCanvas } from './suprematism-canvas.js';
 import { initSkeuomorphicVuMeter, pulseVuMeter } from './skeuomorphic-vu-meter.js';
 import { initBrushedMetalCanvas } from './brushed-metal-canvas.js';
@@ -43,6 +44,7 @@ export function initTheme() {
       currentTheme = newTheme;
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
+      initSupergraphicsCanvas();
       initSuprematistCanvas();
       initSkeuomorphicVuMeter();
       initBrushedMetalCanvas();
@@ -55,7 +57,7 @@ export function initTheme() {
  * Malevich Kinetic Parallax Engine (HTML5 Canvas Engine)
  */
 export const initParallax = initSuprematistCanvas;
-export { initSuprematistCanvas };
+export { initSupergraphicsCanvas, initSuprematistCanvas };
 
 /**
  * Skeuomorphic Web Audio Plink FX
@@ -168,6 +170,7 @@ export function initFunctionalistSwitch() {
 // Initialize all features once the DOM is ready
 function bootstrap() {
   initTheme();
+  initSupergraphicsCanvas();
   initParallax();
   initSkeuomorphicVuMeter();
   initBrushedMetalCanvas();
