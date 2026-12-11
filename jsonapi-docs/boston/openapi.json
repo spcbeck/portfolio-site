@@ -1,0 +1,3581 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "City of Boston JSON:API",
+    "version": "1.0",
+    "description": "Public municipal content JSON:API exposed by Boston.gov (Drupal), inferred directly from live API responses."
+  },
+  "servers": [
+    {
+      "url": "https://www.boston.gov/jsonapi"
+    }
+  ],
+  "paths": {
+    "/node/event": {
+      "get": {
+        "tags": [
+          "Civic Content"
+        ],
+        "summary": "List city events",
+        "parameters": [
+          {
+            "name": "fields[node--event]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--event` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodeEventResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/event/{id}": {
+      "get": {
+        "tags": [
+          "Civic Content"
+        ],
+        "summary": "Get node--event",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodeEventResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/department_profile": {
+      "get": {
+        "tags": [
+          "Civic Directory"
+        ],
+        "summary": "List city departments",
+        "parameters": [
+          {
+            "name": "fields[node--department_profile]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--department_profile` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodeDepartmentProfileResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/department_profile/{id}": {
+      "get": {
+        "tags": [
+          "Civic Directory"
+        ],
+        "summary": "Get node--department_profile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodeDepartmentProfileResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/post": {
+      "get": {
+        "tags": [
+          "Civic Content"
+        ],
+        "summary": "List city news posts",
+        "parameters": [
+          {
+            "name": "fields[node--post]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--post` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodePostResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/post/{id}": {
+      "get": {
+        "tags": [
+          "Civic Content"
+        ],
+        "summary": "Get node--post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodePostResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/article": {
+      "get": {
+        "tags": [
+          "Civic Content"
+        ],
+        "summary": "List informational articles",
+        "parameters": [
+          {
+            "name": "fields[node--article]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--article` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodeArticleResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/article/{id}": {
+      "get": {
+        "tags": [
+          "Civic Content"
+        ],
+        "summary": "Get node--article",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodeArticleResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiObject": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.1"
+          },
+          "ext": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "LinkObject": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "describedby": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "hreflang": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "href"
+        ]
+      },
+      "Link": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          {
+            "$ref": "#/components/schemas/LinkObject"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "last": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "ResourceIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lid": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorObject"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "NodeEventAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 10836
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 20682116
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-18T12:01:15+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "2026 Lighting of the Ship at Martin's Park"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2016-11-03T17:43:56+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-18T12:01:15+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": "boolean",
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "scheduled_transition_date": {
+            "type": "array",
+            "items": {}
+          },
+          "scheduled_transition_state": {
+            "type": "array",
+            "items": {}
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "2026 Lighting of the Ship at Martin's Park | Boston.gov"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/calendar/2026-lighting-ship-martins-park"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 573516
+              },
+              "langcode": {
+                "type": "string",
+                "example": "und"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "publish_on": {
+            "type": "null"
+          },
+          "unpublish_on": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2030-12-31T05:00:00+00:00"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2019-11-23T01:48:52+00:00"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p dir=\"ltr\">A special children’s celebration will be held on Saturday, Novem..."
+              },
+              "format": {
+                "type": "string",
+                "example": "filtered_html"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p dir=\"ltr\">A special children’s celebration will be held on Saturday, Novem..."
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          },
+          "field_address": {
+            "type": "object",
+            "properties": {
+              "langcode": {
+                "type": "string",
+                "example": "en"
+              },
+              "country_code": {
+                "type": "string",
+                "example": "US"
+              },
+              "administrative_area": {
+                "type": "string",
+                "example": "MA"
+              },
+              "locality": {
+                "type": "string",
+                "example": "Boston"
+              },
+              "dependent_locality": {
+                "type": "null"
+              },
+              "postal_code": {
+                "type": "string",
+                "example": "02210"
+              },
+              "address_line1": {
+                "type": "string",
+                "example": "Martins Park"
+              },
+              "address_line2": {
+                "type": "string",
+                "example": "64 Sleeper Street"
+              },
+              "address_line3": {
+                "type": "string"
+              }
+            }
+          },
+          "field_cancel_event": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_city_hall": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_city_sponsored": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_cost": {
+            "type": "string",
+            "example": "Free"
+          },
+          "field_details_link": {
+            "type": "null"
+          },
+          "field_email": {
+            "type": "string",
+            "example": "Parks@boston.gov "
+          },
+          "field_event_contact": {
+            "type": "string",
+            "example": "Parks and Recreation Department"
+          },
+          "field_event_date_recur": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-11-28T17:00:00-05:00"
+              },
+              "end_value": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-11-28T18:00:00-05:00"
+              },
+              "rrule": {
+                "type": "null"
+              },
+              "timezone": {
+                "type": "string",
+                "example": "America/New_York"
+              },
+              "infinite": {
+                "type": "boolean",
+                "example": false
+              }
+            }
+          },
+          "field_extra_info_event": {
+            "type": "null"
+          },
+          "field_featured": {
+            "type": "array",
+            "items": {}
+          },
+          "field_intro_text": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>Join us for Boston's newest holiday tradition!</p>\r\n"
+              },
+              "format": {
+                "type": "string",
+                "example": "filtered_html"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>Join us for Boston's newest holiday tradition!</p>\n"
+              }
+            }
+          },
+          "field_manual_date": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_metatags": {
+            "type": "null"
+          },
+          "field_page_feedback": {
+            "type": "null"
+          },
+          "field_phone_number": {
+            "type": "string",
+            "example": "617-635-4505"
+          },
+          "field_published_date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2016-11-03T12:08:00-04:00"
+          },
+          "field_updated_date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-18T07:01:15-05:00"
+          }
+        }
+      },
+      "NodeEventRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "paragraph--newsletter"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_contacts": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--contact"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_content_feeds": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_event_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--event_type"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_intro_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "media--image"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_links": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_multiple_neighborhoods": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--neighborhoods"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_place_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--place_type"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_related": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "node--department_profile"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "node--place_profile"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "node--program_initiative_profile"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "node--topic_page"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "node--article"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_sidebar_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "paragraph--sidebar_item"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_thumbnail": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "media--image"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodeEventResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--event"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodeEventAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodeEventRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodeEventDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodeEventResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeEventCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodeEventResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeDepartmentProfileAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 56
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 20551336
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-18T17:28:41+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "Assessing"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2016-01-27T20:20:29+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-18T17:28:41+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": "boolean",
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "scheduled_transition_date": {
+            "type": "array",
+            "items": {}
+          },
+          "scheduled_transition_state": {
+            "type": "array",
+            "items": {}
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "Assessing | Boston.gov"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/departments/assessing"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 564426
+              },
+              "langcode": {
+                "type": "string",
+                "example": "und"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "publish_on": {
+            "type": "null"
+          },
+          "unpublish_on": {
+            "type": "null"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2019-11-23T01:26:44+00:00"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<h5><strong>Latest updates:</strong></h5>\r\n\r\n<p>We are now in Fiscal Year 202..."
+              },
+              "format": {
+                "type": "string",
+                "example": "filtered_html"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<h5><strong>Latest updates:</strong></h5>\n<p>We are now in Fiscal Year 2027, ..."
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          },
+          "field_address": {
+            "type": "object",
+            "properties": {
+              "langcode": {
+                "type": "string",
+                "example": "en"
+              },
+              "country_code": {
+                "type": "string",
+                "example": "US"
+              },
+              "administrative_area": {
+                "type": "string",
+                "example": "MA"
+              },
+              "locality": {
+                "type": "string",
+                "example": "Boston"
+              },
+              "postal_code": {
+                "type": "string",
+                "example": "02201-2011"
+              },
+              "address_line1": {
+                "type": "string",
+                "example": "1 City Hall Square"
+              },
+              "address_line2": {
+                "type": "string",
+                "example": "Room 301"
+              },
+              "address_line3": {
+                "type": "string"
+              }
+            }
+          },
+          "field_department_type": {
+            "type": "string",
+            "example": "department"
+          },
+          "field_email": {
+            "type": "string",
+            "example": "assessing@boston.gov"
+          },
+          "field_hide_contact_form": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_intro_text": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>Our mission is to accurately assess property and provide prompt and courte..."
+              },
+              "format": {
+                "type": "string",
+                "example": "full_html"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>Our mission is to accurately assess property and provide prompt and courte..."
+              }
+            }
+          },
+          "field_link_url": {
+            "type": "null"
+          },
+          "field_manual_date": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_metatags": {
+            "type": "null"
+          },
+          "field_page_feedback": {
+            "type": "null"
+          },
+          "field_page_search": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "{\"search_form\":-1,\"search_button\":{\"search_title\":\"\",\"search_placeholder_text..."
+          },
+          "field_phone_number": {
+            "type": "string",
+            "example": "617-635-4287"
+          },
+          "field_published_date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2016-07-07T00:00:00-04:00"
+          },
+          "field_select_contact_type": {
+            "type": "string",
+            "example": "email"
+          },
+          "field_updated_date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-18T13:28:43-04:00"
+          }
+        }
+      },
+      "NodeDepartmentProfileRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--transaction_grid"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--text"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--photo"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--drawers"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--group_of_links_mini_grid"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--fyi"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--3_column_w_image"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--group_of_links_grid"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--news_and_announcements"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--video"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--events_and_notices"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_icon": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "media--icon"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_operation_hours": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "paragraph--custom_hours_text"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_sidebar_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--sidebar_item"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--sidebar_item_w_icon"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodeDepartmentProfileResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--department_profile"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodeDepartmentProfileAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodeDepartmentProfileRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodeDepartmentProfileDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodeDepartmentProfileResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeDepartmentProfileCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodeDepartmentProfileResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodePostAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 9421
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 20028976
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-11-26T15:16:02+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "Hot Work Safety Certificate Program Now Available"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2016-10-03T12:40:11+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-11-26T15:16:02+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": "boolean",
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "scheduled_transition_date": {
+            "type": "array",
+            "items": {}
+          },
+          "scheduled_transition_state": {
+            "type": "array",
+            "items": {}
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "Hot Work Safety Certificate Program Now Available | Boston.gov"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/news/hot-work-safety-certificate-program-now-available"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 572251
+              },
+              "langcode": {
+                "type": "string",
+                "example": "und"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "publish_on": {
+            "type": "null"
+          },
+          "unpublish_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": "2030-12-31T05:00:00+00:00"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2019-11-23T01:41:26+00:00"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p><a href=\"https://www.nfpa.org/product/51b-hot-work-safe-practices/olhwork#..."
+              },
+              "format": {
+                "type": "string",
+                "example": "filtered_html"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p><a href=\"https://www.nfpa.org/product/51b-hot-work-safe-practices/olhwork#..."
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          },
+          "field_intro_text": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>The new “Hot Work Safety Certification” program is available on the Nation..."
+              },
+              "format": {
+                "type": "string",
+                "example": "filtered_html"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>The new “Hot Work Safety Certification” program is available on the Nation..."
+              }
+            }
+          },
+          "field_manual_date": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_metatags": {
+            "type": "null"
+          },
+          "field_page_feedback": {
+            "type": "null"
+          },
+          "field_published_date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2016-10-03T08:30:00-04:00"
+          },
+          "field_updated_date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-11-26T10:16:03-05:00"
+          }
+        }
+      },
+      "NodePostRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "paragraph--video"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_contact": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--contact"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_content_feeds": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_intro_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "media--image"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_news_tags": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_place_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_related": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "node--department_profile"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "node--program_initiative_profile"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_sidebar_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "paragraph--sidebar_item"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_thumbnail": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "media--image"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodePostResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--post"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodePostAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodePostRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodePostDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodePostResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodePostCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodePostResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeArticleAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 541
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 20545186
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-14T15:59:17+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "Parking Ticket Fines and Codes"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2016-03-25T12:48:27+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-14T15:59:17+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": "boolean",
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "scheduled_transition_date": {
+            "type": "array",
+            "items": {}
+          },
+          "scheduled_transition_state": {
+            "type": "array",
+            "items": {}
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "Parking Ticket Fines and Codes | Boston.gov"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/departments/parking-clerk/parking-ticket-fines-and-codes"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 564816
+              },
+              "langcode": {
+                "type": "string",
+                "example": "und"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "publish_on": {
+            "type": "null"
+          },
+          "unpublish_on": {
+            "type": "null"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2019-11-23T01:29:11+00:00"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" width=\"1010\">\r\n\t<thead>\r\n\t\t..."
+              },
+              "format": {
+                "type": "string",
+                "example": "filtered_html"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" width=\"1010\" class=\"respons..."
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          },
+          "field_hide_contact_form": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_intro_text": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p><span>Take a look at the different parking fines and common codes found on..."
+              },
+              "format": {
+                "type": "string",
+                "example": "filtered_html"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p><span>Take a look at the different parking fines and common codes found on..."
+              }
+            }
+          },
+          "field_manual_date": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_metatags": {
+            "type": "null"
+          },
+          "field_page_feedback": {
+            "type": "null"
+          },
+          "field_published_date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-14T11:59:18-04:00"
+          },
+          "field_updated_date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-14T11:59:18-04:00"
+          }
+        }
+      },
+      "NodeArticleRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--drawers"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "paragraph--text"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_contact": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--contact"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_content_feeds": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_intro_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_sidebar_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "paragraph--sidebar_item"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodeArticleResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--article"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodeArticleAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodeArticleRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodeArticleDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodeArticleResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeArticleCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodeArticleResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

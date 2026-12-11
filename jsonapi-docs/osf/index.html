@@ -175,6 +175,51 @@ a:hover { text-decoration: underline; }
   letter-spacing: 0.04em;
   opacity: 0.75;
 }
+.api-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.compliance-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.c-strict { background: var(--blue); color: #ffffff; }
+.c-quirk { background: var(--yellow); color: var(--ink); }
+.c-partial { background: var(--red); color: #ffffff; }
+.compliance-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.compliance-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.compliance-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+}
+.compliance-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.compliance-notes li { margin-bottom: 3px; }
 .main {
   padding: 36px 44px 64px;
   max-width: 1060px;
@@ -376,25 +421,31 @@ pre {
 <summary>Public JSON:API Catalog</summary>
 <div class="api-category-label">Reference Demo</div>
 <div class="api-switcher">
-<a class="api-link" href="../"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Civic &amp; Transit</div>
+<div class="api-switcher">
+<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
 </div>
 <div class="api-category-label">Science &amp; Research</div>
 <div class="api-switcher">
-<a class="api-link" href="../datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../mgnify/"><span>EMBL-EBI MGnify</span><span class="api-badge">Sampled</span></a>
-<a class="api-link is-active" href="../osf/"><span>Open Science Framework</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link is-active" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
 </div>
 <div class="api-category-label">Entertainment &amp; Culture</div>
 <div class="api-switcher">
-<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../potterdb/"><span>Potter DB</span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../dogapi/"><span>Dog API v2</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
 </div>
-<div class="api-category-label">Transit &amp; Developer Tools</div>
+<div class="api-category-label">Developer Tools &amp; Finance</div>
 <div class="api-switcher">
-<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">Swagger 2.0</span></a>
-<a class="api-link" href="../emberobserver/"><span>Ember Observer</span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -457,6 +508,12 @@ pre {
 <div class="servers">
 <div class="server-chip"><code>https://api.osf.io/v2</code></div>
 </div>
+<div class="compliance-box">
+<div class="compliance-head"><span class="compliance-badge c-quirk">Spec Compliance: Minor Quirk</span><span class="meta-note">Content-Type: <code>application/vnd.api+json; charset=utf-8</code></span></div>
+<ul class="compliance-notes">
+<li>Includes disallowed parameter(s) <code>charset=utf-8</code> on <code>application/vnd.api+json</code> (§6.2).</li>
+</ul>
+</div>
 </section>
 <h3 class="section-heading" id="endpoints">Endpoints</h3>
 <h4 class="tag-heading" id="tag-research">Research</h4>
@@ -488,25 +545,25 @@ pre {
       &quot;type&quot;: &quot;nodes&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;title&quot;: &quot;THE ATemporal METAPHYSICAL LOCK&quot;,
-        &quot;description&quot;: &quot;==========================================\nAMENDMENT ONE: ROOT NODE CODE FOR ...&quot;,
+        &quot;title&quot;: &quot;Structure of PID-5 Traits in a Clinical Sample: A Comparison Among Methods&quot;,
+        &quot;description&quot;: &quot;This study aims to examine the lower-order structure of the PID-5 in a large,...&quot;,
         &quot;category&quot;: &quot;project&quot;,
-        &quot;custom_citation&quot;: &quot;string&quot;,
-        &quot;date_created&quot;: &quot;2026-06-02T22:15:31.754500&quot;,
-        &quot;date_modified&quot;: &quot;2026-12-11T08:58:41.092058&quot;,
+        &quot;custom_citation&quot;: null,
+        &quot;date_created&quot;: &quot;2026-02-17T15:41:50.116865&quot;,
+        &quot;date_modified&quot;: &quot;2026-12-11T09:02:37.370905&quot;,
         &quot;registration&quot;: false,
         &quot;preprint&quot;: false,
         &quot;fork&quot;: false,
         &quot;collection&quot;: false,
         &quot;tags&quot;: [
-          &quot;value&quot;
+          &quot;string&quot;
         ],
         &quot;access_requests_enabled&quot;: true,
         &quot;node_license&quot;: {
           &quot;copyright_holders&quot;: [
             &quot;value&quot;
           ],
-          &quot;year&quot;: &quot;string&quot;
+          &quot;year&quot;: null
         },
         &quot;analytics_key&quot;: &quot;string&quot;,
         &quot;current_user_can_comment&quot;: false,
@@ -518,10 +575,24 @@ pre {
         &quot;wiki_enabled&quot;: true,
         &quot;public&quot;: true,
         &quot;subjects&quot;: [
-          &quot;value&quot;
+          [
+            {
+              &quot;id&quot;: &quot;584240da54be81056cecaaaa&quot;,
+              &quot;text&quot;: &quot;Medicine and Health Sciences&quot;
+            }
+          ]
         ]
       },
       &quot;relationships&quot;: {
+        &quot;license&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;licenses&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
         &quot;children&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;resources&quot;,
@@ -773,24 +844,6 @@ pre {
           &quot;links&quot;: {
             &quot;self&quot;: &quot;https://example.com/api/resource&quot;
           }
-        },
-        &quot;license&quot;: {
-          &quot;data&quot;: {
-            &quot;type&quot;: &quot;licenses&quot;,
-            &quot;id&quot;: &quot;1&quot;
-          },
-          &quot;links&quot;: {
-            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-          }
-        },
-        &quot;template_node&quot;: {
-          &quot;data&quot;: {
-            &quot;type&quot;: &quot;nodes&quot;,
-            &quot;id&quot;: &quot;1&quot;
-          },
-          &quot;links&quot;: {
-            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-          }
         }
       },
       &quot;links&quot;: {
@@ -878,25 +931,25 @@ pre {
     &quot;type&quot;: &quot;nodes&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;title&quot;: &quot;THE ATemporal METAPHYSICAL LOCK&quot;,
-      &quot;description&quot;: &quot;==========================================\nAMENDMENT ONE: ROOT NODE CODE FOR ...&quot;,
+      &quot;title&quot;: &quot;Structure of PID-5 Traits in a Clinical Sample: A Comparison Among Methods&quot;,
+      &quot;description&quot;: &quot;This study aims to examine the lower-order structure of the PID-5 in a large,...&quot;,
       &quot;category&quot;: &quot;project&quot;,
-      &quot;custom_citation&quot;: &quot;string&quot;,
-      &quot;date_created&quot;: &quot;2026-06-02T22:15:31.754500&quot;,
-      &quot;date_modified&quot;: &quot;2026-12-11T08:58:41.092058&quot;,
+      &quot;custom_citation&quot;: null,
+      &quot;date_created&quot;: &quot;2026-02-17T15:41:50.116865&quot;,
+      &quot;date_modified&quot;: &quot;2026-12-11T09:02:37.370905&quot;,
       &quot;registration&quot;: false,
       &quot;preprint&quot;: false,
       &quot;fork&quot;: false,
       &quot;collection&quot;: false,
       &quot;tags&quot;: [
-        &quot;value&quot;
+        &quot;string&quot;
       ],
       &quot;access_requests_enabled&quot;: true,
       &quot;node_license&quot;: {
         &quot;copyright_holders&quot;: [
           &quot;value&quot;
         ],
-        &quot;year&quot;: &quot;string&quot;
+        &quot;year&quot;: null
       },
       &quot;analytics_key&quot;: &quot;string&quot;,
       &quot;current_user_can_comment&quot;: false,
@@ -908,10 +961,24 @@ pre {
       &quot;wiki_enabled&quot;: true,
       &quot;public&quot;: true,
       &quot;subjects&quot;: [
-        &quot;value&quot;
+        [
+          {
+            &quot;id&quot;: &quot;584240da54be81056cecaaaa&quot;,
+            &quot;text&quot;: &quot;Medicine and Health Sciences&quot;
+          }
+        ]
       ]
     },
     &quot;relationships&quot;: {
+      &quot;license&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;licenses&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
       &quot;children&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
@@ -1158,24 +1225,6 @@ pre {
       &quot;subjects_acceptable&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
-          &quot;id&quot;: &quot;1&quot;
-        },
-        &quot;links&quot;: {
-          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-        }
-      },
-      &quot;license&quot;: {
-        &quot;data&quot;: {
-          &quot;type&quot;: &quot;licenses&quot;,
-          &quot;id&quot;: &quot;1&quot;
-        },
-        &quot;links&quot;: {
-          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-        }
-      },
-      &quot;template_node&quot;: {
-        &quot;data&quot;: {
-          &quot;type&quot;: &quot;nodes&quot;,
           &quot;id&quot;: &quot;1&quot;
         },
         &quot;links&quot;: {
@@ -2203,13 +2252,12 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>THE ATemporal METAPHYSICAL LOCK</code></span></td></tr>
-<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>==========================================
-AMENDMENT ONE: ROOT NODE CODE FOR ...</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Structure of PID-5 Traits in a Clinical Sample: A Comparison Among Methods</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>This study aims to examine the lower-order structure of the PID-5 in a large,...</code></span></td></tr>
 <tr><td><code>category</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>project</code></span></td></tr>
-<tr><td><code>custom_citation</code></td><td><code>string | null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>date_created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-06-02T22:15:31.754500</code></span></td></tr>
-<tr><td><code>date_modified</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T08:58:41.092058</code></span></td></tr>
+<tr><td><code>custom_citation</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>date_created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-02-17T15:41:50.116865</code></span></td></tr>
+<tr><td><code>date_modified</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T09:02:37.370905</code></span></td></tr>
 <tr><td><code>registration</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>preprint</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>fork</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -2231,6 +2279,7 @@ AMENDMENT ONE: ROOT NODE CODE FOR ...</code></span></td></tr>
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
+<tr><td><code>license</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-licenses">licenses</a></code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>children</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>collected_in</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>comments</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
@@ -2259,8 +2308,6 @@ AMENDMENT ONE: ROOT NODE CODE FOR ...</code></span></td></tr>
 <tr><td><code>storage</code></td><td>to-one</td><td><code>node-storage</code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>cedar_metadata_records</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>subjects_acceptable</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>license</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-licenses">licenses</a></code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>template_node</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-nodes">nodes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
 </tbody>
 </table>
 </div>

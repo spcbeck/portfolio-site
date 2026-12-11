@@ -1,0 +1,3358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City of Boston JSON:API — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.api-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.compliance-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.c-strict { background: var(--blue); color: #ffffff; }
+.c-quirk { background: var(--yellow); color: var(--ink); }
+.c-partial { background: var(--red); color: #ffffff; }
+.compliance-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.compliance-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.compliance-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+}
+.compliance-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.compliance-notes li { margin-bottom: 3px; }
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>City of Boston JSON:API</h1>
+<div class="meta-line">v1.0 &middot; JSON:API v1.0</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Civic &amp; Transit</div>
+<div class="api-switcher">
+<a class="api-link is-active" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Developer Tools &amp; Finance</div>
+<div class="api-switcher">
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
+</div>
+</details>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-civic-content">Civic Content</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/node/event</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/node/event/{id}</span></a></li>
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/node/post</span></a></li>
+<li><a class="nav-item" href="#op-5"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/node/post/{id}</span></a></li>
+<li><a class="nav-item" href="#op-6"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/node/article</span></a></li>
+<li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/node/article/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-civic-directory">Civic Directory</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/node/department_profile</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/node/department_profile/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-node--event"><code>node--event</code></a></li>
+<li><a class="nav-item" href="#res-node--department_profile"><code>node--department_profile</code></a></li>
+<li><a class="nav-item" href="#res-node--post"><code>node--post</code></a></li>
+<li><a class="nav-item" href="#res-node--article"><code>node--article</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-JsonApiObject"><code>JsonApiObject</code></a></li>
+<li><a class="nav-item" href="#schema-LinkObject"><code>LinkObject</code></a></li>
+<li><a class="nav-item" href="#schema-Link"><code>Link</code></a></li>
+<li><a class="nav-item" href="#schema-Links"><code>Links</code></a></li>
+<li><a class="nav-item" href="#schema-PaginationLinks"><code>PaginationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ResourceIdentifier"><code>ResourceIdentifier</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorSource"><code>ErrorSource</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorObject"><code>ErrorObject</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorDocument"><code>ErrorDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodeEventDocument"><code>NodeEventDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodeEventCollectionDocument"><code>NodeEventCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodeDepartmentProfileDocument"><code>NodeDepartmentProfileDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodeDepartmentProfileCollectionDocument"><code>NodeDepartmentProfileCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodePostDocument"><code>NodePostDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodePostCollectionDocument"><code>NodePostCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodeArticleDocument"><code>NodeArticleDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodeArticleCollectionDocument"><code>NodeArticleCollectionDocument</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>City of Boston JSON:API</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v1.0</span>
+</div>
+<p>Public municipal content JSON:API exposed by Boston.gov (Drupal), inferred directly from live API responses.</p>
+<div class="servers">
+<div class="server-chip"><code>https://www.boston.gov/jsonapi</code></div>
+</div>
+<div class="compliance-box">
+<div class="compliance-head"><span class="compliance-badge c-strict">Spec Compliance: Strict</span><span class="meta-note">jsonapi v1.0</span><span class="meta-note">Content-Type: <code>application/vnd.api+json</code></span></div>
+<ul class="compliance-notes">
+<li>Passes checked JSON:API media type, resource, and query parameter rules.</li>
+</ul>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-civic-content">Civic Content</h4>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/node/event</code>
+<span class="op-summary">List city events</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[node--event]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>node--event</code> (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;node--event&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;drupal_internal__nid&quot;: 10836,
+        &quot;drupal_internal__vid&quot;: 20682116,
+        &quot;langcode&quot;: &quot;en&quot;,
+        &quot;revision_timestamp&quot;: &quot;2026-11-18T12:01:15+00:00&quot;,
+        &quot;status&quot;: true,
+        &quot;title&quot;: &quot;2026 Lighting of the Ship at Martin&#39;s Park&quot;,
+        &quot;created&quot;: &quot;2016-11-03T17:43:56+00:00&quot;,
+        &quot;changed&quot;: &quot;2026-11-18T12:01:15+00:00&quot;,
+        &quot;promote&quot;: false,
+        &quot;sticky&quot;: false,
+        &quot;default_langcode&quot;: true,
+        &quot;revision_translation_affected&quot;: true,
+        &quot;moderation_state&quot;: &quot;published&quot;,
+        &quot;scheduled_transition_date&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;scheduled_transition_state&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;metatag&quot;: [
+          {
+            &quot;tag&quot;: &quot;meta&quot;,
+            &quot;attributes&quot;: {
+              &quot;name&quot;: &quot;title&quot;,
+              &quot;content&quot;: &quot;2026 Lighting of the Ship at Martin&#39;s Park | Boston.gov&quot;
+            }
+          }
+        ],
+        &quot;path&quot;: {
+          &quot;alias&quot;: &quot;/calendar/2026-lighting-ship-martins-park&quot;,
+          &quot;pid&quot;: 573516,
+          &quot;langcode&quot;: &quot;und&quot;
+        },
+        &quot;rh_action&quot;: &quot;bundle_default&quot;,
+        &quot;rh_redirect&quot;: null,
+        &quot;rh_redirect_response&quot;: 301,
+        &quot;rh_redirect_fallback_action&quot;: &quot;bundle_default&quot;,
+        &quot;publish_on&quot;: null,
+        &quot;unpublish_on&quot;: &quot;2030-12-31T05:00:00+00:00&quot;,
+        &quot;content_translation_source&quot;: &quot;und&quot;,
+        &quot;content_translation_outdated&quot;: false,
+        &quot;published_at&quot;: &quot;2019-11-23T01:48:52+00:00&quot;,
+        &quot;body&quot;: {
+          &quot;value&quot;: &quot;&lt;p dir=\&quot;ltr\&quot;&gt;A special children’s celebration will be held on Saturday, Novem...&quot;,
+          &quot;format&quot;: &quot;filtered_html&quot;,
+          &quot;processed&quot;: &quot;&lt;p dir=\&quot;ltr\&quot;&gt;A special children’s celebration will be held on Saturday, Novem...&quot;,
+          &quot;summary&quot;: &quot;string&quot;
+        },
+        &quot;field_address&quot;: {
+          &quot;langcode&quot;: &quot;en&quot;,
+          &quot;country_code&quot;: &quot;US&quot;,
+          &quot;administrative_area&quot;: &quot;MA&quot;,
+          &quot;locality&quot;: &quot;Boston&quot;,
+          &quot;dependent_locality&quot;: null,
+          &quot;postal_code&quot;: &quot;02210&quot;,
+          &quot;address_line1&quot;: &quot;Martins Park&quot;,
+          &quot;address_line2&quot;: &quot;64 Sleeper Street&quot;,
+          &quot;address_line3&quot;: &quot;string&quot;
+        },
+        &quot;field_cancel_event&quot;: false,
+        &quot;field_city_hall&quot;: false,
+        &quot;field_city_sponsored&quot;: false,
+        &quot;field_cost&quot;: &quot;Free&quot;,
+        &quot;field_details_link&quot;: null,
+        &quot;field_email&quot;: &quot;Parks@boston.gov &quot;,
+        &quot;field_event_contact&quot;: &quot;Parks and Recreation Department&quot;,
+        &quot;field_event_date_recur&quot;: {
+          &quot;value&quot;: &quot;2026-11-28T17:00:00-05:00&quot;,
+          &quot;end_value&quot;: &quot;2026-11-28T18:00:00-05:00&quot;,
+          &quot;rrule&quot;: null,
+          &quot;timezone&quot;: &quot;America/New_York&quot;,
+          &quot;infinite&quot;: false
+        },
+        &quot;field_extra_info_event&quot;: null,
+        &quot;field_featured&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;field_intro_text&quot;: {
+          &quot;value&quot;: &quot;&lt;p&gt;Join us for Boston&#39;s newest holiday tradition!&lt;/p&gt;\r\n&quot;,
+          &quot;format&quot;: &quot;filtered_html&quot;,
+          &quot;processed&quot;: &quot;&lt;p&gt;Join us for Boston&#39;s newest holiday tradition!&lt;/p&gt;\n&quot;
+        },
+        &quot;field_manual_date&quot;: false,
+        &quot;field_metatags&quot;: null,
+        &quot;field_page_feedback&quot;: null,
+        &quot;field_phone_number&quot;: &quot;617-635-4505&quot;,
+        &quot;field_published_date&quot;: &quot;2016-11-03T12:08:00-04:00&quot;,
+        &quot;field_updated_date&quot;: &quot;2026-11-18T07:01:15-05:00&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;node_type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;node_type--node_type&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;revision_uid&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;user--user&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;uid&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;user--user&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_components&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--newsletter&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_contacts&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;taxonomy_term--contact&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_content_feeds&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;resources&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_event_type&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;taxonomy_term--event_type&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_intro_image&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media--image&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_links&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;resources&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_multiple_neighborhoods&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;taxonomy_term--neighborhoods&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_place_type&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;taxonomy_term--place_type&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_related&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;node--department_profile&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;node--place_profile&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;node--program_initiative_profile&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;node--topic_page&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_sidebar_components&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--sidebar_item&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_thumbnail&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media--image&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--event">#/components/schemas/NodeEventResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/node/event/{id}</code>
+<span class="op-summary">Get node--event</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;node--event&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;drupal_internal__nid&quot;: 10836,
+      &quot;drupal_internal__vid&quot;: 20682116,
+      &quot;langcode&quot;: &quot;en&quot;,
+      &quot;revision_timestamp&quot;: &quot;2026-11-18T12:01:15+00:00&quot;,
+      &quot;status&quot;: true,
+      &quot;title&quot;: &quot;2026 Lighting of the Ship at Martin&#39;s Park&quot;,
+      &quot;created&quot;: &quot;2016-11-03T17:43:56+00:00&quot;,
+      &quot;changed&quot;: &quot;2026-11-18T12:01:15+00:00&quot;,
+      &quot;promote&quot;: false,
+      &quot;sticky&quot;: false,
+      &quot;default_langcode&quot;: true,
+      &quot;revision_translation_affected&quot;: true,
+      &quot;moderation_state&quot;: &quot;published&quot;,
+      &quot;scheduled_transition_date&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;scheduled_transition_state&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;metatag&quot;: [
+        {
+          &quot;tag&quot;: &quot;meta&quot;,
+          &quot;attributes&quot;: {
+            &quot;name&quot;: &quot;title&quot;,
+            &quot;content&quot;: &quot;2026 Lighting of the Ship at Martin&#39;s Park | Boston.gov&quot;
+          }
+        }
+      ],
+      &quot;path&quot;: {
+        &quot;alias&quot;: &quot;/calendar/2026-lighting-ship-martins-park&quot;,
+        &quot;pid&quot;: 573516,
+        &quot;langcode&quot;: &quot;und&quot;
+      },
+      &quot;rh_action&quot;: &quot;bundle_default&quot;,
+      &quot;rh_redirect&quot;: null,
+      &quot;rh_redirect_response&quot;: 301,
+      &quot;rh_redirect_fallback_action&quot;: &quot;bundle_default&quot;,
+      &quot;publish_on&quot;: null,
+      &quot;unpublish_on&quot;: &quot;2030-12-31T05:00:00+00:00&quot;,
+      &quot;content_translation_source&quot;: &quot;und&quot;,
+      &quot;content_translation_outdated&quot;: false,
+      &quot;published_at&quot;: &quot;2019-11-23T01:48:52+00:00&quot;,
+      &quot;body&quot;: {
+        &quot;value&quot;: &quot;&lt;p dir=\&quot;ltr\&quot;&gt;A special children’s celebration will be held on Saturday, Novem...&quot;,
+        &quot;format&quot;: &quot;filtered_html&quot;,
+        &quot;processed&quot;: &quot;&lt;p dir=\&quot;ltr\&quot;&gt;A special children’s celebration will be held on Saturday, Novem...&quot;,
+        &quot;summary&quot;: &quot;string&quot;
+      },
+      &quot;field_address&quot;: {
+        &quot;langcode&quot;: &quot;en&quot;,
+        &quot;country_code&quot;: &quot;US&quot;,
+        &quot;administrative_area&quot;: &quot;MA&quot;,
+        &quot;locality&quot;: &quot;Boston&quot;,
+        &quot;dependent_locality&quot;: null,
+        &quot;postal_code&quot;: &quot;02210&quot;,
+        &quot;address_line1&quot;: &quot;Martins Park&quot;,
+        &quot;address_line2&quot;: &quot;64 Sleeper Street&quot;,
+        &quot;address_line3&quot;: &quot;string&quot;
+      },
+      &quot;field_cancel_event&quot;: false,
+      &quot;field_city_hall&quot;: false,
+      &quot;field_city_sponsored&quot;: false,
+      &quot;field_cost&quot;: &quot;Free&quot;,
+      &quot;field_details_link&quot;: null,
+      &quot;field_email&quot;: &quot;Parks@boston.gov &quot;,
+      &quot;field_event_contact&quot;: &quot;Parks and Recreation Department&quot;,
+      &quot;field_event_date_recur&quot;: {
+        &quot;value&quot;: &quot;2026-11-28T17:00:00-05:00&quot;,
+        &quot;end_value&quot;: &quot;2026-11-28T18:00:00-05:00&quot;,
+        &quot;rrule&quot;: null,
+        &quot;timezone&quot;: &quot;America/New_York&quot;,
+        &quot;infinite&quot;: false
+      },
+      &quot;field_extra_info_event&quot;: null,
+      &quot;field_featured&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;field_intro_text&quot;: {
+        &quot;value&quot;: &quot;&lt;p&gt;Join us for Boston&#39;s newest holiday tradition!&lt;/p&gt;\r\n&quot;,
+        &quot;format&quot;: &quot;filtered_html&quot;,
+        &quot;processed&quot;: &quot;&lt;p&gt;Join us for Boston&#39;s newest holiday tradition!&lt;/p&gt;\n&quot;
+      },
+      &quot;field_manual_date&quot;: false,
+      &quot;field_metatags&quot;: null,
+      &quot;field_page_feedback&quot;: null,
+      &quot;field_phone_number&quot;: &quot;617-635-4505&quot;,
+      &quot;field_published_date&quot;: &quot;2016-11-03T12:08:00-04:00&quot;,
+      &quot;field_updated_date&quot;: &quot;2026-11-18T07:01:15-05:00&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;node_type&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;node_type--node_type&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;revision_uid&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;user--user&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;uid&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;user--user&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_components&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--newsletter&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_contacts&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;taxonomy_term--contact&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_content_feeds&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_event_type&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;taxonomy_term--event_type&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_intro_image&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;media--image&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_links&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_multiple_neighborhoods&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;taxonomy_term--neighborhoods&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_place_type&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;taxonomy_term--place_type&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_related&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;node--department_profile&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;node--place_profile&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;node--program_initiative_profile&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;node--topic_page&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_sidebar_components&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--sidebar_item&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_thumbnail&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;media--image&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--event">#/components/schemas/NodeEventResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/node/post</code>
+<span class="op-summary">List city news posts</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[node--post]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>node--post</code> (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;node--post&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;drupal_internal__nid&quot;: 9421,
+        &quot;drupal_internal__vid&quot;: 20028976,
+        &quot;langcode&quot;: &quot;en&quot;,
+        &quot;revision_timestamp&quot;: &quot;2025-11-26T15:16:02+00:00&quot;,
+        &quot;status&quot;: true,
+        &quot;title&quot;: &quot;Hot Work Safety Certificate Program Now Available&quot;,
+        &quot;created&quot;: &quot;2016-10-03T12:40:11+00:00&quot;,
+        &quot;changed&quot;: &quot;2025-11-26T15:16:02+00:00&quot;,
+        &quot;promote&quot;: false,
+        &quot;sticky&quot;: false,
+        &quot;default_langcode&quot;: true,
+        &quot;revision_translation_affected&quot;: true,
+        &quot;moderation_state&quot;: &quot;published&quot;,
+        &quot;scheduled_transition_date&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;scheduled_transition_state&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;metatag&quot;: [
+          {
+            &quot;tag&quot;: &quot;meta&quot;,
+            &quot;attributes&quot;: {
+              &quot;name&quot;: &quot;title&quot;,
+              &quot;content&quot;: &quot;Hot Work Safety Certificate Program Now Available | Boston.gov&quot;
+            }
+          }
+        ],
+        &quot;path&quot;: {
+          &quot;alias&quot;: &quot;/news/hot-work-safety-certificate-program-now-available&quot;,
+          &quot;pid&quot;: 572251,
+          &quot;langcode&quot;: &quot;und&quot;
+        },
+        &quot;rh_action&quot;: &quot;bundle_default&quot;,
+        &quot;rh_redirect&quot;: null,
+        &quot;rh_redirect_response&quot;: 301,
+        &quot;rh_redirect_fallback_action&quot;: &quot;bundle_default&quot;,
+        &quot;publish_on&quot;: null,
+        &quot;unpublish_on&quot;: &quot;2030-12-31T05:00:00+00:00&quot;,
+        &quot;content_translation_source&quot;: &quot;und&quot;,
+        &quot;content_translation_outdated&quot;: false,
+        &quot;published_at&quot;: &quot;2019-11-23T01:41:26+00:00&quot;,
+        &quot;body&quot;: {
+          &quot;value&quot;: &quot;&lt;p&gt;&lt;a href=\&quot;https://www.nfpa.org/product/51b-hot-work-safe-practices/olhwork#...&quot;,
+          &quot;format&quot;: &quot;filtered_html&quot;,
+          &quot;processed&quot;: &quot;&lt;p&gt;&lt;a href=\&quot;https://www.nfpa.org/product/51b-hot-work-safe-practices/olhwork#...&quot;,
+          &quot;summary&quot;: &quot;string&quot;
+        },
+        &quot;field_intro_text&quot;: {
+          &quot;value&quot;: &quot;&lt;p&gt;The new “Hot Work Safety Certification” program is available on the Nation...&quot;,
+          &quot;format&quot;: &quot;filtered_html&quot;,
+          &quot;processed&quot;: &quot;&lt;p&gt;The new “Hot Work Safety Certification” program is available on the Nation...&quot;
+        },
+        &quot;field_manual_date&quot;: false,
+        &quot;field_metatags&quot;: null,
+        &quot;field_page_feedback&quot;: null,
+        &quot;field_published_date&quot;: &quot;2016-10-03T08:30:00-04:00&quot;,
+        &quot;field_updated_date&quot;: &quot;2025-11-26T10:16:03-05:00&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;node_type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;node_type--node_type&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;revision_uid&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;user--user&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;uid&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;user--user&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_components&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--video&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_contact&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;taxonomy_term--contact&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_content_feeds&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;resources&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_intro_image&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media--image&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_news_tags&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;resources&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_place_type&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;resources&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_related&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;node--department_profile&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;node--program_initiative_profile&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_sidebar_components&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--sidebar_item&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_thumbnail&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media--image&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--post">#/components/schemas/NodePostResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-5">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/node/post/{id}</code>
+<span class="op-summary">Get node--post</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;node--post&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;drupal_internal__nid&quot;: 9421,
+      &quot;drupal_internal__vid&quot;: 20028976,
+      &quot;langcode&quot;: &quot;en&quot;,
+      &quot;revision_timestamp&quot;: &quot;2025-11-26T15:16:02+00:00&quot;,
+      &quot;status&quot;: true,
+      &quot;title&quot;: &quot;Hot Work Safety Certificate Program Now Available&quot;,
+      &quot;created&quot;: &quot;2016-10-03T12:40:11+00:00&quot;,
+      &quot;changed&quot;: &quot;2025-11-26T15:16:02+00:00&quot;,
+      &quot;promote&quot;: false,
+      &quot;sticky&quot;: false,
+      &quot;default_langcode&quot;: true,
+      &quot;revision_translation_affected&quot;: true,
+      &quot;moderation_state&quot;: &quot;published&quot;,
+      &quot;scheduled_transition_date&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;scheduled_transition_state&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;metatag&quot;: [
+        {
+          &quot;tag&quot;: &quot;meta&quot;,
+          &quot;attributes&quot;: {
+            &quot;name&quot;: &quot;title&quot;,
+            &quot;content&quot;: &quot;Hot Work Safety Certificate Program Now Available | Boston.gov&quot;
+          }
+        }
+      ],
+      &quot;path&quot;: {
+        &quot;alias&quot;: &quot;/news/hot-work-safety-certificate-program-now-available&quot;,
+        &quot;pid&quot;: 572251,
+        &quot;langcode&quot;: &quot;und&quot;
+      },
+      &quot;rh_action&quot;: &quot;bundle_default&quot;,
+      &quot;rh_redirect&quot;: null,
+      &quot;rh_redirect_response&quot;: 301,
+      &quot;rh_redirect_fallback_action&quot;: &quot;bundle_default&quot;,
+      &quot;publish_on&quot;: null,
+      &quot;unpublish_on&quot;: &quot;2030-12-31T05:00:00+00:00&quot;,
+      &quot;content_translation_source&quot;: &quot;und&quot;,
+      &quot;content_translation_outdated&quot;: false,
+      &quot;published_at&quot;: &quot;2019-11-23T01:41:26+00:00&quot;,
+      &quot;body&quot;: {
+        &quot;value&quot;: &quot;&lt;p&gt;&lt;a href=\&quot;https://www.nfpa.org/product/51b-hot-work-safe-practices/olhwork#...&quot;,
+        &quot;format&quot;: &quot;filtered_html&quot;,
+        &quot;processed&quot;: &quot;&lt;p&gt;&lt;a href=\&quot;https://www.nfpa.org/product/51b-hot-work-safe-practices/olhwork#...&quot;,
+        &quot;summary&quot;: &quot;string&quot;
+      },
+      &quot;field_intro_text&quot;: {
+        &quot;value&quot;: &quot;&lt;p&gt;The new “Hot Work Safety Certification” program is available on the Nation...&quot;,
+        &quot;format&quot;: &quot;filtered_html&quot;,
+        &quot;processed&quot;: &quot;&lt;p&gt;The new “Hot Work Safety Certification” program is available on the Nation...&quot;
+      },
+      &quot;field_manual_date&quot;: false,
+      &quot;field_metatags&quot;: null,
+      &quot;field_page_feedback&quot;: null,
+      &quot;field_published_date&quot;: &quot;2016-10-03T08:30:00-04:00&quot;,
+      &quot;field_updated_date&quot;: &quot;2025-11-26T10:16:03-05:00&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;node_type&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;node_type--node_type&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;revision_uid&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;user--user&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;uid&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;user--user&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_components&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--video&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_contact&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;taxonomy_term--contact&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_content_feeds&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_intro_image&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;media--image&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_news_tags&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_place_type&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_related&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;node--department_profile&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;node--program_initiative_profile&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_sidebar_components&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--sidebar_item&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_thumbnail&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;media--image&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--post">#/components/schemas/NodePostResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-6">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/node/article</code>
+<span class="op-summary">List informational articles</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[node--article]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>node--article</code> (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;node--article&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;drupal_internal__nid&quot;: 541,
+        &quot;drupal_internal__vid&quot;: 20545186,
+        &quot;langcode&quot;: &quot;en&quot;,
+        &quot;revision_timestamp&quot;: &quot;2026-09-14T15:59:17+00:00&quot;,
+        &quot;status&quot;: true,
+        &quot;title&quot;: &quot;Parking Ticket Fines and Codes&quot;,
+        &quot;created&quot;: &quot;2016-03-25T12:48:27+00:00&quot;,
+        &quot;changed&quot;: &quot;2026-09-14T15:59:17+00:00&quot;,
+        &quot;promote&quot;: false,
+        &quot;sticky&quot;: false,
+        &quot;default_langcode&quot;: true,
+        &quot;revision_translation_affected&quot;: true,
+        &quot;moderation_state&quot;: &quot;published&quot;,
+        &quot;scheduled_transition_date&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;scheduled_transition_state&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;metatag&quot;: [
+          {
+            &quot;tag&quot;: &quot;meta&quot;,
+            &quot;attributes&quot;: {
+              &quot;name&quot;: &quot;title&quot;,
+              &quot;content&quot;: &quot;Parking Ticket Fines and Codes | Boston.gov&quot;
+            }
+          }
+        ],
+        &quot;path&quot;: {
+          &quot;alias&quot;: &quot;/departments/parking-clerk/parking-ticket-fines-and-codes&quot;,
+          &quot;pid&quot;: 564816,
+          &quot;langcode&quot;: &quot;und&quot;
+        },
+        &quot;rh_action&quot;: &quot;bundle_default&quot;,
+        &quot;rh_redirect&quot;: null,
+        &quot;rh_redirect_response&quot;: 301,
+        &quot;rh_redirect_fallback_action&quot;: &quot;bundle_default&quot;,
+        &quot;publish_on&quot;: null,
+        &quot;unpublish_on&quot;: null,
+        &quot;content_translation_source&quot;: &quot;und&quot;,
+        &quot;content_translation_outdated&quot;: false,
+        &quot;published_at&quot;: &quot;2019-11-23T01:29:11+00:00&quot;,
+        &quot;body&quot;: {
+          &quot;value&quot;: &quot;&lt;table border=\&quot;1\&quot; cellpadding=\&quot;1\&quot; cellspacing=\&quot;1\&quot; width=\&quot;1010\&quot;&gt;\r\n\t&lt;thead&gt;\r\n\t\t...&quot;,
+          &quot;format&quot;: &quot;filtered_html&quot;,
+          &quot;processed&quot;: &quot;&lt;table border=\&quot;1\&quot; cellpadding=\&quot;1\&quot; cellspacing=\&quot;1\&quot; width=\&quot;1010\&quot; class=\&quot;respons...&quot;,
+          &quot;summary&quot;: &quot;string&quot;
+        },
+        &quot;field_hide_contact_form&quot;: false,
+        &quot;field_intro_text&quot;: {
+          &quot;value&quot;: &quot;&lt;p&gt;&lt;span&gt;Take a look at the different parking fines and common codes found on...&quot;,
+          &quot;format&quot;: &quot;filtered_html&quot;,
+          &quot;processed&quot;: &quot;&lt;p&gt;&lt;span&gt;Take a look at the different parking fines and common codes found on...&quot;
+        },
+        &quot;field_manual_date&quot;: false,
+        &quot;field_metatags&quot;: null,
+        &quot;field_page_feedback&quot;: null,
+        &quot;field_published_date&quot;: &quot;2026-09-14T11:59:18-04:00&quot;,
+        &quot;field_updated_date&quot;: &quot;2026-09-14T11:59:18-04:00&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;node_type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;node_type--node_type&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;revision_uid&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;user--user&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;uid&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;user--user&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_components&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--drawers&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;paragraph--text&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_contact&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;taxonomy_term--contact&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_content_feeds&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;resources&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_intro_image&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_sidebar_components&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--sidebar_item&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--article">#/components/schemas/NodeArticleResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-7">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/node/article/{id}</code>
+<span class="op-summary">Get node--article</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;node--article&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;drupal_internal__nid&quot;: 541,
+      &quot;drupal_internal__vid&quot;: 20545186,
+      &quot;langcode&quot;: &quot;en&quot;,
+      &quot;revision_timestamp&quot;: &quot;2026-09-14T15:59:17+00:00&quot;,
+      &quot;status&quot;: true,
+      &quot;title&quot;: &quot;Parking Ticket Fines and Codes&quot;,
+      &quot;created&quot;: &quot;2016-03-25T12:48:27+00:00&quot;,
+      &quot;changed&quot;: &quot;2026-09-14T15:59:17+00:00&quot;,
+      &quot;promote&quot;: false,
+      &quot;sticky&quot;: false,
+      &quot;default_langcode&quot;: true,
+      &quot;revision_translation_affected&quot;: true,
+      &quot;moderation_state&quot;: &quot;published&quot;,
+      &quot;scheduled_transition_date&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;scheduled_transition_state&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;metatag&quot;: [
+        {
+          &quot;tag&quot;: &quot;meta&quot;,
+          &quot;attributes&quot;: {
+            &quot;name&quot;: &quot;title&quot;,
+            &quot;content&quot;: &quot;Parking Ticket Fines and Codes | Boston.gov&quot;
+          }
+        }
+      ],
+      &quot;path&quot;: {
+        &quot;alias&quot;: &quot;/departments/parking-clerk/parking-ticket-fines-and-codes&quot;,
+        &quot;pid&quot;: 564816,
+        &quot;langcode&quot;: &quot;und&quot;
+      },
+      &quot;rh_action&quot;: &quot;bundle_default&quot;,
+      &quot;rh_redirect&quot;: null,
+      &quot;rh_redirect_response&quot;: 301,
+      &quot;rh_redirect_fallback_action&quot;: &quot;bundle_default&quot;,
+      &quot;publish_on&quot;: null,
+      &quot;unpublish_on&quot;: null,
+      &quot;content_translation_source&quot;: &quot;und&quot;,
+      &quot;content_translation_outdated&quot;: false,
+      &quot;published_at&quot;: &quot;2019-11-23T01:29:11+00:00&quot;,
+      &quot;body&quot;: {
+        &quot;value&quot;: &quot;&lt;table border=\&quot;1\&quot; cellpadding=\&quot;1\&quot; cellspacing=\&quot;1\&quot; width=\&quot;1010\&quot;&gt;\r\n\t&lt;thead&gt;\r\n\t\t...&quot;,
+        &quot;format&quot;: &quot;filtered_html&quot;,
+        &quot;processed&quot;: &quot;&lt;table border=\&quot;1\&quot; cellpadding=\&quot;1\&quot; cellspacing=\&quot;1\&quot; width=\&quot;1010\&quot; class=\&quot;respons...&quot;,
+        &quot;summary&quot;: &quot;string&quot;
+      },
+      &quot;field_hide_contact_form&quot;: false,
+      &quot;field_intro_text&quot;: {
+        &quot;value&quot;: &quot;&lt;p&gt;&lt;span&gt;Take a look at the different parking fines and common codes found on...&quot;,
+        &quot;format&quot;: &quot;filtered_html&quot;,
+        &quot;processed&quot;: &quot;&lt;p&gt;&lt;span&gt;Take a look at the different parking fines and common codes found on...&quot;
+      },
+      &quot;field_manual_date&quot;: false,
+      &quot;field_metatags&quot;: null,
+      &quot;field_page_feedback&quot;: null,
+      &quot;field_published_date&quot;: &quot;2026-09-14T11:59:18-04:00&quot;,
+      &quot;field_updated_date&quot;: &quot;2026-09-14T11:59:18-04:00&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;node_type&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;node_type--node_type&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;revision_uid&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;user--user&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;uid&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;user--user&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_components&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--drawers&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;paragraph--text&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_contact&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;taxonomy_term--contact&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_content_feeds&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_intro_image&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_sidebar_components&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--sidebar_item&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--article">#/components/schemas/NodeArticleResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-civic-directory">Civic Directory</h4>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/node/department_profile</code>
+<span class="op-summary">List city departments</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[node--department_profile]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>node--department_profile</code> (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;node--department_profile&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;drupal_internal__nid&quot;: 56,
+        &quot;drupal_internal__vid&quot;: 20551336,
+        &quot;langcode&quot;: &quot;en&quot;,
+        &quot;revision_timestamp&quot;: &quot;2026-09-18T17:28:41+00:00&quot;,
+        &quot;status&quot;: true,
+        &quot;title&quot;: &quot;Assessing&quot;,
+        &quot;created&quot;: &quot;2016-01-27T20:20:29+00:00&quot;,
+        &quot;changed&quot;: &quot;2026-09-18T17:28:41+00:00&quot;,
+        &quot;promote&quot;: false,
+        &quot;sticky&quot;: false,
+        &quot;default_langcode&quot;: true,
+        &quot;revision_translation_affected&quot;: true,
+        &quot;moderation_state&quot;: &quot;published&quot;,
+        &quot;scheduled_transition_date&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;scheduled_transition_state&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;metatag&quot;: [
+          {
+            &quot;tag&quot;: &quot;meta&quot;,
+            &quot;attributes&quot;: {
+              &quot;name&quot;: &quot;title&quot;,
+              &quot;content&quot;: &quot;Assessing | Boston.gov&quot;
+            }
+          }
+        ],
+        &quot;path&quot;: {
+          &quot;alias&quot;: &quot;/departments/assessing&quot;,
+          &quot;pid&quot;: 564426,
+          &quot;langcode&quot;: &quot;und&quot;
+        },
+        &quot;rh_action&quot;: &quot;bundle_default&quot;,
+        &quot;rh_redirect&quot;: null,
+        &quot;rh_redirect_response&quot;: 301,
+        &quot;rh_redirect_fallback_action&quot;: &quot;bundle_default&quot;,
+        &quot;publish_on&quot;: null,
+        &quot;unpublish_on&quot;: null,
+        &quot;content_translation_source&quot;: &quot;und&quot;,
+        &quot;content_translation_outdated&quot;: false,
+        &quot;published_at&quot;: &quot;2019-11-23T01:26:44+00:00&quot;,
+        &quot;body&quot;: {
+          &quot;value&quot;: &quot;&lt;h5&gt;&lt;strong&gt;Latest updates:&lt;/strong&gt;&lt;/h5&gt;\r\n\r\n&lt;p&gt;We are now in Fiscal Year 202...&quot;,
+          &quot;format&quot;: &quot;filtered_html&quot;,
+          &quot;processed&quot;: &quot;&lt;h5&gt;&lt;strong&gt;Latest updates:&lt;/strong&gt;&lt;/h5&gt;\n&lt;p&gt;We are now in Fiscal Year 2027, ...&quot;,
+          &quot;summary&quot;: &quot;string&quot;
+        },
+        &quot;field_address&quot;: {
+          &quot;langcode&quot;: &quot;en&quot;,
+          &quot;country_code&quot;: &quot;US&quot;,
+          &quot;administrative_area&quot;: &quot;MA&quot;,
+          &quot;locality&quot;: &quot;Boston&quot;,
+          &quot;postal_code&quot;: &quot;02201-2011&quot;,
+          &quot;address_line1&quot;: &quot;1 City Hall Square&quot;,
+          &quot;address_line2&quot;: &quot;Room 301&quot;,
+          &quot;address_line3&quot;: &quot;string&quot;
+        },
+        &quot;field_department_type&quot;: &quot;department&quot;,
+        &quot;field_email&quot;: &quot;assessing@boston.gov&quot;,
+        &quot;field_hide_contact_form&quot;: false,
+        &quot;field_intro_text&quot;: {
+          &quot;value&quot;: &quot;&lt;p&gt;Our mission is to accurately assess property and provide prompt and courte...&quot;,
+          &quot;format&quot;: &quot;full_html&quot;,
+          &quot;processed&quot;: &quot;&lt;p&gt;Our mission is to accurately assess property and provide prompt and courte...&quot;
+        },
+        &quot;field_link_url&quot;: null,
+        &quot;field_manual_date&quot;: false,
+        &quot;field_metatags&quot;: null,
+        &quot;field_page_feedback&quot;: null,
+        &quot;field_page_search&quot;: &quot;{\&quot;search_form\&quot;:-1,\&quot;search_button\&quot;:{\&quot;search_title\&quot;:\&quot;\&quot;,\&quot;search_placeholder_text...&quot;,
+        &quot;field_phone_number&quot;: &quot;617-635-4287&quot;,
+        &quot;field_published_date&quot;: &quot;2016-07-07T00:00:00-04:00&quot;,
+        &quot;field_select_contact_type&quot;: &quot;email&quot;,
+        &quot;field_updated_date&quot;: &quot;2026-09-18T13:28:43-04:00&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;node_type&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;node_type--node_type&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;revision_uid&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;user--user&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;uid&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;user--user&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_components&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--transaction_grid&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;paragraph--text&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;paragraph--photo&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;paragraph--drawers&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_icon&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;media--icon&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_operation_hours&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--custom_hours_text&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;field_sidebar_components&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph--sidebar_item&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;paragraph--sidebar_item_w_icon&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--department_profile">#/components/schemas/NodeDepartmentProfileResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/node/department_profile/{id}</code>
+<span class="op-summary">Get node--department_profile</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;node--department_profile&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;drupal_internal__nid&quot;: 56,
+      &quot;drupal_internal__vid&quot;: 20551336,
+      &quot;langcode&quot;: &quot;en&quot;,
+      &quot;revision_timestamp&quot;: &quot;2026-09-18T17:28:41+00:00&quot;,
+      &quot;status&quot;: true,
+      &quot;title&quot;: &quot;Assessing&quot;,
+      &quot;created&quot;: &quot;2016-01-27T20:20:29+00:00&quot;,
+      &quot;changed&quot;: &quot;2026-09-18T17:28:41+00:00&quot;,
+      &quot;promote&quot;: false,
+      &quot;sticky&quot;: false,
+      &quot;default_langcode&quot;: true,
+      &quot;revision_translation_affected&quot;: true,
+      &quot;moderation_state&quot;: &quot;published&quot;,
+      &quot;scheduled_transition_date&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;scheduled_transition_state&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;metatag&quot;: [
+        {
+          &quot;tag&quot;: &quot;meta&quot;,
+          &quot;attributes&quot;: {
+            &quot;name&quot;: &quot;title&quot;,
+            &quot;content&quot;: &quot;Assessing | Boston.gov&quot;
+          }
+        }
+      ],
+      &quot;path&quot;: {
+        &quot;alias&quot;: &quot;/departments/assessing&quot;,
+        &quot;pid&quot;: 564426,
+        &quot;langcode&quot;: &quot;und&quot;
+      },
+      &quot;rh_action&quot;: &quot;bundle_default&quot;,
+      &quot;rh_redirect&quot;: null,
+      &quot;rh_redirect_response&quot;: 301,
+      &quot;rh_redirect_fallback_action&quot;: &quot;bundle_default&quot;,
+      &quot;publish_on&quot;: null,
+      &quot;unpublish_on&quot;: null,
+      &quot;content_translation_source&quot;: &quot;und&quot;,
+      &quot;content_translation_outdated&quot;: false,
+      &quot;published_at&quot;: &quot;2019-11-23T01:26:44+00:00&quot;,
+      &quot;body&quot;: {
+        &quot;value&quot;: &quot;&lt;h5&gt;&lt;strong&gt;Latest updates:&lt;/strong&gt;&lt;/h5&gt;\r\n\r\n&lt;p&gt;We are now in Fiscal Year 202...&quot;,
+        &quot;format&quot;: &quot;filtered_html&quot;,
+        &quot;processed&quot;: &quot;&lt;h5&gt;&lt;strong&gt;Latest updates:&lt;/strong&gt;&lt;/h5&gt;\n&lt;p&gt;We are now in Fiscal Year 2027, ...&quot;,
+        &quot;summary&quot;: &quot;string&quot;
+      },
+      &quot;field_address&quot;: {
+        &quot;langcode&quot;: &quot;en&quot;,
+        &quot;country_code&quot;: &quot;US&quot;,
+        &quot;administrative_area&quot;: &quot;MA&quot;,
+        &quot;locality&quot;: &quot;Boston&quot;,
+        &quot;postal_code&quot;: &quot;02201-2011&quot;,
+        &quot;address_line1&quot;: &quot;1 City Hall Square&quot;,
+        &quot;address_line2&quot;: &quot;Room 301&quot;,
+        &quot;address_line3&quot;: &quot;string&quot;
+      },
+      &quot;field_department_type&quot;: &quot;department&quot;,
+      &quot;field_email&quot;: &quot;assessing@boston.gov&quot;,
+      &quot;field_hide_contact_form&quot;: false,
+      &quot;field_intro_text&quot;: {
+        &quot;value&quot;: &quot;&lt;p&gt;Our mission is to accurately assess property and provide prompt and courte...&quot;,
+        &quot;format&quot;: &quot;full_html&quot;,
+        &quot;processed&quot;: &quot;&lt;p&gt;Our mission is to accurately assess property and provide prompt and courte...&quot;
+      },
+      &quot;field_link_url&quot;: null,
+      &quot;field_manual_date&quot;: false,
+      &quot;field_metatags&quot;: null,
+      &quot;field_page_feedback&quot;: null,
+      &quot;field_page_search&quot;: &quot;{\&quot;search_form\&quot;:-1,\&quot;search_button\&quot;:{\&quot;search_title\&quot;:\&quot;\&quot;,\&quot;search_placeholder_text...&quot;,
+      &quot;field_phone_number&quot;: &quot;617-635-4287&quot;,
+      &quot;field_published_date&quot;: &quot;2016-07-07T00:00:00-04:00&quot;,
+      &quot;field_select_contact_type&quot;: &quot;email&quot;,
+      &quot;field_updated_date&quot;: &quot;2026-09-18T13:28:43-04:00&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;node_type&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;node_type--node_type&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;revision_uid&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;user--user&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;uid&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;user--user&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_components&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--transaction_grid&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;paragraph--text&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;paragraph--photo&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;paragraph--drawers&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_icon&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;media--icon&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_operation_hours&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--custom_hours_text&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;field_sidebar_components&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;paragraph--sidebar_item&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          {
+            &quot;type&quot;: &quot;paragraph--sidebar_item_w_icon&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--department_profile">#/components/schemas/NodeDepartmentProfileResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-node--event">
+<div class="card-head"><code class="op-path">node--event</code><span class="op-summary">Schema: <code>NodeEventResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>drupal_internal__nid</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>10836</code></span></td></tr>
+<tr><td><code>drupal_internal__vid</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>20682116</code></span></td></tr>
+<tr><td><code>langcode</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
+<tr><td><code>revision_timestamp</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-18T12:01:15+00:00</code></span></td></tr>
+<tr><td><code>status</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>2026 Lighting of the Ship at Martin&#39;s Park</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-11-03T17:43:56+00:00</code></span></td></tr>
+<tr><td><code>changed</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-18T12:01:15+00:00</code></span></td></tr>
+<tr><td><code>promote</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>sticky</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>default_langcode</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>revision_translation_affected</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>moderation_state</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>published</code></span></td></tr>
+<tr><td><code>scheduled_transition_date</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>scheduled_transition_state</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>metatag</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>path</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rh_action</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>bundle_default</code></span></td></tr>
+<tr><td><code>rh_redirect</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rh_redirect_response</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>301</code></span></td></tr>
+<tr><td><code>rh_redirect_fallback_action</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>bundle_default</code></span></td></tr>
+<tr><td><code>publish_on</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>unpublish_on</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2030-12-31T05:00:00+00:00</code></span></td></tr>
+<tr><td><code>content_translation_source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>und</code></span></td></tr>
+<tr><td><code>content_translation_outdated</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>published_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2019-11-23T01:48:52+00:00</code></span></td></tr>
+<tr><td><code>body</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_address</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_cancel_event</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_city_hall</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_city_sponsored</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_cost</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Free</code></span></td></tr>
+<tr><td><code>field_details_link</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_email</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Parks@boston.gov </code></span></td></tr>
+<tr><td><code>field_event_contact</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Parks and Recreation Department</code></span></td></tr>
+<tr><td><code>field_event_date_recur</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_extra_info_event</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_featured</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_intro_text</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_manual_date</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_metatags</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_page_feedback</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_phone_number</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>617-635-4505</code></span></td></tr>
+<tr><td><code>field_published_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-11-03T12:08:00-04:00</code></span></td></tr>
+<tr><td><code>field_updated_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-18T07:01:15-05:00</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>node_type</code></td><td>to-one</td><td><code>node_type--node_type</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>revision_uid</code></td><td>to-one</td><td><code>user--user</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>uid</code></td><td>to-one</td><td><code>user--user</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_components</code></td><td>to-many</td><td><code>paragraph--newsletter</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_contacts</code></td><td>to-many</td><td><code>taxonomy_term--contact</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_content_feeds</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_event_type</code></td><td>to-many</td><td><code>taxonomy_term--event_type</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_intro_image</code></td><td>to-one</td><td><code>media--image</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_links</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_multiple_neighborhoods</code></td><td>to-many</td><td><code>taxonomy_term--neighborhoods</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_place_type</code></td><td>to-many</td><td><code>taxonomy_term--place_type</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_related</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-node--department_profile">node--department_profile</a>, node--place_profile, node--program_initiative_profile, node--topic_page, <a class="ref-link" href="#res-node--article">node--article</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_sidebar_components</code></td><td>to-many</td><td><code>paragraph--sidebar_item</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_thumbnail</code></td><td>to-one</td><td><code>media--image</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-node--department_profile">
+<div class="card-head"><code class="op-path">node--department_profile</code><span class="op-summary">Schema: <code>NodeDepartmentProfileResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>drupal_internal__nid</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>56</code></span></td></tr>
+<tr><td><code>drupal_internal__vid</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>20551336</code></span></td></tr>
+<tr><td><code>langcode</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
+<tr><td><code>revision_timestamp</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-18T17:28:41+00:00</code></span></td></tr>
+<tr><td><code>status</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Assessing</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-01-27T20:20:29+00:00</code></span></td></tr>
+<tr><td><code>changed</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-18T17:28:41+00:00</code></span></td></tr>
+<tr><td><code>promote</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>sticky</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>default_langcode</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>revision_translation_affected</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>moderation_state</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>published</code></span></td></tr>
+<tr><td><code>scheduled_transition_date</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>scheduled_transition_state</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>metatag</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>path</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rh_action</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>bundle_default</code></span></td></tr>
+<tr><td><code>rh_redirect</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rh_redirect_response</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>301</code></span></td></tr>
+<tr><td><code>rh_redirect_fallback_action</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>bundle_default</code></span></td></tr>
+<tr><td><code>publish_on</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>unpublish_on</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>content_translation_source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>und</code></span></td></tr>
+<tr><td><code>content_translation_outdated</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>published_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2019-11-23T01:26:44+00:00</code></span></td></tr>
+<tr><td><code>body</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_address</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_department_type</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>department</code></span></td></tr>
+<tr><td><code>field_email</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>assessing@boston.gov</code></span></td></tr>
+<tr><td><code>field_hide_contact_form</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_intro_text</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_link_url</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_manual_date</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_metatags</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_page_feedback</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_page_search</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>{&quot;search_form&quot;:-1,&quot;search_button&quot;:{&quot;search_title&quot;:&quot;&quot;,&quot;search_placeholder_text...</code></span></td></tr>
+<tr><td><code>field_phone_number</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>617-635-4287</code></span></td></tr>
+<tr><td><code>field_published_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-07-07T00:00:00-04:00</code></span></td></tr>
+<tr><td><code>field_select_contact_type</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>email</code></span></td></tr>
+<tr><td><code>field_updated_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-18T13:28:43-04:00</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>node_type</code></td><td>to-one</td><td><code>node_type--node_type</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>revision_uid</code></td><td>to-one</td><td><code>user--user</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>uid</code></td><td>to-one</td><td><code>user--user</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_components</code></td><td>to-many</td><td><code>paragraph--transaction_grid, paragraph--text, paragraph--photo, paragraph--drawers, paragraph--group_of_links_mini_grid, paragraph--fyi, paragraph--3_column_w_image, paragraph--group_of_links_grid, paragraph--news_and_announcements, paragraph--video, paragraph--events_and_notices</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_icon</code></td><td>to-one</td><td><code>media--icon</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_operation_hours</code></td><td>to-many</td><td><code>paragraph--custom_hours_text</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_sidebar_components</code></td><td>to-many</td><td><code>paragraph--sidebar_item, paragraph--sidebar_item_w_icon</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-node--post">
+<div class="card-head"><code class="op-path">node--post</code><span class="op-summary">Schema: <code>NodePostResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>drupal_internal__nid</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>9421</code></span></td></tr>
+<tr><td><code>drupal_internal__vid</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>20028976</code></span></td></tr>
+<tr><td><code>langcode</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
+<tr><td><code>revision_timestamp</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-11-26T15:16:02+00:00</code></span></td></tr>
+<tr><td><code>status</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Hot Work Safety Certificate Program Now Available</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-10-03T12:40:11+00:00</code></span></td></tr>
+<tr><td><code>changed</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-11-26T15:16:02+00:00</code></span></td></tr>
+<tr><td><code>promote</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>sticky</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>default_langcode</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>revision_translation_affected</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>moderation_state</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>published</code></span></td></tr>
+<tr><td><code>scheduled_transition_date</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>scheduled_transition_state</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>metatag</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>path</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rh_action</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>bundle_default</code></span></td></tr>
+<tr><td><code>rh_redirect</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rh_redirect_response</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>301</code></span></td></tr>
+<tr><td><code>rh_redirect_fallback_action</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>bundle_default</code></span></td></tr>
+<tr><td><code>publish_on</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>unpublish_on</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2030-12-31T05:00:00+00:00</code></span></td></tr>
+<tr><td><code>content_translation_source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>und</code></span></td></tr>
+<tr><td><code>content_translation_outdated</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>published_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2019-11-23T01:41:26+00:00</code></span></td></tr>
+<tr><td><code>body</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_intro_text</code></td><td><code>object | null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_manual_date</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_metatags</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_page_feedback</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_published_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-10-03T08:30:00-04:00</code></span></td></tr>
+<tr><td><code>field_updated_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-11-26T10:16:03-05:00</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>node_type</code></td><td>to-one</td><td><code>node_type--node_type</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>revision_uid</code></td><td>to-one</td><td><code>user--user</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>uid</code></td><td>to-one</td><td><code>user--user</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_components</code></td><td>to-many</td><td><code>paragraph--video</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_contact</code></td><td>to-many</td><td><code>taxonomy_term--contact</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_content_feeds</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_intro_image</code></td><td>to-one</td><td><code>media--image</code></td><td><span class="meta-note">nullable &middot; includes links</span></td></tr>
+<tr><td><code>field_news_tags</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_place_type</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_related</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-node--department_profile">node--department_profile</a>, node--program_initiative_profile</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_sidebar_components</code></td><td>to-many</td><td><code>paragraph--sidebar_item</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_thumbnail</code></td><td>to-one</td><td><code>media--image</code></td><td><span class="meta-note">nullable &middot; includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-node--article">
+<div class="card-head"><code class="op-path">node--article</code><span class="op-summary">Schema: <code>NodeArticleResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>drupal_internal__nid</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>541</code></span></td></tr>
+<tr><td><code>drupal_internal__vid</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>20545186</code></span></td></tr>
+<tr><td><code>langcode</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
+<tr><td><code>revision_timestamp</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-14T15:59:17+00:00</code></span></td></tr>
+<tr><td><code>status</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Parking Ticket Fines and Codes</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-03-25T12:48:27+00:00</code></span></td></tr>
+<tr><td><code>changed</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-14T15:59:17+00:00</code></span></td></tr>
+<tr><td><code>promote</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>sticky</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>default_langcode</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>revision_translation_affected</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>moderation_state</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>published</code></span></td></tr>
+<tr><td><code>scheduled_transition_date</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>scheduled_transition_state</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>metatag</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>path</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rh_action</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>bundle_default</code></span></td></tr>
+<tr><td><code>rh_redirect</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rh_redirect_response</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>301</code></span></td></tr>
+<tr><td><code>rh_redirect_fallback_action</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>bundle_default</code></span></td></tr>
+<tr><td><code>publish_on</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>unpublish_on</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>content_translation_source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>und</code></span></td></tr>
+<tr><td><code>content_translation_outdated</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>published_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2019-11-23T01:29:11+00:00</code></span></td></tr>
+<tr><td><code>body</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_hide_contact_form</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_intro_text</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_manual_date</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>field_metatags</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_page_feedback</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>field_published_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-14T11:59:18-04:00</code></span></td></tr>
+<tr><td><code>field_updated_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-14T11:59:18-04:00</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>node_type</code></td><td>to-one</td><td><code>node_type--node_type</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>revision_uid</code></td><td>to-one</td><td><code>user--user</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>uid</code></td><td>to-one</td><td><code>user--user</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_components</code></td><td>to-many</td><td><code>paragraph--drawers, paragraph--text</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_contact</code></td><td>to-many</td><td><code>taxonomy_term--contact</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_content_feeds</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>field_intro_image</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">nullable &middot; includes links</span></td></tr>
+<tr><td><code>field_sidebar_components</code></td><td>to-many</td><td><code>paragraph--sidebar_item</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-JsonApiObject"><summary><code>JsonApiObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;1.1&quot;
+    },
+    &quot;ext&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;profile&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-LinkObject"><summary><code>LinkObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;href&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    &quot;rel&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;describedby&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hreflang&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      ]
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;href&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Link"><summary><code>Link</code></summary><pre>{
+  &quot;anyOf&quot;: [
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-LinkObject">#/components/schemas/LinkObject</a>&quot;
+    },
+    {
+      &quot;type&quot;: &quot;null&quot;
+    }
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Links"><summary><code>Links</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaginationLinks"><summary><code>PaginationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;self&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;first&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;prev&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;next&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;last&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ResourceIdentifier"><summary><code>ResourceIdentifier</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;lid&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ErrorSource"><summary><code>ErrorSource</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;pointer&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;parameter&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;header&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorObject"><summary><code>ErrorObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;detail&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;source&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorSource">#/components/schemas/ErrorSource</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorDocument"><summary><code>ErrorDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;errors&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorObject">#/components/schemas/ErrorObject</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;errors&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodeEventDocument"><summary><code>NodeEventDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--event">#/components/schemas/NodeEventResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodeEventCollectionDocument"><summary><code>NodeEventCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--event">#/components/schemas/NodeEventResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodeDepartmentProfileDocument"><summary><code>NodeDepartmentProfileDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--department_profile">#/components/schemas/NodeDepartmentProfileResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodeDepartmentProfileCollectionDocument"><summary><code>NodeDepartmentProfileCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--department_profile">#/components/schemas/NodeDepartmentProfileResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodePostDocument"><summary><code>NodePostDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--post">#/components/schemas/NodePostResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodePostCollectionDocument"><summary><code>NodePostCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--post">#/components/schemas/NodePostResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodeArticleDocument"><summary><code>NodeArticleDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--article">#/components/schemas/NodeArticleResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodeArticleCollectionDocument"><summary><code>NodeArticleCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-node--article">#/components/schemas/NodeArticleResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</main>
+</div>
+</body>
+</html>

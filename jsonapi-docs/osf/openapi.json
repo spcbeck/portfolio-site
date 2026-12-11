@@ -803,31 +803,28 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "THE ATemporal METAPHYSICAL LOCK"
+            "example": "Structure of PID-5 Traits in a Clinical Sample: A Comparison Among Methods"
           },
           "description": {
             "type": "string",
-            "example": "==========================================\nAMENDMENT ONE: ROOT NODE CODE FOR ..."
+            "example": "This study aims to examine the lower-order structure of the PID-5 in a large,..."
           },
           "category": {
             "type": "string",
             "example": "project"
           },
           "custom_citation": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "null"
           },
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-06-02T22:15:31.754500"
+            "example": "2026-02-17T15:41:50.116865"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T08:58:41.092058"
+            "example": "2026-12-11T09:02:37.370905"
           },
           "registration": {
             "type": "boolean",
@@ -847,7 +844,9 @@
           },
           "tags": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "string"
+            }
           },
           "access_requests_enabled": {
             "type": "boolean",
@@ -864,7 +863,7 @@
                 "items": {}
               },
               "year": {
-                "type": "string"
+                "type": "null"
               }
             }
           },
@@ -899,13 +898,56 @@
           },
           "subjects": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "example": "584240da54be81056cecaaaa"
+                  },
+                  "text": {
+                    "type": "string",
+                    "example": "Medicine and Health Sciences"
+                  }
+                }
+              }
+            }
           }
         }
       },
       "NodesRelationships": {
         "type": "object",
         "properties": {
+          "license": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "licenses"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
           "children": {
             "type": "object",
             "properties": {
@@ -1381,62 +1423,6 @@
             "properties": {
               "data": {
                 "$ref": "#/components/schemas/ResourceIdentifier"
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
-          "license": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "const": "licenses"
-                  },
-                  "id": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "id"
-                ]
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
-          "template_node": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "const": "nodes"
-                  },
-                  "id": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "id"
-                ]
               },
               "links": {
                 "$ref": "#/components/schemas/Links"

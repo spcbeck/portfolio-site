@@ -1,0 +1,1277 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GeckoTerminal DEX API",
+    "version": "2.0",
+    "description": "Public on-chain DEX networks, exchanges, and trending liquidity pools JSON:API service."
+  },
+  "servers": [
+    {
+      "url": "https://api.geckoterminal.com/api/v2"
+    }
+  ],
+  "paths": {
+    "/networks": {
+      "get": {
+        "tags": [
+          "Networks"
+        ],
+        "summary": "List supported blockchain networks",
+        "parameters": [
+          {
+            "name": "fields[network]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `network` (name, coingecko_asset_platform_id).",
+            "schema": {
+              "type": "string",
+              "example": "name,coingecko_asset_platform_id"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NetworkResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/networks/{id}": {
+      "get": {
+        "tags": [
+          "Networks"
+        ],
+        "summary": "Get network",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NetworkResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/networks/eth/dexes": {
+      "get": {
+        "tags": [
+          "Exchanges & Pools"
+        ],
+        "summary": "List DEXs on Ethereum",
+        "parameters": [
+          {
+            "name": "fields[dex]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `dex` (name).",
+            "schema": {
+              "type": "string",
+              "example": "name"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DexResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/networks/eth/dexes/{id}": {
+      "get": {
+        "tags": [
+          "Exchanges & Pools"
+        ],
+        "summary": "Get dex",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/DexResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/networks/eth/trending_pools": {
+      "get": {
+        "tags": [
+          "Exchanges & Pools"
+        ],
+        "summary": "List trending Ethereum pools",
+        "parameters": [
+          {
+            "name": "fields[pool]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `pool` (base_token_price_usd, base_token_price_native_currency, quote_token_price_usd, quote_token_price_native_currency, base_token_price_quote_token).",
+            "schema": {
+              "type": "string",
+              "example": "base_token_price_usd,base_token_price_native_currency,quote_token_price_usd,quote_token_price_native_currency,base_token_price_quote_token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PoolResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/networks/eth/trending_pools/{id}": {
+      "get": {
+        "tags": [
+          "Exchanges & Pools"
+        ],
+        "summary": "Get pool",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/PoolResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiObject": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.1"
+          },
+          "ext": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "LinkObject": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "describedby": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "hreflang": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "href"
+        ]
+      },
+      "Link": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          {
+            "$ref": "#/components/schemas/LinkObject"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "last": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "ResourceIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lid": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorObject"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "NetworkAttributes": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Ethereum"
+          },
+          "coingecko_asset_platform_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "ethereum"
+          }
+        }
+      },
+      "NetworkResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "network"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NetworkAttributes"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NetworkDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NetworkResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NetworkCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NetworkResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "DexAttributes": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Uniswap V2"
+          }
+        }
+      },
+      "DexResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "dex"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/DexAttributes"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "DexDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DexResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "DexCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DexResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "PoolAttributes": {
+        "type": "object",
+        "properties": {
+          "base_token_price_usd": {
+            "type": "string",
+            "example": "0.0111477846997758"
+          },
+          "base_token_price_native_currency": {
+            "type": "string",
+            "example": "0.00000776118961240355"
+          },
+          "quote_token_price_usd": {
+            "type": "string",
+            "example": "1436.35"
+          },
+          "quote_token_price_native_currency": {
+            "type": "string",
+            "example": "1.0"
+          },
+          "base_token_price_quote_token": {
+            "type": "string",
+            "example": "0.000007761189612"
+          },
+          "quote_token_price_base_token": {
+            "type": "string",
+            "example": "128846.2271817"
+          },
+          "address": {
+            "type": "string",
+            "example": "0x7e01e045655152bce641d52e3e178cea217bb1e278f7591b4d680621e2851179"
+          },
+          "name": {
+            "type": "string",
+            "example": "VEPE / ETH"
+          },
+          "pool_created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-09T21:06:23Z"
+          },
+          "fdv_usd": {
+            "type": "string",
+            "example": "11113281.8253059"
+          },
+          "market_cap_usd": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "1514903885.22003"
+          },
+          "price_change_percentage": {
+            "type": "object",
+            "properties": {
+              "m5": {
+                "type": "string",
+                "example": "-3.517"
+              },
+              "m15": {
+                "type": "string",
+                "example": "-13.444"
+              },
+              "m30": {
+                "type": "string",
+                "example": "-11.029"
+              },
+              "h1": {
+                "type": "string",
+                "example": "-14.279"
+              },
+              "h6": {
+                "type": "string",
+                "example": "-9.678"
+              },
+              "h24": {
+                "type": "string",
+                "example": "108.878"
+              }
+            }
+          },
+          "transactions": {
+            "type": "object",
+            "properties": {
+              "m5": {
+                "type": "object",
+                "properties": {
+                  "buys": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 6
+                  },
+                  "sells": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 2
+                  },
+                  "buyers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 6
+                  },
+                  "sellers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 2
+                  },
+                  "unique_traders": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 8
+                  }
+                }
+              },
+              "m15": {
+                "type": "object",
+                "properties": {
+                  "buys": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 18
+                  },
+                  "sells": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 9
+                  },
+                  "buyers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 18
+                  },
+                  "sellers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 9
+                  },
+                  "unique_traders": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 27
+                  }
+                }
+              },
+              "m30": {
+                "type": "object",
+                "properties": {
+                  "buys": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 40
+                  },
+                  "sells": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 14
+                  },
+                  "buyers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 40
+                  },
+                  "sellers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 14
+                  },
+                  "unique_traders": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 54
+                  }
+                }
+              },
+              "h1": {
+                "type": "object",
+                "properties": {
+                  "buys": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 80
+                  },
+                  "sells": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 25
+                  },
+                  "buyers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 78
+                  },
+                  "sellers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 24
+                  },
+                  "unique_traders": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 102
+                  }
+                }
+              },
+              "h6": {
+                "type": "object",
+                "properties": {
+                  "buys": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 612
+                  },
+                  "sells": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 166
+                  },
+                  "buyers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 198
+                  },
+                  "sellers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 113
+                  },
+                  "unique_traders": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 311
+                  }
+                }
+              },
+              "h24": {
+                "type": "object",
+                "properties": {
+                  "buys": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 2312
+                  },
+                  "sells": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 715
+                  },
+                  "buyers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 623
+                  },
+                  "sellers": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 233
+                  },
+                  "unique_traders": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 850
+                  }
+                }
+              }
+            }
+          },
+          "volume_usd": {
+            "type": "object",
+            "properties": {
+              "m5": {
+                "type": "string",
+                "example": "6653.4425155898"
+              },
+              "m15": {
+                "type": "string",
+                "example": "26885.5792117555"
+              },
+              "m30": {
+                "type": "string",
+                "example": "48151.8494206413"
+              },
+              "h1": {
+                "type": "string",
+                "example": "89421.1824885796"
+              },
+              "h6": {
+                "type": "string",
+                "example": "634797.935846059"
+              },
+              "h24": {
+                "type": "string",
+                "example": "2403760.89127523"
+              }
+            }
+          },
+          "reserve_in_usd": {
+            "type": "string",
+            "example": "252762.4094"
+          }
+        }
+      },
+      "PoolRelationships": {
+        "type": "object",
+        "properties": {
+          "base_token": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "token"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "quote_token": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "token"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "dex": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "dex"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "PoolResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "pool"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/PoolAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/PoolRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "PoolDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PoolResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "PoolCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoolResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}
