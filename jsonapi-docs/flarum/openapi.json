@@ -1,0 +1,1665 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Flarum Community API",
+    "version": "1.0",
+    "description": "Public Flarum discussion forum JSON:API endpoints, inferred directly from live API responses."
+  },
+  "servers": [
+    {
+      "url": "https://discuss.flarum.org/api"
+    }
+  ],
+  "paths": {
+    "/discussions": {
+      "get": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "List forum discussions",
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Comma-separated relationship paths to include (tags, lastPostedUser, user).",
+            "schema": {
+              "type": "string",
+              "example": "tags"
+            }
+          },
+          {
+            "name": "fields[discussions]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `discussions` (title, slug, commentCount, participantCount, createdAt).",
+            "schema": {
+              "type": "string",
+              "example": "title,slug,commentCount,participantCount,createdAt"
+            }
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "0-based item offset.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Maximum number of items to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DiscussionsResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "included": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/TagsResource"
+                          },
+                          {
+                            "$ref": "#/components/schemas/UsersResource"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discussions/{id}": {
+      "get": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Get discussion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Comma-separated relationship paths (tags, lastPostedUser, user).",
+            "schema": {
+              "type": "string",
+              "example": "tags"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/DiscussionsResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    },
+                    "included": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/TagsResource"
+                          },
+                          {
+                            "$ref": "#/components/schemas/UsersResource"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tags": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "summary": "List discussion tags",
+        "parameters": [
+          {
+            "name": "fields[tags]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `tags` (name, description, slug, color, icon).",
+            "schema": {
+              "type": "string",
+              "example": "name,description,slug,color,icon"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TagsResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tags/{id}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "summary": "Get tag",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/TagsResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiObject": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.1"
+          },
+          "ext": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "LinkObject": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "describedby": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "hreflang": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "href"
+        ]
+      },
+      "Link": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          {
+            "$ref": "#/components/schemas/LinkObject"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "last": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "ResourceIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lid": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorObject"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "DiscussionsAttributes": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Flarum 2.1 beta: Your forum, connected"
+          },
+          "slug": {
+            "type": "string",
+            "example": "40532-flarum-21-beta-your-forum-connected"
+          },
+          "commentCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 21
+          },
+          "participantCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 12
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-27T08:00:53+00:00"
+          },
+          "lastPostedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T07:16:32+00:00"
+          },
+          "lastPostNumber": {
+            "type": "integer",
+            "format": "int64",
+            "example": 23
+          },
+          "canReply": {
+            "type": "boolean",
+            "example": false
+          },
+          "canRename": {
+            "type": "boolean",
+            "example": false
+          },
+          "canDelete": {
+            "type": "boolean",
+            "example": false
+          },
+          "canHide": {
+            "type": "boolean",
+            "example": false
+          },
+          "canViewWhoTypes": {
+            "type": "boolean",
+            "example": false
+          },
+          "canTag": {
+            "type": "boolean",
+            "example": false
+          },
+          "isApproved": {
+            "type": "boolean",
+            "example": true
+          },
+          "subscription": {
+            "type": "null"
+          },
+          "canMerge": {
+            "type": "boolean",
+            "example": false
+          },
+          "canSelectBestAnswer": {
+            "type": "boolean",
+            "example": false
+          },
+          "hasBestAnswer": {
+            "type": "boolean",
+            "example": false
+          },
+          "bestAnswerSetAt": {
+            "type": "null"
+          },
+          "canDownloadFiles": {
+            "type": "boolean",
+            "example": false
+          },
+          "canStartPoll": {
+            "type": "boolean",
+            "example": false
+          },
+          "isLocked": {
+            "type": "boolean",
+            "example": false
+          },
+          "canLock": {
+            "type": "boolean",
+            "example": false
+          },
+          "isSticky": {
+            "type": "boolean",
+            "example": true
+          },
+          "canSticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "seeVotes": {
+            "type": "boolean",
+            "example": false
+          },
+          "canVote": {
+            "type": "boolean",
+            "example": false
+          },
+          "detectedLang": {
+            "type": "string",
+            "example": "en"
+          },
+          "canSplit": {
+            "type": "boolean",
+            "example": false
+          },
+          "shareUrl": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://discuss.flarum.org/d/40532"
+          },
+          "fof-prevent-necrobumping": {
+            "type": "null"
+          },
+          "isFirstMoved": {
+            "type": "boolean",
+            "example": false
+          },
+          "canMarkUnread": {
+            "type": "boolean",
+            "example": false
+          },
+          "replyTemplate": {
+            "type": "null"
+          },
+          "canManageReplyTemplates": {
+            "type": "boolean",
+            "example": false
+          },
+          "bookmarked": {
+            "type": "boolean",
+            "example": false
+          },
+          "hasPoll": {
+            "type": "boolean",
+            "example": false
+          },
+          "firstPostExcerpt": {
+            "type": "string",
+            "example": "Flarum 2.1 Beta Six weeks after Flarum 2.0, the first beta of Flarum 2.1 is r..."
+          }
+        }
+      },
+      "DiscussionsRelationships": {
+        "type": "object",
+        "properties": {
+          "firstPost": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "posts"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "lastPost": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "posts"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "hideUser": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "bestAnswerPost": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "bestAnswerUser": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "seoMeta": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "seoMeta"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "tags": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "tags"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "mostRelevantPost": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "lastPostedUser": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "users"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "users"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "DiscussionsResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "discussions"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/DiscussionsAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/DiscussionsRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "DiscussionsDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscussionsResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "DiscussionsCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiscussionsResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "TagsAttributes": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Meta"
+          },
+          "description": {
+            "type": "string",
+            "example": "Discussion about this community: its organisation and how we can improve it."
+          },
+          "slug": {
+            "type": "string",
+            "example": "meta"
+          },
+          "color": {
+            "type": "string",
+            "example": "#E7672E"
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "fa-light fa-flag"
+          },
+          "iconImageUrl": {
+            "type": "null"
+          },
+          "iconImageSrcset": {
+            "type": "null"
+          },
+          "isHidden": {
+            "type": "boolean",
+            "example": false
+          },
+          "isPrimary": {
+            "type": "boolean",
+            "example": true
+          },
+          "discussionCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 416
+          },
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "example": 6
+          },
+          "defaultSort": {
+            "type": "null"
+          },
+          "isChild": {
+            "type": "boolean",
+            "example": false
+          },
+          "lastPostedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": "2026-12-11T07:16:32+00:00"
+          },
+          "canStartDiscussion": {
+            "type": "boolean",
+            "example": false
+          },
+          "canAddToDiscussion": {
+            "type": "boolean",
+            "example": false
+          },
+          "isQnA": {
+            "type": "boolean",
+            "example": false
+          },
+          "subscription": {
+            "type": "null"
+          },
+          "template": {
+            "type": "string",
+            "example": "### The issue\n\n> Post some information here like what you expected to see, bu..."
+          }
+        }
+      },
+      "TagsRelationships": {
+        "type": "object",
+        "properties": {
+          "lastPostedDiscussion": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "discussions"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "tags"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "TagsResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "tags"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/TagsAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/TagsRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "TagsDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TagsResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "TagsCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TagsResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "UsersAttributes": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "example": "KBExit"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Karl"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://discuss.flarum.org/assets/avatars/mlSl2ApLMieah3BS.webp"
+          },
+          "avatarSrcset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp 1x, https://d..."
+          },
+          "hasUploadedAvatar": {
+            "type": "boolean",
+            "example": true
+          },
+          "slug": {
+            "type": "string",
+            "example": "KBExit"
+          },
+          "joinTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-04-26T17:51:29+00:00"
+          },
+          "discussionCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 82
+          },
+          "commentCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2967
+          },
+          "lastSeenAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-10T22:03:17+00:00"
+          },
+          "canEdit": {
+            "type": "boolean",
+            "example": false
+          },
+          "canEditAvatar": {
+            "type": "boolean",
+            "example": false
+          },
+          "canEditCredentials": {
+            "type": "boolean",
+            "example": false
+          },
+          "canEditGroups": {
+            "type": "boolean",
+            "example": false
+          },
+          "canDelete": {
+            "type": "boolean",
+            "example": false
+          },
+          "canSuspend": {
+            "type": "boolean",
+            "example": false
+          },
+          "canModerateExports": {
+            "type": "boolean",
+            "example": false
+          },
+          "bestAnswerCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 31
+          },
+          "points": {
+            "type": "integer",
+            "format": "int64",
+            "example": 15
+          },
+          "canHaveVotingNotifications": {
+            "type": "boolean",
+            "example": true
+          },
+          "bio": {
+            "type": "string",
+            "example": "Korean American, U.S. Marine Corps Veteran, Engineer, Dad, Subaru and Linux E..."
+          },
+          "bioHtml": {
+            "type": "null"
+          },
+          "canViewBio": {
+            "type": "boolean",
+            "example": true
+          },
+          "canEditBio": {
+            "type": "boolean",
+            "example": false
+          },
+          "canBeFollowed": {
+            "type": "boolean",
+            "example": false
+          },
+          "followUsers": {
+            "type": "null"
+          },
+          "canViewWarnings": {
+            "type": "boolean",
+            "example": false
+          },
+          "canManageWarnings": {
+            "type": "boolean",
+            "example": false
+          },
+          "canDeleteWarnings": {
+            "type": "boolean",
+            "example": false
+          },
+          "ignored": {
+            "type": "boolean",
+            "example": false
+          },
+          "canBeIgnored": {
+            "type": "boolean",
+            "example": false
+          },
+          "showIPCountry": {
+            "type": "boolean",
+            "example": true
+          },
+          "canSpamblock": {
+            "type": "boolean",
+            "example": false
+          },
+          "canEditNickname": {
+            "type": "boolean",
+            "example": false
+          },
+          "fof-upload-uploadCountCurrent": {
+            "type": "integer",
+            "format": "int64",
+            "example": 352
+          },
+          "fof-upload-uploadCountAll": {
+            "type": "integer",
+            "format": "int64",
+            "example": 352
+          },
+          "followed": {
+            "type": "null"
+          },
+          "followerCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 6
+          },
+          "followingCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "visibleWarningCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          }
+        }
+      },
+      "UsersRelationships": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "groups"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "twoFactor": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "UsersResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "users"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/UsersAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/UsersRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "UsersDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UsersResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "UsersCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsersResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "GroupsAttributes": {
+        "type": "object",
+        "properties": {
+          "nameSingular": {
+            "type": "string",
+            "example": "Moderator"
+          },
+          "namePlural": {
+            "type": "string",
+            "example": "Moderators"
+          },
+          "color": {
+            "type": "string",
+            "example": "#80349E"
+          },
+          "icon": {
+            "type": "string",
+            "example": "fa-duotone fa-bolt"
+          },
+          "iconImageUrl": {
+            "type": "null"
+          },
+          "iconImageSrcset": {
+            "type": "null"
+          },
+          "isHidden": {
+            "type": "boolean",
+            "example": false
+          },
+          "position": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1
+          },
+          "canMessage": {
+            "type": "boolean",
+            "example": false
+          }
+        }
+      },
+      "GroupsResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "groups"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/GroupsAttributes"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "GroupsDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroupsResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "GroupsCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupsResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

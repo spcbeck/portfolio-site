@@ -1,0 +1,2007 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DataCite REST API",
+    "version": "2.0",
+    "description": "Public scholarly DOI metadata JSON:API service, inferred directly from live API responses."
+  },
+  "servers": [
+    {
+      "url": "https://api.datacite.org"
+    }
+  ],
+  "paths": {
+    "/dois": {
+      "get": {
+        "tags": [
+          "DOIs"
+        ],
+        "summary": "List registered DOIs",
+        "parameters": [
+          {
+            "name": "fields[dois]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `dois` (doi, identifiers, creators, titles, publisher).",
+            "schema": {
+              "type": "string",
+              "example": "doi,identifiers,creators,titles,publisher"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DoisResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dois/{id}": {
+      "get": {
+        "tags": [
+          "DOIs"
+        ],
+        "summary": "Get doi",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/DoisResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/providers": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "List DataCite member providers",
+        "parameters": [
+          {
+            "name": "fields[providers]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `providers` (name, displayName, symbol, website, description).",
+            "schema": {
+              "type": "string",
+              "example": "name,displayName,symbol,website,description"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ProvidersResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/providers/{id}": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Get provider",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/ProvidersResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clients": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "List repository clients",
+        "parameters": [
+          {
+            "name": "fields[clients]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `clients` (name, symbol, year, alternateName, description).",
+            "schema": {
+              "type": "string",
+              "example": "name,symbol,year,alternateName,description"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ClientsResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clients/{id}": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Get client",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/ClientsResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prefixes": {
+      "get": {
+        "tags": [
+          "DOIs"
+        ],
+        "summary": "List DOI prefixes",
+        "parameters": [
+          {
+            "name": "fields[prefixes]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `prefixes` (prefix, createdAt).",
+            "schema": {
+              "type": "string",
+              "example": "prefix,createdAt"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PrefixesResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prefixes/{id}": {
+      "get": {
+        "tags": [
+          "DOIs"
+        ],
+        "summary": "Get prefixe",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/PrefixesResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiObject": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.1"
+          },
+          "ext": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "LinkObject": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "describedby": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "hreflang": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "href"
+        ]
+      },
+      "Link": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          {
+            "$ref": "#/components/schemas/LinkObject"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "last": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "ResourceIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lid": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorObject"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "DoisAttributes": {
+        "type": "object",
+        "properties": {
+          "doi": {
+            "type": "string",
+            "example": "10.21268/20250114-1"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "identifier": {
+                  "type": "string",
+                  "example": "clausthal_mods_00002813"
+                },
+                "identifierType": {
+                  "type": "string",
+                  "example": "MyCoRe"
+                }
+              }
+            }
+          },
+          "creators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nameType": {
+                  "type": "string",
+                  "example": "Personal"
+                },
+                "givenName": {
+                  "type": "string",
+                  "example": "Walter"
+                },
+                "familyName": {
+                  "type": "string",
+                  "example": "Hermülheim"
+                },
+                "name": {
+                  "type": "string",
+                  "example": "Hermülheim, Walter"
+                },
+                "affiliation": {
+                  "type": "array",
+                  "items": {}
+                },
+                "nameIdentifiers": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "titles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lang": {
+                  "type": "string",
+                  "example": "en"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "The mine manager’s guide to underground emergency response: TUC-lectures on m..."
+                }
+              }
+            }
+          },
+          "publisher": {
+            "type": "string",
+            "example": "TU Clausthal"
+          },
+          "container": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "publicationYear": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2025
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "example": "Mine Rescue"
+                }
+              }
+            }
+          },
+          "contributors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nameType": {
+                  "type": "string",
+                  "example": "Organizational"
+                },
+                "name": {
+                  "type": "string",
+                  "example": "Universitätsbibliothek der TU Clausthal"
+                },
+                "contributorType": {
+                  "type": "string",
+                  "example": "HostingInstitution"
+                },
+                "affiliation": {
+                  "type": "array",
+                  "items": {}
+                },
+                "nameIdentifiers": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "dates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "example": "2025-01"
+                },
+                "dateType": {
+                  "type": "string",
+                  "example": "Issued"
+                }
+              }
+            }
+          },
+          "language": {
+            "type": "string",
+            "example": "en"
+          },
+          "types": {
+            "type": "object",
+            "properties": {
+              "schemaOrg": {
+                "type": "string",
+                "example": "ScholarlyArticle"
+              },
+              "resourceTypeGeneral": {
+                "type": "string",
+                "example": "Text"
+              },
+              "citeproc": {
+                "type": "string",
+                "example": "article-journal"
+              },
+              "bibtex": {
+                "type": "string",
+                "example": "article"
+              },
+              "ris": {
+                "type": "string",
+                "example": "RPRT"
+              },
+              "resourceType": {
+                "type": "string",
+                "example": "lecture"
+              }
+            }
+          },
+          "relatedIdentifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "relationType": {
+                  "type": "string",
+                  "example": "HasMetadata"
+                },
+                "schemeUri": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://www.loc.gov/standards/mods/v3/mods-3-7.xsd"
+                },
+                "relatedIdentifier": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813?XSL.Tran..."
+                },
+                "relatedIdentifierType": {
+                  "type": "string",
+                  "example": "URL"
+                },
+                "relatedMetadataScheme": {
+                  "type": "string",
+                  "example": "mods"
+                }
+              }
+            }
+          },
+          "relatedItems": {
+            "type": "array",
+            "items": {}
+          },
+          "sizes": {
+            "type": "array",
+            "items": {}
+          },
+          "formats": {
+            "type": "array",
+            "items": {}
+          },
+          "version": {
+            "type": "null"
+          },
+          "rightsList": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rightsIdentifierScheme": {
+                  "type": "string",
+                  "example": "SPDX"
+                },
+                "rightsUri": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://creativecommons.org/licenses/by/4.0/legalcode"
+                },
+                "schemeUri": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://spdx.org/licenses/"
+                },
+                "rights": {
+                  "type": "string",
+                  "example": "Creative Commons Attribution 4.0 International"
+                },
+                "lang": {
+                  "type": "string",
+                  "example": "en"
+                },
+                "rightsIdentifier": {
+                  "type": "string",
+                  "example": "cc-by-4.0"
+                }
+              }
+            }
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "descriptionType": {
+                  "type": "string",
+                  "example": "Abstract"
+                },
+                "description": {
+                  "type": "string",
+                  "example": "This textbook is a contribution to the literature on mine rescue, targeting s..."
+                },
+                "lang": {
+                  "type": "string",
+                  "example": "en"
+                }
+              }
+            }
+          },
+          "geoLocations": {
+            "type": "array",
+            "items": {}
+          },
+          "fundingReferences": {
+            "type": "array",
+            "items": {}
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813"
+          },
+          "contentUrl": {
+            "type": "null"
+          },
+          "metadataVersion": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1
+          },
+          "schemaVersion": {
+            "type": "string",
+            "format": "uri",
+            "example": "http://datacite.org/schema/kernel-4"
+          },
+          "source": {
+            "type": "string",
+            "example": "mds"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          },
+          "state": {
+            "type": "string",
+            "example": "findable"
+          },
+          "reason": {
+            "type": "null"
+          },
+          "viewCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "downloadCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "referenceCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "citationCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "partCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "partOfCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "versionCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "versionOfCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-01-17T08:57:27Z"
+          },
+          "registered": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-01-17T08:57:27Z"
+          },
+          "published": {
+            "type": "null"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T08:18:39Z"
+          }
+        }
+      },
+      "DoisRelationships": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "clients"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "DoisResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "dois"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/DoisAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/DoisRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "DoisDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DoisResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "DoisCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DoisResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ProvidersAttributes": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "4TU.ResearchData"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "4TU.ResearchData"
+          },
+          "symbol": {
+            "type": "string",
+            "example": "SCPR"
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "example": "https://data.4tu.nl"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Depuis Icare jusqu’à Thomas Pesquet, voler a toujours constitué un rêve pour ..."
+          },
+          "region": {
+            "type": "string",
+            "example": "EMEA"
+          },
+          "country": {
+            "type": "string",
+            "example": "NL"
+          },
+          "logoUrl": {
+            "type": "null"
+          },
+          "memberType": {
+            "type": "string",
+            "example": "direct_member"
+          },
+          "organizationType": {
+            "type": "string",
+            "example": "serviceProvider"
+          },
+          "focusArea": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "naturalSciences"
+          },
+          "nonProfitStatus": {
+            "type": "string",
+            "example": "non-profit"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          },
+          "joined": {
+            "type": "null"
+          },
+          "rorId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "example": "https://ror.org/02d887280"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-07-26T09:18:53.000Z"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-02T07:30:07.000Z"
+          },
+          "doiEstimate": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          }
+        }
+      },
+      "ProvidersRelationships": {
+        "type": "object",
+        "properties": {
+          "clients": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "clients"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "prefixes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "prefixes"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "consortium": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "providers"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "ProvidersResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "providers"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ProvidersAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/ProvidersRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "ProvidersDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProvidersResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ProvidersCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProvidersResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ClientsAttributes": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "\"Developmental Psychology: Iranian Psychologists - روانشناسی تحولی: روانشناسا..."
+          },
+          "symbol": {
+            "type": "string",
+            "example": "RHTQ.RJXPKL"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2026
+          },
+          "alternateName": {
+            "type": "null"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "نشریه تعالی منابع انسانی یک نشریه دسترسی-آزاد، دو سو-ناشناس، و همکار-بررسی می..."
+          },
+          "language": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "clientType": {
+            "type": "string",
+            "example": "periodical"
+          },
+          "domains": {
+            "type": "string",
+            "example": "sanad.iau.ir"
+          },
+          "re3data": {
+            "type": "null"
+          },
+          "opendoar": {
+            "type": "null"
+          },
+          "issn": {
+            "type": "object",
+            "properties": {
+              "issnl": {
+                "type": "null"
+              },
+              "print": {
+                "type": "null"
+              },
+              "electronic": {
+                "type": "string",
+                "example": "2251-9955"
+              }
+            }
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "example": "https://sanad.iau.ir/journal/jip/"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-06-30T10:14:05Z"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-06-30T10:15:28Z"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "ClientsRelationships": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "providers"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "consortium": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "providers"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "prefixes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "prefixes"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "ClientsResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "clients"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ClientsAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/ClientsRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "ClientsDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClientsResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ClientsCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientsResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "PrefixesAttributes": {
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string",
+            "example": "10.10273"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2021-06-09T12:39:20Z"
+          }
+        }
+      },
+      "PrefixesRelationships": {
+        "type": "object",
+        "properties": {
+          "clients": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "clients"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "providers": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "providers"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "clientPrefixes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "client-prefixes"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "providerPrefixes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "provider-prefixes"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "PrefixesResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "prefixes"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/PrefixesAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/PrefixesRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "PrefixesDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PrefixesResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "PrefixesCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrefixesResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

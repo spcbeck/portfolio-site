@@ -118,6 +118,39 @@ a:hover { text-decoration: underline; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
 .main {
   padding: 36px 44px 64px;
   max-width: 1060px;
@@ -315,6 +348,16 @@ pre {
 <h1>Chinook Music Store API</h1>
 <div class="meta-line">v0.1.0 &middot; JSON:API v1.1</div>
 <a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<div class="nav-group">
+<div class="nav-title">Public JSON:API Catalog</div>
+<div class="api-switcher">
+<a class="api-link is-active" href="./"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
+<a class="api-link" href="mbta/"><span>MBTA v3 Transit</span><span class="api-badge">OpenAPI</span></a>
+<a class="api-link" href="kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
+</div>
+</div>
 <div class="nav-group">
 <div class="nav-title"><a href="#tag-catalog">Catalog</a></div>
 <ul class="nav-list">

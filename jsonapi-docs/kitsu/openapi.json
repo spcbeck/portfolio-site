@@ -1,0 +1,2792 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kitsu Anime & Manga API",
+    "version": "edge",
+    "description": "Public JSON:API v1.0 catalog for anime, manga, categories, and characters, inferred directly from live API responses."
+  },
+  "servers": [
+    {
+      "url": "https://kitsu.app/api/edge"
+    }
+  ],
+  "paths": {
+    "/anime": {
+      "get": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "List anime series & films",
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Comma-separated relationship paths to include (categories).",
+            "schema": {
+              "type": "string",
+              "example": "categories"
+            }
+          },
+          {
+            "name": "fields[anime]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `anime` (createdAt, updatedAt, slug, synopsis, description).",
+            "schema": {
+              "type": "string",
+              "example": "createdAt,updatedAt,slug,synopsis,description"
+            }
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "0-based item offset.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Maximum number of items to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AnimeResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "included": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CategoriesResource"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/anime/{id}": {
+      "get": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "Get anime",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Comma-separated relationship paths (categories).",
+            "schema": {
+              "type": "string",
+              "example": "categories"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/AnimeResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    },
+                    "included": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CategoriesResource"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/manga": {
+      "get": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "List manga titles",
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Comma-separated relationship paths to include (categories).",
+            "schema": {
+              "type": "string",
+              "example": "categories"
+            }
+          },
+          {
+            "name": "fields[manga]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `manga` (createdAt, updatedAt, slug, synopsis, description).",
+            "schema": {
+              "type": "string",
+              "example": "createdAt,updatedAt,slug,synopsis,description"
+            }
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "0-based item offset.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Maximum number of items to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MangaResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "included": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CategoriesResource"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/manga/{id}": {
+      "get": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "Get manga",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Comma-separated relationship paths (categories).",
+            "schema": {
+              "type": "string",
+              "example": "categories"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/MangaResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    },
+                    "included": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CategoriesResource"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "summary": "List genre/theme categories",
+        "parameters": [
+          {
+            "name": "fields[categories]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `categories` (createdAt, updatedAt, title, description, totalMediaCount).",
+            "schema": {
+              "type": "string",
+              "example": "createdAt,updatedAt,title,description,totalMediaCount"
+            }
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "0-based item offset.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Maximum number of items to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CategoriesResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/{id}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "summary": "Get categorie",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/CategoriesResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/characters": {
+      "get": {
+        "tags": [
+          "Characters"
+        ],
+        "summary": "List anime & manga characters",
+        "parameters": [
+          {
+            "name": "fields[characters]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `characters` (createdAt, updatedAt, slug, names, canonicalName).",
+            "schema": {
+              "type": "string",
+              "example": "createdAt,updatedAt,slug,names,canonicalName"
+            }
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "0-based item offset.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Maximum number of items to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CharactersResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/characters/{id}": {
+      "get": {
+        "tags": [
+          "Characters"
+        ],
+        "summary": "Get character",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/CharactersResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiObject": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.1"
+          },
+          "ext": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "LinkObject": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "describedby": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "hreflang": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "href"
+        ]
+      },
+      "Link": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          {
+            "$ref": "#/components/schemas/LinkObject"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "last": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "ResourceIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lid": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorObject"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "AnimeAttributes": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2013-02-20T16:00:13.609Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T07:17:49.806Z"
+          },
+          "slug": {
+            "type": "string",
+            "example": "cowboy-bebop"
+          },
+          "synopsis": {
+            "type": "string",
+            "example": "In the year 2071, humanity has colonized several of the planets and moons of ..."
+          },
+          "description": {
+            "type": "string",
+            "example": "In the year 2071, humanity has colonized several of the planets and moons of ..."
+          },
+          "coverImageTopOffset": {
+            "type": "integer",
+            "format": "int64",
+            "example": 400
+          },
+          "titles": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "example": "Cowboy Bebop"
+              },
+              "en_jp": {
+                "type": "string",
+                "example": "Cowboy Bebop"
+              },
+              "ja_jp": {
+                "type": "string",
+                "example": "カウボーイビバップ"
+              }
+            }
+          },
+          "canonicalTitle": {
+            "type": "string",
+            "example": "Cowboy Bebop"
+          },
+          "abbreviatedTitles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "averageRating": {
+            "type": "string",
+            "example": "82.28"
+          },
+          "ratingFrequencies": {
+            "type": "object",
+            "properties": {
+              "2": {
+                "type": "string",
+                "example": "4372"
+              },
+              "3": {
+                "type": "string",
+                "example": "61"
+              },
+              "4": {
+                "type": "string",
+                "example": "423"
+              },
+              "5": {
+                "type": "string",
+                "example": "39"
+              },
+              "6": {
+                "type": "string",
+                "example": "211"
+              },
+              "7": {
+                "type": "string",
+                "example": "40"
+              },
+              "8": {
+                "type": "string",
+                "example": "4184"
+              },
+              "9": {
+                "type": "string",
+                "example": "59"
+              },
+              "10": {
+                "type": "string",
+                "example": "896"
+              },
+              "11": {
+                "type": "string",
+                "example": "89"
+              },
+              "12": {
+                "type": "string",
+                "example": "2612"
+              },
+              "13": {
+                "type": "string",
+                "example": "175"
+              },
+              "14": {
+                "type": "string",
+                "example": "9175"
+              },
+              "15": {
+                "type": "string",
+                "example": "477"
+              },
+              "16": {
+                "type": "string",
+                "example": "9482"
+              },
+              "17": {
+                "type": "string",
+                "example": "992"
+              },
+              "18": {
+                "type": "string",
+                "example": "11535"
+              },
+              "19": {
+                "type": "string",
+                "example": "894"
+              },
+              "20": {
+                "type": "string",
+                "example": "38272"
+              }
+            }
+          },
+          "userCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 162668
+          },
+          "favoritesCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 5170
+          },
+          "startDate": {
+            "type": "string",
+            "example": "1998-04-03"
+          },
+          "endDate": {
+            "type": "string",
+            "example": "1999-04-24"
+          },
+          "nextRelease": {
+            "type": "null"
+          },
+          "popularityRank": {
+            "type": "integer",
+            "format": "int64",
+            "example": 44
+          },
+          "ratingRank": {
+            "type": "integer",
+            "format": "int64",
+            "example": 209
+          },
+          "ageRating": {
+            "type": "string",
+            "example": "R"
+          },
+          "ageRatingGuide": {
+            "type": "string",
+            "example": "17+ (violence & profanity)"
+          },
+          "subtype": {
+            "type": "string",
+            "example": "TV"
+          },
+          "status": {
+            "type": "string",
+            "example": "finished"
+          },
+          "tba": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "posterImage": {
+            "type": "object",
+            "properties": {
+              "tiny": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/poster_images/1/tiny.jpg"
+              },
+              "large": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/poster_images/1/large.jpg"
+              },
+              "small": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/poster_images/1/small.jpg"
+              },
+              "medium": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/poster_images/1/medium.jpg"
+              },
+              "original": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/poster_images/1/original.jpg"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "dimensions": {
+                    "type": "object",
+                    "properties": {
+                      "tiny": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 110
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 156
+                          }
+                        }
+                      },
+                      "large": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 550
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 780
+                          }
+                        }
+                      },
+                      "small": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 284
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 402
+                          }
+                        }
+                      },
+                      "medium": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 390
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 554
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "coverImage": {
+            "type": "object",
+            "properties": {
+              "tiny": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/1/cover_image/tiny-1f92cfe65c1b31d8b47e36f025d3..."
+              },
+              "large": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/1/cover_image/large-88da0208ac7fdd1a978de8b5390..."
+              },
+              "small": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/1/cover_image/small-33ff2ab0f599bc15ed73856ecd1..."
+              },
+              "original": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/anime/1/cover_image/fb57e5f25616633a41f0f5f1ded938ee...."
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "dimensions": {
+                    "type": "object",
+                    "properties": {
+                      "tiny": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 840
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 200
+                          }
+                        }
+                      },
+                      "large": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 3360
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 800
+                          }
+                        }
+                      },
+                      "small": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 1680
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 400
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "episodeCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 26
+          },
+          "episodeLength": {
+            "type": "integer",
+            "format": "int64",
+            "example": 25
+          },
+          "totalLength": {
+            "type": "integer",
+            "format": "int64",
+            "example": 626
+          },
+          "youtubeVideoId": {
+            "type": "string",
+            "example": "qig4KOK2R2g"
+          },
+          "showType": {
+            "type": "string",
+            "example": "TV"
+          },
+          "nsfw": {
+            "type": "boolean",
+            "example": false
+          }
+        }
+      },
+      "AnimeRelationships": {
+        "type": "object",
+        "properties": {
+          "genres": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "categories": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "categories"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "castings": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "installments": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "mappings": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "reviews": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "mediaRelationships": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "characters": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "staff": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "productions": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "quotes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "episodes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "streamingLinks": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "animeProductions": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "animeCharacters": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "animeStaff": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "AnimeResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "anime"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/AnimeAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/AnimeRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "AnimeDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnimeResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "AnimeCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnimeResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CategoriesAttributes": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2017-05-31T06:39:22.090Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2021-10-02T01:30:58.633Z"
+          },
+          "title": {
+            "type": "string",
+            "example": "Science Fiction"
+          },
+          "description": {
+            "type": "string",
+            "example": "Science fiction stories usually focus on how situations could be different in..."
+          },
+          "totalMediaCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 6989
+          },
+          "slug": {
+            "type": "string",
+            "example": "science-fiction"
+          },
+          "nsfw": {
+            "type": "boolean",
+            "example": false
+          },
+          "childCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 8
+          }
+        }
+      },
+      "CategoriesRelationships": {
+        "type": "object",
+        "properties": {
+          "parent": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "anime": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "drama": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "manga": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "CategoriesResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "categories"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/CategoriesAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/CategoriesRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "CategoriesDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CategoriesResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CategoriesCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoriesResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "MangaAttributes": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2013-12-18T13:48:24.164Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T06:00:11.724Z"
+          },
+          "slug": {
+            "type": "string",
+            "example": "guardian-dog"
+          },
+          "synopsis": {
+            "type": "string",
+            "example": "Gengo Kurosaka leads a normal life until a run-away alien called \"Six-eyes\" d..."
+          },
+          "description": {
+            "type": "string",
+            "example": "Gengo Kurosaka leads a normal life until a run-away alien called \"Six-eyes\" d..."
+          },
+          "coverImageTopOffset": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "titles": {
+            "type": "object",
+            "properties": {
+              "en_jp": {
+                "type": "string",
+                "example": "Guardian Dog"
+              },
+              "en_us": {
+                "type": "string",
+                "example": "Guardian Dog"
+              }
+            }
+          },
+          "canonicalTitle": {
+            "type": "string",
+            "example": "Guardian Dog"
+          },
+          "abbreviatedTitles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "averageRating": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "71.36"
+          },
+          "ratingFrequencies": {
+            "type": "object",
+            "properties": {
+              "2": {
+                "type": "string",
+                "example": "1"
+              },
+              "3": {
+                "type": "string",
+                "example": "0"
+              },
+              "4": {
+                "type": "string",
+                "example": "1"
+              },
+              "5": {
+                "type": "string",
+                "example": "0"
+              },
+              "6": {
+                "type": "string",
+                "example": "0"
+              },
+              "7": {
+                "type": "string",
+                "example": "0"
+              },
+              "8": {
+                "type": "string",
+                "example": "1"
+              },
+              "9": {
+                "type": "string",
+                "example": "0"
+              },
+              "10": {
+                "type": "string",
+                "example": "7"
+              },
+              "11": {
+                "type": "string",
+                "example": "0"
+              },
+              "12": {
+                "type": "string",
+                "example": "29"
+              },
+              "13": {
+                "type": "string",
+                "example": "1"
+              },
+              "14": {
+                "type": "string",
+                "example": "47"
+              },
+              "15": {
+                "type": "string",
+                "example": "0"
+              },
+              "16": {
+                "type": "string",
+                "example": "13"
+              },
+              "17": {
+                "type": "string",
+                "example": "0"
+              },
+              "18": {
+                "type": "string",
+                "example": "5"
+              },
+              "19": {
+                "type": "string",
+                "example": "0"
+              },
+              "20": {
+                "type": "string",
+                "example": "6"
+              }
+            }
+          },
+          "userCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 216
+          },
+          "favoritesCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2
+          },
+          "startDate": {
+            "type": "string",
+            "example": "2005-01-01"
+          },
+          "endDate": {
+            "type": "string",
+            "example": "2005-12-31"
+          },
+          "nextRelease": {
+            "type": "null"
+          },
+          "popularityRank": {
+            "type": "integer",
+            "format": "int64",
+            "example": 10691
+          },
+          "ratingRank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "example": 7786
+          },
+          "ageRating": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "PG"
+          },
+          "ageRatingGuide": {
+            "type": "null"
+          },
+          "subtype": {
+            "type": "string",
+            "example": "manga"
+          },
+          "status": {
+            "type": "string",
+            "example": "finished"
+          },
+          "tba": {
+            "type": "null"
+          },
+          "posterImage": {
+            "type": "object",
+            "properties": {
+              "tiny": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/1/poster_image/tiny-b4be97beecfca5ba4eb74429140..."
+              },
+              "large": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/1/poster_image/large-3210684af7bee6996926c63e5f..."
+              },
+              "small": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/1/poster_image/small-8014f18506a324ddf8318c4a74..."
+              },
+              "medium": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/1/poster_image/medium-5c1bd30a5d7538f9925796d3b..."
+              },
+              "original": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/poster_images/1/original.jpg"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "dimensions": {
+                    "type": "object",
+                    "properties": {
+                      "tiny": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 110
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 156
+                          }
+                        }
+                      },
+                      "large": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 550
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 780
+                          }
+                        }
+                      },
+                      "small": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 284
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 402
+                          }
+                        }
+                      },
+                      "medium": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 390
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 554
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "coverImage": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "tiny": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/4/cover_image/tiny-9e17624e93f65fd31b320dfae519..."
+              },
+              "large": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/4/cover_image/large-bc1d8c96b684b4a4388bb9ef387..."
+              },
+              "small": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/4/cover_image/small-9529827a2f5f0c942740c22216c..."
+              },
+              "original": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/manga/4/cover_image/4c1e2a6c1fd202ebc2aba5bcbaff56d0.png"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "dimensions": {
+                    "type": "object",
+                    "properties": {
+                      "tiny": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 840
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 200
+                          }
+                        }
+                      },
+                      "large": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 3360
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 800
+                          }
+                        }
+                      },
+                      "small": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 1680
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 400
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "chapterCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "example": 22
+          },
+          "volumeCount": {
+            "type": "integer",
+            "format": "int64",
+            "example": 4
+          },
+          "serialization": {
+            "type": "string",
+            "example": "Comic Rush"
+          },
+          "mangaType": {
+            "type": "string",
+            "example": "manga"
+          }
+        }
+      },
+      "MangaRelationships": {
+        "type": "object",
+        "properties": {
+          "genres": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "categories": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "categories"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "castings": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "installments": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "mappings": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "reviews": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "mediaRelationships": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "characters": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "staff": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "productions": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "quotes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "chapters": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "mangaCharacters": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "mangaStaff": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "MangaResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "manga"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/MangaAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/MangaRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "MangaDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MangaResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "MangaCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MangaResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CharactersAttributes": {
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2013-02-20T18:49:20.901Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2021-09-25T06:59:59.531Z"
+          },
+          "slug": {
+            "type": "string",
+            "example": "jet-black"
+          },
+          "names": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "example": "Jet Black"
+              },
+              "ja_jp": {
+                "type": "string",
+                "example": "ジェット・ブラック"
+              }
+            }
+          },
+          "canonicalName": {
+            "type": "string",
+            "example": "Jet Black"
+          },
+          "otherNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string",
+            "example": "Jet Black"
+          },
+          "malId": {
+            "type": "integer",
+            "format": "int64",
+            "example": 3
+          },
+          "description": {
+            "type": "string",
+            "example": "Jet, known on his home satellite as the \"Black Dog\" for his tenacity, is a 36..."
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "tiny": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/character/1/image/tiny-c8271b1ec9991477182dd376bfb674..."
+              },
+              "large": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/character/1/image/large-a324b26f0d863815ecf7fb944942e..."
+              },
+              "small": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/character/1/image/small-497ddb0e8140613cb996fc3134847..."
+              },
+              "medium": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/character/1/image/medium-6928eef0b016905d284c50c6efd5..."
+              },
+              "original": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://media.kitsu.app/characters/images/1/original.jpg"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "dimensions": {
+                    "type": "object",
+                    "properties": {
+                      "tiny": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 100
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 120
+                          }
+                        }
+                      },
+                      "large": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 500
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 600
+                          }
+                        }
+                      },
+                      "small": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 200
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 240
+                          }
+                        }
+                      },
+                      "medium": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 300
+                          },
+                          "height": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 360
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "CharactersRelationships": {
+        "type": "object",
+        "properties": {
+          "primaryMedia": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "castings": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "mediaCharacters": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "CharactersResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "characters"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/CharactersAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/CharactersRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "CharactersDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CharactersResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CharactersCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CharactersResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

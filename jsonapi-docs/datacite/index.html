@@ -1,0 +1,2185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataCite REST API — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>DataCite REST API</h1>
+<div class="meta-line">v2.0 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<div class="nav-group">
+<div class="nav-title">Public JSON:API Catalog</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
+<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">OpenAPI</span></a>
+<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+<a class="api-link is-active" href="../datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
+</div>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-dois">DOIs</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/dois</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/dois/{id}</span></a></li>
+<li><a class="nav-item" href="#op-6"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/prefixes</span></a></li>
+<li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/prefixes/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-organizations">Organizations</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/providers</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/providers/{id}</span></a></li>
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/clients</span></a></li>
+<li><a class="nav-item" href="#op-5"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/clients/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-dois"><code>dois</code></a></li>
+<li><a class="nav-item" href="#res-providers"><code>providers</code></a></li>
+<li><a class="nav-item" href="#res-clients"><code>clients</code></a></li>
+<li><a class="nav-item" href="#res-prefixes"><code>prefixes</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-JsonApiObject"><code>JsonApiObject</code></a></li>
+<li><a class="nav-item" href="#schema-LinkObject"><code>LinkObject</code></a></li>
+<li><a class="nav-item" href="#schema-Link"><code>Link</code></a></li>
+<li><a class="nav-item" href="#schema-Links"><code>Links</code></a></li>
+<li><a class="nav-item" href="#schema-PaginationLinks"><code>PaginationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ResourceIdentifier"><code>ResourceIdentifier</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorSource"><code>ErrorSource</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorObject"><code>ErrorObject</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorDocument"><code>ErrorDocument</code></a></li>
+<li><a class="nav-item" href="#schema-DoisDocument"><code>DoisDocument</code></a></li>
+<li><a class="nav-item" href="#schema-DoisCollectionDocument"><code>DoisCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-ProvidersDocument"><code>ProvidersDocument</code></a></li>
+<li><a class="nav-item" href="#schema-ProvidersCollectionDocument"><code>ProvidersCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-ClientsDocument"><code>ClientsDocument</code></a></li>
+<li><a class="nav-item" href="#schema-ClientsCollectionDocument"><code>ClientsCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-PrefixesDocument"><code>PrefixesDocument</code></a></li>
+<li><a class="nav-item" href="#schema-PrefixesCollectionDocument"><code>PrefixesCollectionDocument</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>DataCite REST API</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v2.0</span>
+</div>
+<p>Public scholarly DOI metadata JSON:API service, inferred directly from live API responses.</p>
+<div class="servers">
+<div class="server-chip"><code>https://api.datacite.org</code></div>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-dois">DOIs</h4>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/dois</code>
+<span class="op-summary">List registered DOIs</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[dois]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>dois</code> (doi, identifiers, creators, titles, publisher).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;dois&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;doi&quot;: &quot;10.21268/20250114-1&quot;,
+        &quot;identifiers&quot;: [
+          {
+            &quot;identifier&quot;: &quot;clausthal_mods_00002813&quot;,
+            &quot;identifierType&quot;: &quot;MyCoRe&quot;
+          }
+        ],
+        &quot;creators&quot;: [
+          {
+            &quot;nameType&quot;: &quot;Personal&quot;,
+            &quot;givenName&quot;: &quot;Walter&quot;,
+            &quot;familyName&quot;: &quot;Hermülheim&quot;,
+            &quot;name&quot;: &quot;Hermülheim, Walter&quot;,
+            &quot;affiliation&quot;: [
+              &quot;value&quot;
+            ],
+            &quot;nameIdentifiers&quot;: [
+              &quot;value&quot;
+            ]
+          }
+        ],
+        &quot;titles&quot;: [
+          {
+            &quot;lang&quot;: &quot;en&quot;,
+            &quot;title&quot;: &quot;The mine manager’s guide to underground emergency response: TUC-lectures on m...&quot;
+          }
+        ],
+        &quot;publisher&quot;: &quot;TU Clausthal&quot;,
+        &quot;container&quot;: {},
+        &quot;publicationYear&quot;: 2025,
+        &quot;subjects&quot;: [
+          {
+            &quot;subject&quot;: &quot;Mine Rescue&quot;
+          }
+        ],
+        &quot;contributors&quot;: [
+          {
+            &quot;nameType&quot;: &quot;Organizational&quot;,
+            &quot;name&quot;: &quot;Universitätsbibliothek der TU Clausthal&quot;,
+            &quot;contributorType&quot;: &quot;HostingInstitution&quot;,
+            &quot;affiliation&quot;: [
+              &quot;value&quot;
+            ],
+            &quot;nameIdentifiers&quot;: [
+              &quot;value&quot;
+            ]
+          }
+        ],
+        &quot;dates&quot;: [
+          {
+            &quot;date&quot;: &quot;2025-01&quot;,
+            &quot;dateType&quot;: &quot;Issued&quot;
+          }
+        ],
+        &quot;language&quot;: &quot;en&quot;,
+        &quot;types&quot;: {
+          &quot;schemaOrg&quot;: &quot;ScholarlyArticle&quot;,
+          &quot;resourceTypeGeneral&quot;: &quot;Text&quot;,
+          &quot;citeproc&quot;: &quot;article-journal&quot;,
+          &quot;bibtex&quot;: &quot;article&quot;,
+          &quot;ris&quot;: &quot;RPRT&quot;,
+          &quot;resourceType&quot;: &quot;lecture&quot;
+        },
+        &quot;relatedIdentifiers&quot;: [
+          {
+            &quot;relationType&quot;: &quot;HasMetadata&quot;,
+            &quot;schemeUri&quot;: &quot;https://www.loc.gov/standards/mods/v3/mods-3-7.xsd&quot;,
+            &quot;relatedIdentifier&quot;: &quot;https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813?XSL.Tran...&quot;,
+            &quot;relatedIdentifierType&quot;: &quot;URL&quot;,
+            &quot;relatedMetadataScheme&quot;: &quot;mods&quot;
+          }
+        ],
+        &quot;relatedItems&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;sizes&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;formats&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;version&quot;: null,
+        &quot;rightsList&quot;: [
+          {
+            &quot;rightsIdentifierScheme&quot;: &quot;SPDX&quot;,
+            &quot;rightsUri&quot;: &quot;https://creativecommons.org/licenses/by/4.0/legalcode&quot;,
+            &quot;schemeUri&quot;: &quot;https://spdx.org/licenses/&quot;,
+            &quot;rights&quot;: &quot;Creative Commons Attribution 4.0 International&quot;,
+            &quot;lang&quot;: &quot;en&quot;,
+            &quot;rightsIdentifier&quot;: &quot;cc-by-4.0&quot;
+          }
+        ],
+        &quot;descriptions&quot;: [
+          {
+            &quot;descriptionType&quot;: &quot;Abstract&quot;,
+            &quot;description&quot;: &quot;This textbook is a contribution to the literature on mine rescue, targeting s...&quot;,
+            &quot;lang&quot;: &quot;en&quot;
+          }
+        ],
+        &quot;geoLocations&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;fundingReferences&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;url&quot;: &quot;https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813&quot;,
+        &quot;contentUrl&quot;: null,
+        &quot;metadataVersion&quot;: 1,
+        &quot;schemaVersion&quot;: &quot;http://datacite.org/schema/kernel-4&quot;,
+        &quot;source&quot;: &quot;mds&quot;,
+        &quot;isActive&quot;: true,
+        &quot;state&quot;: &quot;findable&quot;,
+        &quot;reason&quot;: null,
+        &quot;viewCount&quot;: 0,
+        &quot;downloadCount&quot;: 0,
+        &quot;referenceCount&quot;: 0,
+        &quot;citationCount&quot;: 0,
+        &quot;partCount&quot;: 0,
+        &quot;partOfCount&quot;: 0,
+        &quot;versionCount&quot;: 0,
+        &quot;versionOfCount&quot;: 0,
+        &quot;created&quot;: &quot;2025-01-17T08:57:27Z&quot;,
+        &quot;registered&quot;: &quot;2025-01-17T08:57:27Z&quot;,
+        &quot;published&quot;: null,
+        &quot;updated&quot;: &quot;2026-12-11T08:18:39Z&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;client&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;clients&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-dois">#/components/schemas/DoisResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/dois/{id}</code>
+<span class="op-summary">Get doi</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;dois&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;doi&quot;: &quot;10.21268/20250114-1&quot;,
+      &quot;identifiers&quot;: [
+        {
+          &quot;identifier&quot;: &quot;clausthal_mods_00002813&quot;,
+          &quot;identifierType&quot;: &quot;MyCoRe&quot;
+        }
+      ],
+      &quot;creators&quot;: [
+        {
+          &quot;nameType&quot;: &quot;Personal&quot;,
+          &quot;givenName&quot;: &quot;Walter&quot;,
+          &quot;familyName&quot;: &quot;Hermülheim&quot;,
+          &quot;name&quot;: &quot;Hermülheim, Walter&quot;,
+          &quot;affiliation&quot;: [
+            &quot;value&quot;
+          ],
+          &quot;nameIdentifiers&quot;: [
+            &quot;value&quot;
+          ]
+        }
+      ],
+      &quot;titles&quot;: [
+        {
+          &quot;lang&quot;: &quot;en&quot;,
+          &quot;title&quot;: &quot;The mine manager’s guide to underground emergency response: TUC-lectures on m...&quot;
+        }
+      ],
+      &quot;publisher&quot;: &quot;TU Clausthal&quot;,
+      &quot;container&quot;: {},
+      &quot;publicationYear&quot;: 2025,
+      &quot;subjects&quot;: [
+        {
+          &quot;subject&quot;: &quot;Mine Rescue&quot;
+        }
+      ],
+      &quot;contributors&quot;: [
+        {
+          &quot;nameType&quot;: &quot;Organizational&quot;,
+          &quot;name&quot;: &quot;Universitätsbibliothek der TU Clausthal&quot;,
+          &quot;contributorType&quot;: &quot;HostingInstitution&quot;,
+          &quot;affiliation&quot;: [
+            &quot;value&quot;
+          ],
+          &quot;nameIdentifiers&quot;: [
+            &quot;value&quot;
+          ]
+        }
+      ],
+      &quot;dates&quot;: [
+        {
+          &quot;date&quot;: &quot;2025-01&quot;,
+          &quot;dateType&quot;: &quot;Issued&quot;
+        }
+      ],
+      &quot;language&quot;: &quot;en&quot;,
+      &quot;types&quot;: {
+        &quot;schemaOrg&quot;: &quot;ScholarlyArticle&quot;,
+        &quot;resourceTypeGeneral&quot;: &quot;Text&quot;,
+        &quot;citeproc&quot;: &quot;article-journal&quot;,
+        &quot;bibtex&quot;: &quot;article&quot;,
+        &quot;ris&quot;: &quot;RPRT&quot;,
+        &quot;resourceType&quot;: &quot;lecture&quot;
+      },
+      &quot;relatedIdentifiers&quot;: [
+        {
+          &quot;relationType&quot;: &quot;HasMetadata&quot;,
+          &quot;schemeUri&quot;: &quot;https://www.loc.gov/standards/mods/v3/mods-3-7.xsd&quot;,
+          &quot;relatedIdentifier&quot;: &quot;https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813?XSL.Tran...&quot;,
+          &quot;relatedIdentifierType&quot;: &quot;URL&quot;,
+          &quot;relatedMetadataScheme&quot;: &quot;mods&quot;
+        }
+      ],
+      &quot;relatedItems&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;sizes&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;formats&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;version&quot;: null,
+      &quot;rightsList&quot;: [
+        {
+          &quot;rightsIdentifierScheme&quot;: &quot;SPDX&quot;,
+          &quot;rightsUri&quot;: &quot;https://creativecommons.org/licenses/by/4.0/legalcode&quot;,
+          &quot;schemeUri&quot;: &quot;https://spdx.org/licenses/&quot;,
+          &quot;rights&quot;: &quot;Creative Commons Attribution 4.0 International&quot;,
+          &quot;lang&quot;: &quot;en&quot;,
+          &quot;rightsIdentifier&quot;: &quot;cc-by-4.0&quot;
+        }
+      ],
+      &quot;descriptions&quot;: [
+        {
+          &quot;descriptionType&quot;: &quot;Abstract&quot;,
+          &quot;description&quot;: &quot;This textbook is a contribution to the literature on mine rescue, targeting s...&quot;,
+          &quot;lang&quot;: &quot;en&quot;
+        }
+      ],
+      &quot;geoLocations&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;fundingReferences&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;url&quot;: &quot;https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813&quot;,
+      &quot;contentUrl&quot;: null,
+      &quot;metadataVersion&quot;: 1,
+      &quot;schemaVersion&quot;: &quot;http://datacite.org/schema/kernel-4&quot;,
+      &quot;source&quot;: &quot;mds&quot;,
+      &quot;isActive&quot;: true,
+      &quot;state&quot;: &quot;findable&quot;,
+      &quot;reason&quot;: null,
+      &quot;viewCount&quot;: 0,
+      &quot;downloadCount&quot;: 0,
+      &quot;referenceCount&quot;: 0,
+      &quot;citationCount&quot;: 0,
+      &quot;partCount&quot;: 0,
+      &quot;partOfCount&quot;: 0,
+      &quot;versionCount&quot;: 0,
+      &quot;versionOfCount&quot;: 0,
+      &quot;created&quot;: &quot;2025-01-17T08:57:27Z&quot;,
+      &quot;registered&quot;: &quot;2025-01-17T08:57:27Z&quot;,
+      &quot;published&quot;: null,
+      &quot;updated&quot;: &quot;2026-12-11T08:18:39Z&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;client&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;clients&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-dois">#/components/schemas/DoisResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-6">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/prefixes</code>
+<span class="op-summary">List DOI prefixes</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[prefixes]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>prefixes</code> (prefix, createdAt).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;prefixes&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;prefix&quot;: &quot;10.10273&quot;,
+        &quot;createdAt&quot;: &quot;2021-06-09T12:39:20Z&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;clients&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;clients&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        },
+        &quot;providers&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;providers&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        },
+        &quot;clientPrefixes&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;client-prefixes&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        },
+        &quot;providerPrefixes&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;provider-prefixes&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-prefixes">#/components/schemas/PrefixesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-7">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/prefixes/{id}</code>
+<span class="op-summary">Get prefixe</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;prefixes&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;prefix&quot;: &quot;10.10273&quot;,
+      &quot;createdAt&quot;: &quot;2021-06-09T12:39:20Z&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;clients&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;clients&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      },
+      &quot;providers&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;providers&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      },
+      &quot;clientPrefixes&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;client-prefixes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      },
+      &quot;providerPrefixes&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;provider-prefixes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-prefixes">#/components/schemas/PrefixesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-organizations">Organizations</h4>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/providers</code>
+<span class="op-summary">List DataCite member providers</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[providers]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>providers</code> (name, displayName, symbol, website, description).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;providers&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;4TU.ResearchData&quot;,
+        &quot;displayName&quot;: &quot;4TU.ResearchData&quot;,
+        &quot;symbol&quot;: &quot;SCPR&quot;,
+        &quot;website&quot;: &quot;https://data.4tu.nl&quot;,
+        &quot;description&quot;: &quot;Depuis Icare jusqu’à Thomas Pesquet, voler a toujours constitué un rêve pour ...&quot;,
+        &quot;region&quot;: &quot;EMEA&quot;,
+        &quot;country&quot;: &quot;NL&quot;,
+        &quot;logoUrl&quot;: null,
+        &quot;memberType&quot;: &quot;direct_member&quot;,
+        &quot;organizationType&quot;: &quot;serviceProvider&quot;,
+        &quot;focusArea&quot;: &quot;naturalSciences&quot;,
+        &quot;nonProfitStatus&quot;: &quot;non-profit&quot;,
+        &quot;isActive&quot;: true,
+        &quot;joined&quot;: null,
+        &quot;rorId&quot;: &quot;https://ror.org/02d887280&quot;,
+        &quot;created&quot;: &quot;2024-07-26T09:18:53.000Z&quot;,
+        &quot;updated&quot;: &quot;2026-09-02T07:30:07.000Z&quot;,
+        &quot;doiEstimate&quot;: 0
+      },
+      &quot;relationships&quot;: {
+        &quot;clients&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;clients&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        },
+        &quot;prefixes&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;prefixes&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        },
+        &quot;consortium&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;providers&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-providers">#/components/schemas/ProvidersResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/providers/{id}</code>
+<span class="op-summary">Get provider</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;providers&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;4TU.ResearchData&quot;,
+      &quot;displayName&quot;: &quot;4TU.ResearchData&quot;,
+      &quot;symbol&quot;: &quot;SCPR&quot;,
+      &quot;website&quot;: &quot;https://data.4tu.nl&quot;,
+      &quot;description&quot;: &quot;Depuis Icare jusqu’à Thomas Pesquet, voler a toujours constitué un rêve pour ...&quot;,
+      &quot;region&quot;: &quot;EMEA&quot;,
+      &quot;country&quot;: &quot;NL&quot;,
+      &quot;logoUrl&quot;: null,
+      &quot;memberType&quot;: &quot;direct_member&quot;,
+      &quot;organizationType&quot;: &quot;serviceProvider&quot;,
+      &quot;focusArea&quot;: &quot;naturalSciences&quot;,
+      &quot;nonProfitStatus&quot;: &quot;non-profit&quot;,
+      &quot;isActive&quot;: true,
+      &quot;joined&quot;: null,
+      &quot;rorId&quot;: &quot;https://ror.org/02d887280&quot;,
+      &quot;created&quot;: &quot;2024-07-26T09:18:53.000Z&quot;,
+      &quot;updated&quot;: &quot;2026-09-02T07:30:07.000Z&quot;,
+      &quot;doiEstimate&quot;: 0
+    },
+    &quot;relationships&quot;: {
+      &quot;clients&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;clients&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      },
+      &quot;prefixes&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;prefixes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      },
+      &quot;consortium&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;providers&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-providers">#/components/schemas/ProvidersResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/clients</code>
+<span class="op-summary">List repository clients</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[clients]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>clients</code> (name, symbol, year, alternateName, description).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;clients&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;\&quot;Developmental Psychology: Iranian Psychologists - روانشناسی تحولی: روانشناسا...&quot;,
+        &quot;symbol&quot;: &quot;RHTQ.RJXPKL&quot;,
+        &quot;year&quot;: 2026,
+        &quot;alternateName&quot;: null,
+        &quot;description&quot;: &quot;نشریه تعالی منابع انسانی یک نشریه دسترسی-آزاد، دو سو-ناشناس، و همکار-بررسی می...&quot;,
+        &quot;language&quot;: [
+          &quot;string&quot;
+        ],
+        &quot;clientType&quot;: &quot;periodical&quot;,
+        &quot;domains&quot;: &quot;sanad.iau.ir&quot;,
+        &quot;re3data&quot;: null,
+        &quot;opendoar&quot;: null,
+        &quot;issn&quot;: {
+          &quot;issnl&quot;: null,
+          &quot;print&quot;: null,
+          &quot;electronic&quot;: &quot;2251-9955&quot;
+        },
+        &quot;url&quot;: &quot;https://sanad.iau.ir/journal/jip/&quot;,
+        &quot;created&quot;: &quot;2026-06-30T10:14:05Z&quot;,
+        &quot;updated&quot;: &quot;2026-06-30T10:15:28Z&quot;,
+        &quot;isActive&quot;: true
+      },
+      &quot;relationships&quot;: {
+        &quot;provider&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;providers&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;consortium&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;providers&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        },
+        &quot;prefixes&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;prefixes&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ]
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-clients">#/components/schemas/ClientsResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-5">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/clients/{id}</code>
+<span class="op-summary">Get client</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;clients&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;\&quot;Developmental Psychology: Iranian Psychologists - روانشناسی تحولی: روانشناسا...&quot;,
+      &quot;symbol&quot;: &quot;RHTQ.RJXPKL&quot;,
+      &quot;year&quot;: 2026,
+      &quot;alternateName&quot;: null,
+      &quot;description&quot;: &quot;نشریه تعالی منابع انسانی یک نشریه دسترسی-آزاد، دو سو-ناشناس، و همکار-بررسی می...&quot;,
+      &quot;language&quot;: [
+        &quot;string&quot;
+      ],
+      &quot;clientType&quot;: &quot;periodical&quot;,
+      &quot;domains&quot;: &quot;sanad.iau.ir&quot;,
+      &quot;re3data&quot;: null,
+      &quot;opendoar&quot;: null,
+      &quot;issn&quot;: {
+        &quot;issnl&quot;: null,
+        &quot;print&quot;: null,
+        &quot;electronic&quot;: &quot;2251-9955&quot;
+      },
+      &quot;url&quot;: &quot;https://sanad.iau.ir/journal/jip/&quot;,
+      &quot;created&quot;: &quot;2026-06-30T10:14:05Z&quot;,
+      &quot;updated&quot;: &quot;2026-06-30T10:15:28Z&quot;,
+      &quot;isActive&quot;: true
+    },
+    &quot;relationships&quot;: {
+      &quot;provider&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;providers&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        }
+      },
+      &quot;consortium&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;providers&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        }
+      },
+      &quot;prefixes&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;prefixes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-clients">#/components/schemas/ClientsResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-dois">
+<div class="card-head"><code class="op-path">dois</code><span class="op-summary">Schema: <code>DoisResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>doi</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.21268/20250114-1</code></span></td></tr>
+<tr><td><code>identifiers</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>creators</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>titles</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>publisher</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>TU Clausthal</code></span></td></tr>
+<tr><td><code>container</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>publicationYear</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2025</code></span></td></tr>
+<tr><td><code>subjects</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>contributors</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>dates</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>language</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
+<tr><td><code>types</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>relatedIdentifiers</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>relatedItems</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>sizes</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>formats</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>version</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rightsList</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>descriptions</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>geoLocations</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>fundingReferences</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813</code></span></td></tr>
+<tr><td><code>contentUrl</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>metadataVersion</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>schemaVersion</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>http://datacite.org/schema/kernel-4</code></span></td></tr>
+<tr><td><code>source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>mds</code></span></td></tr>
+<tr><td><code>isActive</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>state</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>findable</code></span></td></tr>
+<tr><td><code>reason</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>viewCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>downloadCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>referenceCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>citationCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>partCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>partOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>versionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>versionOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-01-17T08:57:27Z</code></span></td></tr>
+<tr><td><code>registered</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-01-17T08:57:27Z</code></span></td></tr>
+<tr><td><code>published</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T08:18:39Z</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th></tr></thead>
+<tbody>
+<tr><td><code>client</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-clients">clients</a></code></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-providers">
+<div class="card-head"><code class="op-path">providers</code><span class="op-summary">Schema: <code>ProvidersResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>4TU.ResearchData</code></span></td></tr>
+<tr><td><code>displayName</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>4TU.ResearchData</code></span></td></tr>
+<tr><td><code>symbol</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>SCPR</code></span></td></tr>
+<tr><td><code>website</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://data.4tu.nl</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Depuis Icare jusqu’à Thomas Pesquet, voler a toujours constitué un rêve pour ...</code></span></td></tr>
+<tr><td><code>region</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>EMEA</code></span></td></tr>
+<tr><td><code>country</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>NL</code></span></td></tr>
+<tr><td><code>logoUrl</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>memberType</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>direct_member</code></span></td></tr>
+<tr><td><code>organizationType</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>serviceProvider</code></span></td></tr>
+<tr><td><code>focusArea</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>naturalSciences</code></span></td></tr>
+<tr><td><code>nonProfitStatus</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>non-profit</code></span></td></tr>
+<tr><td><code>isActive</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>joined</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rorId</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://ror.org/02d887280</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2024-07-26T09:18:53.000Z</code></span></td></tr>
+<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-02T07:30:07.000Z</code></span></td></tr>
+<tr><td><code>doiEstimate</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th></tr></thead>
+<tbody>
+<tr><td><code>clients</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-clients">clients</a></code></td></tr>
+<tr><td><code>prefixes</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-prefixes">prefixes</a></code></td></tr>
+<tr><td><code>consortium</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-providers">providers</a></code></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-clients">
+<div class="card-head"><code class="op-path">clients</code><span class="op-summary">Schema: <code>ClientsResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>&quot;Developmental Psychology: Iranian Psychologists - روانشناسی تحولی: روانشناسا...</code></span></td></tr>
+<tr><td><code>symbol</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>RHTQ.RJXPKL</code></span></td></tr>
+<tr><td><code>year</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2026</code></span></td></tr>
+<tr><td><code>alternateName</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>description</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>نشریه تعالی منابع انسانی یک نشریه دسترسی-آزاد، دو سو-ناشناس، و همکار-بررسی می...</code></span></td></tr>
+<tr><td><code>language</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>clientType</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>periodical</code></span></td></tr>
+<tr><td><code>domains</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>sanad.iau.ir</code></span></td></tr>
+<tr><td><code>re3data</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>opendoar</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>issn</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>url</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://sanad.iau.ir/journal/jip/</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-06-30T10:14:05Z</code></span></td></tr>
+<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-06-30T10:15:28Z</code></span></td></tr>
+<tr><td><code>isActive</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th></tr></thead>
+<tbody>
+<tr><td><code>provider</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-providers">providers</a></code></td></tr>
+<tr><td><code>consortium</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-providers">providers</a></code></td></tr>
+<tr><td><code>prefixes</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-prefixes">prefixes</a></code></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-prefixes">
+<div class="card-head"><code class="op-path">prefixes</code><span class="op-summary">Schema: <code>PrefixesResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>prefix</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.10273</code></span></td></tr>
+<tr><td><code>createdAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2021-06-09T12:39:20Z</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th></tr></thead>
+<tbody>
+<tr><td><code>clients</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-clients">clients</a></code></td></tr>
+<tr><td><code>providers</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-providers">providers</a></code></td></tr>
+<tr><td><code>clientPrefixes</code></td><td>to-many</td><td><code>client-prefixes</code></td></tr>
+<tr><td><code>providerPrefixes</code></td><td>to-many</td><td><code>provider-prefixes</code></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-JsonApiObject"><summary><code>JsonApiObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;1.1&quot;
+    },
+    &quot;ext&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;profile&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-LinkObject"><summary><code>LinkObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;href&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    &quot;rel&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;describedby&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hreflang&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      ]
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;href&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Link"><summary><code>Link</code></summary><pre>{
+  &quot;anyOf&quot;: [
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-LinkObject">#/components/schemas/LinkObject</a>&quot;
+    },
+    {
+      &quot;type&quot;: &quot;null&quot;
+    }
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Links"><summary><code>Links</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaginationLinks"><summary><code>PaginationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;self&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;first&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;prev&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;next&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;last&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ResourceIdentifier"><summary><code>ResourceIdentifier</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;lid&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ErrorSource"><summary><code>ErrorSource</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;pointer&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;parameter&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;header&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorObject"><summary><code>ErrorObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;detail&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;source&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorSource">#/components/schemas/ErrorSource</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorDocument"><summary><code>ErrorDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;errors&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorObject">#/components/schemas/ErrorObject</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;errors&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-DoisDocument"><summary><code>DoisDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-dois">#/components/schemas/DoisResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-DoisCollectionDocument"><summary><code>DoisCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-dois">#/components/schemas/DoisResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ProvidersDocument"><summary><code>ProvidersDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-providers">#/components/schemas/ProvidersResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ProvidersCollectionDocument"><summary><code>ProvidersCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-providers">#/components/schemas/ProvidersResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ClientsDocument"><summary><code>ClientsDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-clients">#/components/schemas/ClientsResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ClientsCollectionDocument"><summary><code>ClientsCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-clients">#/components/schemas/ClientsResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-PrefixesDocument"><summary><code>PrefixesDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-prefixes">#/components/schemas/PrefixesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-PrefixesCollectionDocument"><summary><code>PrefixesCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-prefixes">#/components/schemas/PrefixesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</main>
+</div>
+</body>
+</html>
