@@ -122,7 +122,31 @@ a:hover { text-decoration: underline; }
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
 }
 .api-link {
   display: flex;
@@ -348,16 +372,31 @@ pre {
 <h1>Flarum Community API</h1>
 <div class="meta-line">v1.0 &middot; JSON:API v1.1</div>
 <a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
-<div class="nav-group">
-<div class="nav-title">Public JSON:API Catalog</div>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
 <div class="api-switcher">
 <a class="api-link" href="../"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
-<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">OpenAPI</span></a>
-<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
 <a class="api-link" href="../datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span>EMBL-EBI MGnify</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span>Open Science Framework</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span>Potter DB</span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span>Dog API v2</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Transit &amp; Developer Tools</div>
+<div class="api-switcher">
+<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../emberobserver/"><span>Ember Observer</span><span class="api-badge">Sampled</span></a>
 <a class="api-link is-active" href="../flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
 </div>
-</div>
+</details>
 <div class="nav-group">
 <div class="nav-title"><a href="#tag-discussions">Discussions</a></div>
 <ul class="nav-list">
@@ -446,13 +485,13 @@ pre {
       &quot;type&quot;: &quot;discussions&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;title&quot;: &quot;Flarum 2.1 beta: Your forum, connected&quot;,
-        &quot;slug&quot;: &quot;40532-flarum-21-beta-your-forum-connected&quot;,
-        &quot;commentCount&quot;: 21,
-        &quot;participantCount&quot;: 12,
-        &quot;createdAt&quot;: &quot;2026-11-27T08:00:53+00:00&quot;,
-        &quot;lastPostedAt&quot;: &quot;2026-12-11T07:16:32+00:00&quot;,
-        &quot;lastPostNumber&quot;: 23,
+        &quot;title&quot;: &quot;Flarum 1.8.22 Released&quot;,
+        &quot;slug&quot;: &quot;40474-flarum-1822-released&quot;,
+        &quot;commentCount&quot;: 1,
+        &quot;participantCount&quot;: 1,
+        &quot;createdAt&quot;: &quot;2026-11-20T10:04:13+00:00&quot;,
+        &quot;lastPostedAt&quot;: &quot;2026-11-20T10:04:13+00:00&quot;,
+        &quot;lastPostNumber&quot;: 1,
         &quot;canReply&quot;: false,
         &quot;canRename&quot;: false,
         &quot;canDelete&quot;: false,
@@ -475,7 +514,7 @@ pre {
         &quot;canVote&quot;: false,
         &quot;detectedLang&quot;: &quot;en&quot;,
         &quot;canSplit&quot;: false,
-        &quot;shareUrl&quot;: &quot;https://discuss.flarum.org/d/40532&quot;,
+        &quot;shareUrl&quot;: &quot;https://discuss.flarum.org/d/40474&quot;,
         &quot;fof-prevent-necrobumping&quot;: null,
         &quot;isFirstMoved&quot;: false,
         &quot;canMarkUnread&quot;: false,
@@ -483,7 +522,7 @@ pre {
         &quot;canManageReplyTemplates&quot;: false,
         &quot;bookmarked&quot;: false,
         &quot;hasPoll&quot;: false,
-        &quot;firstPostExcerpt&quot;: &quot;Flarum 2.1 Beta Six weeks after Flarum 2.0, the first beta of Flarum 2.1 is r...&quot;
+        &quot;firstPostExcerpt&quot;: &quot;Flarum 1.8.22 is out. It&#39;s a small maintenance release for Flarum 1 with thre...&quot;
       },
       &quot;relationships&quot;: {
         &quot;firstPost&quot;: {
@@ -565,19 +604,19 @@ pre {
       &quot;type&quot;: &quot;tags&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;name&quot;: &quot;Meta&quot;,
-        &quot;description&quot;: &quot;Discussion about this community: its organisation and how we can improve it.&quot;,
-        &quot;slug&quot;: &quot;meta&quot;,
+        &quot;name&quot;: &quot;Blog&quot;,
+        &quot;description&quot;: &quot;Official release announcements and other updates from the Flarum team.&quot;,
+        &quot;slug&quot;: &quot;blog&quot;,
         &quot;color&quot;: &quot;#E7672E&quot;,
-        &quot;icon&quot;: &quot;fa-light fa-flag&quot;,
+        &quot;icon&quot;: &quot;fa-light fa-bullhorn&quot;,
         &quot;iconImageUrl&quot;: null,
         &quot;iconImageSrcset&quot;: null,
         &quot;isHidden&quot;: false,
         &quot;isPrimary&quot;: true,
-        &quot;discussionCount&quot;: 416,
-        &quot;position&quot;: 6,
+        &quot;discussionCount&quot;: 170,
+        &quot;position&quot;: 0,
         &quot;defaultSort&quot;: null,
-        &quot;isChild&quot;: false,
+        &quot;isChild&quot;: true,
         &quot;lastPostedAt&quot;: &quot;2026-12-11T07:16:32+00:00&quot;,
         &quot;canStartDiscussion&quot;: false,
         &quot;canAddToDiscussion&quot;: false,
@@ -607,16 +646,16 @@ pre {
       &quot;type&quot;: &quot;users&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;username&quot;: &quot;KBExit&quot;,
-        &quot;displayName&quot;: &quot;Karl&quot;,
-        &quot;avatarUrl&quot;: &quot;https://discuss.flarum.org/assets/avatars/mlSl2ApLMieah3BS.webp&quot;,
-        &quot;avatarSrcset&quot;: &quot;https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp 1x, https://d...&quot;,
+        &quot;username&quot;: &quot;DYBM&quot;,
+        &quot;displayName&quot;: &quot;DYBM&quot;,
+        &quot;avatarUrl&quot;: &quot;https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp&quot;,
+        &quot;avatarSrcset&quot;: &quot;https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp 1x, https://d...&quot;,
         &quot;hasUploadedAvatar&quot;: true,
-        &quot;slug&quot;: &quot;KBExit&quot;,
-        &quot;joinTime&quot;: &quot;2025-04-26T17:51:29+00:00&quot;,
-        &quot;discussionCount&quot;: 82,
-        &quot;commentCount&quot;: 2967,
-        &quot;lastSeenAt&quot;: &quot;2026-12-10T22:03:17+00:00&quot;,
+        &quot;slug&quot;: &quot;DYBM&quot;,
+        &quot;joinTime&quot;: &quot;2026-10-10T10:49:16+00:00&quot;,
+        &quot;discussionCount&quot;: 4,
+        &quot;commentCount&quot;: 13,
+        &quot;lastSeenAt&quot;: &quot;2026-12-07T14:10:24+00:00&quot;,
         &quot;canEdit&quot;: false,
         &quot;canEditAvatar&quot;: false,
         &quot;canEditCredentials&quot;: false,
@@ -624,10 +663,10 @@ pre {
         &quot;canDelete&quot;: false,
         &quot;canSuspend&quot;: false,
         &quot;canModerateExports&quot;: false,
-        &quot;bestAnswerCount&quot;: 31,
-        &quot;points&quot;: 15,
+        &quot;bestAnswerCount&quot;: 0,
+        &quot;points&quot;: 0,
         &quot;canHaveVotingNotifications&quot;: true,
-        &quot;bio&quot;: &quot;Korean American, U.S. Marine Corps Veteran, Engineer, Dad, Subaru and Linux E...&quot;,
+        &quot;bio&quot;: &quot;👨‍💻 Flarum Core Developer\n🔧 FoF Developer &amp; Maintainer\n☕ Support me: https://...&quot;,
         &quot;bioHtml&quot;: null,
         &quot;canViewBio&quot;: true,
         &quot;canEditBio&quot;: false,
@@ -638,13 +677,13 @@ pre {
         &quot;canDeleteWarnings&quot;: false,
         &quot;ignored&quot;: false,
         &quot;canBeIgnored&quot;: false,
-        &quot;showIPCountry&quot;: true,
+        &quot;showIPCountry&quot;: false,
         &quot;canSpamblock&quot;: false,
         &quot;canEditNickname&quot;: false,
-        &quot;fof-upload-uploadCountCurrent&quot;: 352,
-        &quot;fof-upload-uploadCountAll&quot;: 352,
+        &quot;fof-upload-uploadCountCurrent&quot;: 1,
+        &quot;fof-upload-uploadCountAll&quot;: 1,
         &quot;followed&quot;: null,
-        &quot;followerCount&quot;: 6,
+        &quot;followerCount&quot;: 0,
         &quot;followingCount&quot;: 0,
         &quot;visibleWarningCount&quot;: 0
       },
@@ -757,13 +796,13 @@ pre {
     &quot;type&quot;: &quot;discussions&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;title&quot;: &quot;Flarum 2.1 beta: Your forum, connected&quot;,
-      &quot;slug&quot;: &quot;40532-flarum-21-beta-your-forum-connected&quot;,
-      &quot;commentCount&quot;: 21,
-      &quot;participantCount&quot;: 12,
-      &quot;createdAt&quot;: &quot;2026-11-27T08:00:53+00:00&quot;,
-      &quot;lastPostedAt&quot;: &quot;2026-12-11T07:16:32+00:00&quot;,
-      &quot;lastPostNumber&quot;: 23,
+      &quot;title&quot;: &quot;Flarum 1.8.22 Released&quot;,
+      &quot;slug&quot;: &quot;40474-flarum-1822-released&quot;,
+      &quot;commentCount&quot;: 1,
+      &quot;participantCount&quot;: 1,
+      &quot;createdAt&quot;: &quot;2026-11-20T10:04:13+00:00&quot;,
+      &quot;lastPostedAt&quot;: &quot;2026-11-20T10:04:13+00:00&quot;,
+      &quot;lastPostNumber&quot;: 1,
       &quot;canReply&quot;: false,
       &quot;canRename&quot;: false,
       &quot;canDelete&quot;: false,
@@ -786,7 +825,7 @@ pre {
       &quot;canVote&quot;: false,
       &quot;detectedLang&quot;: &quot;en&quot;,
       &quot;canSplit&quot;: false,
-      &quot;shareUrl&quot;: &quot;https://discuss.flarum.org/d/40532&quot;,
+      &quot;shareUrl&quot;: &quot;https://discuss.flarum.org/d/40474&quot;,
       &quot;fof-prevent-necrobumping&quot;: null,
       &quot;isFirstMoved&quot;: false,
       &quot;canMarkUnread&quot;: false,
@@ -794,7 +833,7 @@ pre {
       &quot;canManageReplyTemplates&quot;: false,
       &quot;bookmarked&quot;: false,
       &quot;hasPoll&quot;: false,
-      &quot;firstPostExcerpt&quot;: &quot;Flarum 2.1 Beta Six weeks after Flarum 2.0, the first beta of Flarum 2.1 is r...&quot;
+      &quot;firstPostExcerpt&quot;: &quot;Flarum 1.8.22 is out. It&#39;s a small maintenance release for Flarum 1 with thre...&quot;
     },
     &quot;relationships&quot;: {
       &quot;firstPost&quot;: {
@@ -872,19 +911,19 @@ pre {
       &quot;type&quot;: &quot;tags&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;name&quot;: &quot;Meta&quot;,
-        &quot;description&quot;: &quot;Discussion about this community: its organisation and how we can improve it.&quot;,
-        &quot;slug&quot;: &quot;meta&quot;,
+        &quot;name&quot;: &quot;Blog&quot;,
+        &quot;description&quot;: &quot;Official release announcements and other updates from the Flarum team.&quot;,
+        &quot;slug&quot;: &quot;blog&quot;,
         &quot;color&quot;: &quot;#E7672E&quot;,
-        &quot;icon&quot;: &quot;fa-light fa-flag&quot;,
+        &quot;icon&quot;: &quot;fa-light fa-bullhorn&quot;,
         &quot;iconImageUrl&quot;: null,
         &quot;iconImageSrcset&quot;: null,
         &quot;isHidden&quot;: false,
         &quot;isPrimary&quot;: true,
-        &quot;discussionCount&quot;: 416,
-        &quot;position&quot;: 6,
+        &quot;discussionCount&quot;: 170,
+        &quot;position&quot;: 0,
         &quot;defaultSort&quot;: null,
-        &quot;isChild&quot;: false,
+        &quot;isChild&quot;: true,
         &quot;lastPostedAt&quot;: &quot;2026-12-11T07:16:32+00:00&quot;,
         &quot;canStartDiscussion&quot;: false,
         &quot;canAddToDiscussion&quot;: false,
@@ -914,16 +953,16 @@ pre {
       &quot;type&quot;: &quot;users&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;username&quot;: &quot;KBExit&quot;,
-        &quot;displayName&quot;: &quot;Karl&quot;,
-        &quot;avatarUrl&quot;: &quot;https://discuss.flarum.org/assets/avatars/mlSl2ApLMieah3BS.webp&quot;,
-        &quot;avatarSrcset&quot;: &quot;https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp 1x, https://d...&quot;,
+        &quot;username&quot;: &quot;DYBM&quot;,
+        &quot;displayName&quot;: &quot;DYBM&quot;,
+        &quot;avatarUrl&quot;: &quot;https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp&quot;,
+        &quot;avatarSrcset&quot;: &quot;https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp 1x, https://d...&quot;,
         &quot;hasUploadedAvatar&quot;: true,
-        &quot;slug&quot;: &quot;KBExit&quot;,
-        &quot;joinTime&quot;: &quot;2025-04-26T17:51:29+00:00&quot;,
-        &quot;discussionCount&quot;: 82,
-        &quot;commentCount&quot;: 2967,
-        &quot;lastSeenAt&quot;: &quot;2026-12-10T22:03:17+00:00&quot;,
+        &quot;slug&quot;: &quot;DYBM&quot;,
+        &quot;joinTime&quot;: &quot;2026-10-10T10:49:16+00:00&quot;,
+        &quot;discussionCount&quot;: 4,
+        &quot;commentCount&quot;: 13,
+        &quot;lastSeenAt&quot;: &quot;2026-12-07T14:10:24+00:00&quot;,
         &quot;canEdit&quot;: false,
         &quot;canEditAvatar&quot;: false,
         &quot;canEditCredentials&quot;: false,
@@ -931,10 +970,10 @@ pre {
         &quot;canDelete&quot;: false,
         &quot;canSuspend&quot;: false,
         &quot;canModerateExports&quot;: false,
-        &quot;bestAnswerCount&quot;: 31,
-        &quot;points&quot;: 15,
+        &quot;bestAnswerCount&quot;: 0,
+        &quot;points&quot;: 0,
         &quot;canHaveVotingNotifications&quot;: true,
-        &quot;bio&quot;: &quot;Korean American, U.S. Marine Corps Veteran, Engineer, Dad, Subaru and Linux E...&quot;,
+        &quot;bio&quot;: &quot;👨‍💻 Flarum Core Developer\n🔧 FoF Developer &amp; Maintainer\n☕ Support me: https://...&quot;,
         &quot;bioHtml&quot;: null,
         &quot;canViewBio&quot;: true,
         &quot;canEditBio&quot;: false,
@@ -945,13 +984,13 @@ pre {
         &quot;canDeleteWarnings&quot;: false,
         &quot;ignored&quot;: false,
         &quot;canBeIgnored&quot;: false,
-        &quot;showIPCountry&quot;: true,
+        &quot;showIPCountry&quot;: false,
         &quot;canSpamblock&quot;: false,
         &quot;canEditNickname&quot;: false,
-        &quot;fof-upload-uploadCountCurrent&quot;: 352,
-        &quot;fof-upload-uploadCountAll&quot;: 352,
+        &quot;fof-upload-uploadCountCurrent&quot;: 1,
+        &quot;fof-upload-uploadCountAll&quot;: 1,
         &quot;followed&quot;: null,
-        &quot;followerCount&quot;: 6,
+        &quot;followerCount&quot;: 0,
         &quot;followingCount&quot;: 0,
         &quot;visibleWarningCount&quot;: 0
       },
@@ -1065,19 +1104,19 @@ pre {
       &quot;type&quot;: &quot;tags&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;name&quot;: &quot;Meta&quot;,
-        &quot;description&quot;: &quot;Discussion about this community: its organisation and how we can improve it.&quot;,
-        &quot;slug&quot;: &quot;meta&quot;,
+        &quot;name&quot;: &quot;Blog&quot;,
+        &quot;description&quot;: &quot;Official release announcements and other updates from the Flarum team.&quot;,
+        &quot;slug&quot;: &quot;blog&quot;,
         &quot;color&quot;: &quot;#E7672E&quot;,
-        &quot;icon&quot;: &quot;fa-light fa-flag&quot;,
+        &quot;icon&quot;: &quot;fa-light fa-bullhorn&quot;,
         &quot;iconImageUrl&quot;: null,
         &quot;iconImageSrcset&quot;: null,
         &quot;isHidden&quot;: false,
         &quot;isPrimary&quot;: true,
-        &quot;discussionCount&quot;: 416,
-        &quot;position&quot;: 6,
+        &quot;discussionCount&quot;: 170,
+        &quot;position&quot;: 0,
         &quot;defaultSort&quot;: null,
-        &quot;isChild&quot;: false,
+        &quot;isChild&quot;: true,
         &quot;lastPostedAt&quot;: &quot;2026-12-11T07:16:32+00:00&quot;,
         &quot;canStartDiscussion&quot;: false,
         &quot;canAddToDiscussion&quot;: false,
@@ -1181,19 +1220,19 @@ pre {
     &quot;type&quot;: &quot;tags&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;name&quot;: &quot;Meta&quot;,
-      &quot;description&quot;: &quot;Discussion about this community: its organisation and how we can improve it.&quot;,
-      &quot;slug&quot;: &quot;meta&quot;,
+      &quot;name&quot;: &quot;Blog&quot;,
+      &quot;description&quot;: &quot;Official release announcements and other updates from the Flarum team.&quot;,
+      &quot;slug&quot;: &quot;blog&quot;,
       &quot;color&quot;: &quot;#E7672E&quot;,
-      &quot;icon&quot;: &quot;fa-light fa-flag&quot;,
+      &quot;icon&quot;: &quot;fa-light fa-bullhorn&quot;,
       &quot;iconImageUrl&quot;: null,
       &quot;iconImageSrcset&quot;: null,
       &quot;isHidden&quot;: false,
       &quot;isPrimary&quot;: true,
-      &quot;discussionCount&quot;: 416,
-      &quot;position&quot;: 6,
+      &quot;discussionCount&quot;: 170,
+      &quot;position&quot;: 0,
       &quot;defaultSort&quot;: null,
-      &quot;isChild&quot;: false,
+      &quot;isChild&quot;: true,
       &quot;lastPostedAt&quot;: &quot;2026-12-11T07:16:32+00:00&quot;,
       &quot;canStartDiscussion&quot;: false,
       &quot;canAddToDiscussion&quot;: false,
@@ -1279,13 +1318,13 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Flarum 2.1 beta: Your forum, connected</code></span></td></tr>
-<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>40532-flarum-21-beta-your-forum-connected</code></span></td></tr>
-<tr><td><code>commentCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>21</code></span></td></tr>
-<tr><td><code>participantCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>12</code></span></td></tr>
-<tr><td><code>createdAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-27T08:00:53+00:00</code></span></td></tr>
-<tr><td><code>lastPostedAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T07:16:32+00:00</code></span></td></tr>
-<tr><td><code>lastPostNumber</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>23</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Flarum 1.8.22 Released</code></span></td></tr>
+<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>40474-flarum-1822-released</code></span></td></tr>
+<tr><td><code>commentCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>participantCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>createdAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-20T10:04:13+00:00</code></span></td></tr>
+<tr><td><code>lastPostedAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-20T10:04:13+00:00</code></span></td></tr>
+<tr><td><code>lastPostNumber</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
 <tr><td><code>canReply</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canRename</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canDelete</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -1308,7 +1347,7 @@ pre {
 <tr><td><code>canVote</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>detectedLang</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
 <tr><td><code>canSplit</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>shareUrl</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://discuss.flarum.org/d/40532</code></span></td></tr>
+<tr><td><code>shareUrl</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://discuss.flarum.org/d/40474</code></span></td></tr>
 <tr><td><code>fof-prevent-necrobumping</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>isFirstMoved</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canMarkUnread</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -1316,7 +1355,7 @@ pre {
 <tr><td><code>canManageReplyTemplates</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>bookmarked</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>hasPoll</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>firstPostExcerpt</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Flarum 2.1 Beta Six weeks after Flarum 2.0, the first beta of Flarum 2.1 is r...</code></span></td></tr>
+<tr><td><code>firstPostExcerpt</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Flarum 1.8.22 is out. It&#39;s a small maintenance release for Flarum 1 with thre...</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
@@ -1344,19 +1383,19 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Meta</code></span></td></tr>
-<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Discussion about this community: its organisation and how we can improve it.</code></span></td></tr>
-<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>meta</code></span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Blog</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Official release announcements and other updates from the Flarum team.</code></span></td></tr>
+<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>blog</code></span></td></tr>
 <tr><td><code>color</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>#E7672E</code></span></td></tr>
-<tr><td><code>icon</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>fa-light fa-flag</code></span></td></tr>
+<tr><td><code>icon</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>fa-light fa-bullhorn</code></span></td></tr>
 <tr><td><code>iconImageUrl</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>iconImageSrcset</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>isHidden</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>isPrimary</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
-<tr><td><code>discussionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>416</code></span></td></tr>
-<tr><td><code>position</code></td><td><code>integer | null</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>6</code></span></td></tr>
+<tr><td><code>discussionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>170</code></span></td></tr>
+<tr><td><code>position</code></td><td><code>integer | null</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>defaultSort</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>isChild</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>isChild</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
 <tr><td><code>lastPostedAt</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T07:16:32+00:00</code></span></td></tr>
 <tr><td><code>canStartDiscussion</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canAddToDiscussion</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -1384,16 +1423,16 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>username</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>KBExit</code></span></td></tr>
-<tr><td><code>displayName</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Karl</code></span></td></tr>
-<tr><td><code>avatarUrl</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://discuss.flarum.org/assets/avatars/mlSl2ApLMieah3BS.webp</code></span></td></tr>
-<tr><td><code>avatarSrcset</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp 1x, https://d...</code></span></td></tr>
+<tr><td><code>username</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>DYBM</code></span></td></tr>
+<tr><td><code>displayName</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>DYBM</code></span></td></tr>
+<tr><td><code>avatarUrl</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp</code></span></td></tr>
+<tr><td><code>avatarSrcset</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp 1x, https://d...</code></span></td></tr>
 <tr><td><code>hasUploadedAvatar</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
-<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>KBExit</code></span></td></tr>
-<tr><td><code>joinTime</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-04-26T17:51:29+00:00</code></span></td></tr>
-<tr><td><code>discussionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>82</code></span></td></tr>
-<tr><td><code>commentCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2967</code></span></td></tr>
-<tr><td><code>lastSeenAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-10T22:03:17+00:00</code></span></td></tr>
+<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>DYBM</code></span></td></tr>
+<tr><td><code>joinTime</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-10-10T10:49:16+00:00</code></span></td></tr>
+<tr><td><code>discussionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>4</code></span></td></tr>
+<tr><td><code>commentCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>13</code></span></td></tr>
+<tr><td><code>lastSeenAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-07T14:10:24+00:00</code></span></td></tr>
 <tr><td><code>canEdit</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canEditAvatar</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canEditCredentials</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -1401,10 +1440,12 @@ pre {
 <tr><td><code>canDelete</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canSuspend</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canModerateExports</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>bestAnswerCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>31</code></span></td></tr>
-<tr><td><code>points</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>15</code></span></td></tr>
+<tr><td><code>bestAnswerCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>points</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>canHaveVotingNotifications</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
-<tr><td><code>bio</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Korean American, U.S. Marine Corps Veteran, Engineer, Dad, Subaru and Linux E...</code></span></td></tr>
+<tr><td><code>bio</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>👨‍💻 Flarum Core Developer
+🔧 FoF Developer &amp; Maintainer
+☕ Support me: https://...</code></span></td></tr>
 <tr><td><code>bioHtml</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>canViewBio</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
 <tr><td><code>canEditBio</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -1415,13 +1456,13 @@ pre {
 <tr><td><code>canDeleteWarnings</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>ignored</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canBeIgnored</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>showIPCountry</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>showIPCountry</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canSpamblock</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canEditNickname</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>fof-upload-uploadCountCurrent</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>352</code></span></td></tr>
-<tr><td><code>fof-upload-uploadCountAll</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>352</code></span></td></tr>
+<tr><td><code>fof-upload-uploadCountCurrent</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>fof-upload-uploadCountAll</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
 <tr><td><code>followed</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>followerCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>6</code></span></td></tr>
+<tr><td><code>followerCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>followingCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>visibleWarningCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 </tbody>
@@ -1443,14 +1484,14 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>nameSingular</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Moderator</code></span></td></tr>
-<tr><td><code>namePlural</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Moderators</code></span></td></tr>
-<tr><td><code>color</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>#80349E</code></span></td></tr>
-<tr><td><code>icon</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>fa-duotone fa-bolt</code></span></td></tr>
+<tr><td><code>nameSingular</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Flarum Team</code></span></td></tr>
+<tr><td><code>namePlural</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Flarum Team</code></span></td></tr>
+<tr><td><code>color</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>#e7672e</code></span></td></tr>
+<tr><td><code>icon</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>fa-duotone fa-comment-alt</code></span></td></tr>
 <tr><td><code>iconImageUrl</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>iconImageSrcset</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>isHidden</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>position</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>position</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2</code></span></td></tr>
 <tr><td><code>canMessage</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 </tbody>
 </table>

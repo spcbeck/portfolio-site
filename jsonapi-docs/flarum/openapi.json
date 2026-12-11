@@ -532,36 +532,36 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "Flarum 2.1 beta: Your forum, connected"
+            "example": "Flarum 1.8.22 Released"
           },
           "slug": {
             "type": "string",
-            "example": "40532-flarum-21-beta-your-forum-connected"
+            "example": "40474-flarum-1822-released"
           },
           "commentCount": {
             "type": "integer",
             "format": "int64",
-            "example": 21
+            "example": 1
           },
           "participantCount": {
             "type": "integer",
             "format": "int64",
-            "example": 12
+            "example": 1
           },
           "createdAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-11-27T08:00:53+00:00"
+            "example": "2026-11-20T10:04:13+00:00"
           },
           "lastPostedAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T07:16:32+00:00"
+            "example": "2026-11-20T10:04:13+00:00"
           },
           "lastPostNumber": {
             "type": "integer",
             "format": "int64",
-            "example": 23
+            "example": 1
           },
           "canReply": {
             "type": "boolean",
@@ -652,7 +652,7 @@
           "shareUrl": {
             "type": "string",
             "format": "uri",
-            "example": "https://discuss.flarum.org/d/40532"
+            "example": "https://discuss.flarum.org/d/40474"
           },
           "fof-prevent-necrobumping": {
             "type": "null"
@@ -682,7 +682,7 @@
           },
           "firstPostExcerpt": {
             "type": "string",
-            "example": "Flarum 2.1 Beta Six weeks after Flarum 2.0, the first beta of Flarum 2.1 is r..."
+            "example": "Flarum 1.8.22 is out. It's a small maintenance release for Flarum 1 with thre..."
           }
         }
       },
@@ -1006,15 +1006,15 @@
         "properties": {
           "name": {
             "type": "string",
-            "example": "Meta"
+            "example": "Blog"
           },
           "description": {
             "type": "string",
-            "example": "Discussion about this community: its organisation and how we can improve it."
+            "example": "Official release announcements and other updates from the Flarum team."
           },
           "slug": {
             "type": "string",
-            "example": "meta"
+            "example": "blog"
           },
           "color": {
             "type": "string",
@@ -1025,7 +1025,7 @@
               "string",
               "null"
             ],
-            "example": "fa-light fa-flag"
+            "example": "fa-light fa-bullhorn"
           },
           "iconImageUrl": {
             "type": "null"
@@ -1044,7 +1044,7 @@
           "discussionCount": {
             "type": "integer",
             "format": "int64",
-            "example": 416
+            "example": 170
           },
           "position": {
             "type": [
@@ -1052,14 +1052,14 @@
               "null"
             ],
             "format": "int64",
-            "example": 6
+            "example": 0
           },
           "defaultSort": {
             "type": "null"
           },
           "isChild": {
             "type": "boolean",
-            "example": false
+            "example": true
           },
           "lastPostedAt": {
             "type": [
@@ -1237,23 +1237,23 @@
         "properties": {
           "username": {
             "type": "string",
-            "example": "KBExit"
+            "example": "DYBM"
           },
           "displayName": {
             "type": "string",
-            "example": "Karl"
+            "example": "DYBM"
           },
           "avatarUrl": {
             "type": "string",
             "format": "uri",
-            "example": "https://discuss.flarum.org/assets/avatars/mlSl2ApLMieah3BS.webp"
+            "example": "https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp"
           },
           "avatarSrcset": {
             "type": [
               "string",
               "null"
             ],
-            "example": "https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp 1x, https://d..."
+            "example": "https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp 1x, https://d..."
           },
           "hasUploadedAvatar": {
             "type": "boolean",
@@ -1261,27 +1261,27 @@
           },
           "slug": {
             "type": "string",
-            "example": "KBExit"
+            "example": "DYBM"
           },
           "joinTime": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-04-26T17:51:29+00:00"
+            "example": "2026-10-10T10:49:16+00:00"
           },
           "discussionCount": {
             "type": "integer",
             "format": "int64",
-            "example": 82
+            "example": 4
           },
           "commentCount": {
             "type": "integer",
             "format": "int64",
-            "example": 2967
+            "example": 13
           },
           "lastSeenAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-10T22:03:17+00:00"
+            "example": "2026-12-07T14:10:24+00:00"
           },
           "canEdit": {
             "type": "boolean",
@@ -1314,12 +1314,12 @@
           "bestAnswerCount": {
             "type": "integer",
             "format": "int64",
-            "example": 31
+            "example": 0
           },
           "points": {
             "type": "integer",
             "format": "int64",
-            "example": 15
+            "example": 0
           },
           "canHaveVotingNotifications": {
             "type": "boolean",
@@ -1327,7 +1327,7 @@
           },
           "bio": {
             "type": "string",
-            "example": "Korean American, U.S. Marine Corps Veteran, Engineer, Dad, Subaru and Linux E..."
+            "example": "👨‍💻 Flarum Core Developer\n🔧 FoF Developer & Maintainer\n☕ Support me: https://..."
           },
           "bioHtml": {
             "type": "null"
@@ -1369,7 +1369,7 @@
           },
           "showIPCountry": {
             "type": "boolean",
-            "example": true
+            "example": false
           },
           "canSpamblock": {
             "type": "boolean",
@@ -1382,12 +1382,12 @@
           "fof-upload-uploadCountCurrent": {
             "type": "integer",
             "format": "int64",
-            "example": 352
+            "example": 1
           },
           "fof-upload-uploadCountAll": {
             "type": "integer",
             "format": "int64",
-            "example": 352
+            "example": 1
           },
           "followed": {
             "type": "null"
@@ -1395,7 +1395,7 @@
           "followerCount": {
             "type": "integer",
             "format": "int64",
-            "example": 6
+            "example": 0
           },
           "followingCount": {
             "type": "integer",
@@ -1547,19 +1547,19 @@
         "properties": {
           "nameSingular": {
             "type": "string",
-            "example": "Moderator"
+            "example": "Flarum Team"
           },
           "namePlural": {
             "type": "string",
-            "example": "Moderators"
+            "example": "Flarum Team"
           },
           "color": {
             "type": "string",
-            "example": "#80349E"
+            "example": "#e7672e"
           },
           "icon": {
             "type": "string",
-            "example": "fa-duotone fa-bolt"
+            "example": "fa-duotone fa-comment-alt"
           },
           "iconImageUrl": {
             "type": "null"
@@ -1574,7 +1574,7 @@
           "position": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 2
           },
           "canMessage": {
             "type": "boolean",

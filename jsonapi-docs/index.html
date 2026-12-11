@@ -122,7 +122,31 @@ a:hover { text-decoration: underline; }
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
 }
 .api-link {
   display: flex;
@@ -348,16 +372,31 @@ pre {
 <h1>Chinook Music Store API</h1>
 <div class="meta-line">v0.1.0 &middot; JSON:API v1.1</div>
 <a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
-<div class="nav-group">
-<div class="nav-title">Public JSON:API Catalog</div>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
 <div class="api-switcher">
 <a class="api-link is-active" href="./"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
-<a class="api-link" href="mbta/"><span>MBTA v3 Transit</span><span class="api-badge">OpenAPI</span></a>
-<a class="api-link" href="kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
 <a class="api-link" href="datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="mgnify/"><span>EMBL-EBI MGnify</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="osf/"><span>Open Science Framework</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="potterdb/"><span>Potter DB</span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="dogapi/"><span>Dog API v2</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Transit &amp; Developer Tools</div>
+<div class="api-switcher">
+<a class="api-link" href="mbta/"><span>MBTA v3 Transit</span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="emberobserver/"><span>Ember Observer</span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
 </div>
-</div>
+</details>
 <div class="nav-group">
 <div class="nav-title"><a href="#tag-catalog">Catalog</a></div>
 <ul class="nav-list">

@@ -1,0 +1,1006 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ember Observer API",
+    "version": "2.0",
+    "description": "Public Ember.js addon directory and category taxonomy JSON:API service."
+  },
+  "servers": [
+    {
+      "url": "https://emberobserver.com/api/v2"
+    }
+  ],
+  "paths": {
+    "/addons": {
+      "get": {
+        "tags": [
+          "Addons"
+        ],
+        "summary": "List recently reviewed Ember addons",
+        "parameters": [
+          {
+            "name": "fields[addons]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `addons` (name, latest-version-date, description, is-deprecated, is-official).",
+            "schema": {
+              "type": "string",
+              "example": "name,latest-version-date,description,is-deprecated,is-official"
+            }
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "0-based item offset.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Maximum number of items to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AddonsResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/addons/{id}": {
+      "get": {
+        "tags": [
+          "Addons"
+        ],
+        "summary": "Get addon",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/AddonsResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "summary": "List addon categories",
+        "parameters": [
+          {
+            "name": "fields[categories]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `categories` (name, description, position, addon-count).",
+            "schema": {
+              "type": "string",
+              "example": "name,description,position,addon-count"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CategoriesResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/{id}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "summary": "Get categorie",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/CategoriesResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiObject": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.1"
+          },
+          "ext": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "LinkObject": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "describedby": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "hreflang": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "href"
+        ]
+      },
+      "Link": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          {
+            "$ref": "#/components/schemas/LinkObject"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "last": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "ResourceIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lid": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorObject"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "AddonsAttributes": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "ember-data-model-fragments"
+          },
+          "latest-version-date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-09T22:18:58.316Z"
+          },
+          "description": {
+            "type": "string",
+            "example": "Ember Data addon to support nested JSON documents"
+          },
+          "is-deprecated": {
+            "type": "boolean",
+            "example": false
+          },
+          "is-official": {
+            "type": "boolean",
+            "example": false
+          },
+          "is-cli-dependency": {
+            "type": "boolean",
+            "example": false
+          },
+          "is-hidden": {
+            "type": "boolean",
+            "example": false
+          },
+          "score": {
+            "type": "string",
+            "example": "10.0"
+          },
+          "is-wip": {
+            "type": "boolean",
+            "example": false
+          },
+          "is-fully-loaded": {
+            "type": "boolean",
+            "example": true
+          },
+          "ranking": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "example": 19
+          },
+          "published-date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2015-01-05T19:24:44.176Z"
+          },
+          "repository-url": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://github.com/adopted-ember-addons/ember-data-model-fragments"
+          },
+          "license": {
+            "type": "string",
+            "example": "MIT"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has-invalid-github-repo": {
+            "type": "boolean",
+            "example": false
+          },
+          "last-month-downloads": {
+            "type": "integer",
+            "format": "int64",
+            "example": 82998
+          },
+          "is-top-downloaded": {
+            "type": "boolean",
+            "example": true
+          },
+          "is-top-starred": {
+            "type": "boolean",
+            "example": true
+          },
+          "demo-url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "example": "http://ember-concurrency.com/"
+          },
+          "updated-at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T08:47:27.932Z"
+          },
+          "has-been-reviewed": {
+            "type": "boolean",
+            "example": true
+          },
+          "override-repository-url": {
+            "type": "null"
+          },
+          "extends-ember": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": false
+          },
+          "extends-ember-cli": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": false
+          },
+          "is-monorepo": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": false
+          },
+          "latest-addon-version-id": {
+            "type": "integer",
+            "format": "int64",
+            "example": 169515
+          }
+        }
+      },
+      "AddonsRelationships": {
+        "type": "object",
+        "properties": {
+          "maintainers": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "versions": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "keywords": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "github-users": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "categories": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "github-stats": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "readme": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "latest-addon-version": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "latest-review": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "AddonsResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "addons"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/AddonsAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/AddonsRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "AddonsDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AddonsResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "AddonsCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddonsResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CategoriesAttributes": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Authentication"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Addons for auth"
+          },
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "example": 3
+          },
+          "addon-count": {
+            "type": "integer",
+            "format": "int64",
+            "example": 43
+          }
+        }
+      },
+      "CategoriesRelationships": {
+        "type": "object",
+        "properties": {
+          "subcategories": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "addons": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "CategoriesResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "categories"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/CategoriesAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/CategoriesRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "CategoriesDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CategoriesResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CategoriesCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoriesResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

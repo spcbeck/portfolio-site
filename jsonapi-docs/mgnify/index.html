@@ -1,0 +1,2256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBL-EBI MGnify API — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>EMBL-EBI MGnify API</h1>
+<div class="meta-line">v1.0 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
+<a class="api-link" href="../datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
+<a class="api-link is-active" href="../mgnify/"><span>EMBL-EBI MGnify</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span>Open Science Framework</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span>Potter DB</span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span>Dog API v2</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Transit &amp; Developer Tools</div>
+<div class="api-switcher">
+<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../emberobserver/"><span>Ember Observer</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
+</div>
+</details>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-studies-samples">Studies &amp; Samples</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/studies</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/studies/{id}</span></a></li>
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/samples</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/samples/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-taxonomy-genomes">Taxonomy &amp; Genomes</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/biomes</span></a></li>
+<li><a class="nav-item" href="#op-5"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/biomes/{id}</span></a></li>
+<li><a class="nav-item" href="#op-6"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/genomes</span></a></li>
+<li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/genomes/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-studies"><code>studies</code></a></li>
+<li><a class="nav-item" href="#res-samples"><code>samples</code></a></li>
+<li><a class="nav-item" href="#res-biomes"><code>biomes</code></a></li>
+<li><a class="nav-item" href="#res-genomes"><code>genomes</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-JsonApiObject"><code>JsonApiObject</code></a></li>
+<li><a class="nav-item" href="#schema-LinkObject"><code>LinkObject</code></a></li>
+<li><a class="nav-item" href="#schema-Link"><code>Link</code></a></li>
+<li><a class="nav-item" href="#schema-Links"><code>Links</code></a></li>
+<li><a class="nav-item" href="#schema-PaginationLinks"><code>PaginationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ResourceIdentifier"><code>ResourceIdentifier</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorSource"><code>ErrorSource</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorObject"><code>ErrorObject</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorDocument"><code>ErrorDocument</code></a></li>
+<li><a class="nav-item" href="#schema-StudiesDocument"><code>StudiesDocument</code></a></li>
+<li><a class="nav-item" href="#schema-StudiesCollectionDocument"><code>StudiesCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-SamplesDocument"><code>SamplesDocument</code></a></li>
+<li><a class="nav-item" href="#schema-SamplesCollectionDocument"><code>SamplesCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-BiomesDocument"><code>BiomesDocument</code></a></li>
+<li><a class="nav-item" href="#schema-BiomesCollectionDocument"><code>BiomesCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-GenomesDocument"><code>GenomesDocument</code></a></li>
+<li><a class="nav-item" href="#schema-GenomesCollectionDocument"><code>GenomesCollectionDocument</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>EMBL-EBI MGnify API</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v1.0</span>
+</div>
+<p>Public microbiome and metagenomics JSON:API service hosted by EMBL-EBI, inferred directly from live API responses.</p>
+<div class="servers">
+<div class="server-chip"><code>https://www.ebi.ac.uk/metagenomics/api/v1</code></div>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-studies-samples">Studies &amp; Samples</h4>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/studies</code>
+<span class="op-summary">List metagenomics studies</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[studies]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>studies</code> (samples-count, bioproject, accession, is-private, last-update).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;studies&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;samples-count&quot;: 84,
+        &quot;bioproject&quot;: &quot;PRJEB92327&quot;,
+        &quot;accession&quot;: &quot;MGYS00006862&quot;,
+        &quot;is-private&quot;: false,
+        &quot;last-update&quot;: &quot;2026-04-24T07:54:59&quot;,
+        &quot;secondary-accession&quot;: &quot;ERP175206&quot;,
+        &quot;centre-name&quot;: &quot;EMG&quot;,
+        &quot;public-release-date&quot;: null,
+        &quot;study-abstract&quot;: &quot;The Third Party Annotation (TPA) assembly was derived from the primary data s...&quot;,
+        &quot;study-name&quot;: &quot;Metagenome assembly of PRJNA715245 data set (human gut metagenome Metagenome)&quot;,
+        &quot;data-origination&quot;: &quot;SUBMITTED&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;downloads&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;geocoordinates&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;analyses&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;biomes&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;biomes&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;samples&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;publications&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-studies">#/components/schemas/StudiesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/studies/{id}</code>
+<span class="op-summary">Get studie</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;studies&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;samples-count&quot;: 84,
+      &quot;bioproject&quot;: &quot;PRJEB92327&quot;,
+      &quot;accession&quot;: &quot;MGYS00006862&quot;,
+      &quot;is-private&quot;: false,
+      &quot;last-update&quot;: &quot;2026-04-24T07:54:59&quot;,
+      &quot;secondary-accession&quot;: &quot;ERP175206&quot;,
+      &quot;centre-name&quot;: &quot;EMG&quot;,
+      &quot;public-release-date&quot;: null,
+      &quot;study-abstract&quot;: &quot;The Third Party Annotation (TPA) assembly was derived from the primary data s...&quot;,
+      &quot;study-name&quot;: &quot;Metagenome assembly of PRJNA715245 data set (human gut metagenome Metagenome)&quot;,
+      &quot;data-origination&quot;: &quot;SUBMITTED&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;downloads&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;geocoordinates&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;analyses&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;biomes&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;biomes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;samples&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;publications&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-studies">#/components/schemas/StudiesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/samples</code>
+<span class="op-summary">List biological samples</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[samples]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>samples</code> (latitude, longitude, biosample, sample-metadata, accession).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;samples&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;latitude&quot;: null,
+        &quot;longitude&quot;: null,
+        &quot;biosample&quot;: &quot;SAMN21216536&quot;,
+        &quot;sample-metadata&quot;: [
+          {
+            &quot;key&quot;: &quot;collection date&quot;,
+            &quot;value&quot;: &quot;not collected&quot;,
+            &quot;unit&quot;: null
+          }
+        ],
+        &quot;accession&quot;: &quot;SRS10016989&quot;,
+        &quot;analysis-completed&quot;: null,
+        &quot;collection-date&quot;: null,
+        &quot;geo-loc-name&quot;: null,
+        &quot;sample-desc&quot;: &quot;Amox_7d_control&quot;,
+        &quot;environment-biome&quot;: null,
+        &quot;environment-feature&quot;: null,
+        &quot;environment-material&quot;: null,
+        &quot;sample-name&quot;: &quot;SampleID-CA24bGut.fasta&quot;,
+        &quot;sample-alias&quot;: &quot;SampleID-CA24bGut.fasta&quot;,
+        &quot;host-tax-id&quot;: 9606,
+        &quot;species&quot;: &quot;Homo sapiens&quot;,
+        &quot;last-update&quot;: &quot;2026-04-24T07:54:59&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;biome&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;biomes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;studies&quot;: {
+          &quot;data&quot;: [
+            {
+              &quot;type&quot;: &quot;studies&quot;,
+              &quot;id&quot;: &quot;1&quot;
+            }
+          ],
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;runs&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-samples">#/components/schemas/SamplesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/samples/{id}</code>
+<span class="op-summary">Get sample</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;samples&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;latitude&quot;: null,
+      &quot;longitude&quot;: null,
+      &quot;biosample&quot;: &quot;SAMN21216536&quot;,
+      &quot;sample-metadata&quot;: [
+        {
+          &quot;key&quot;: &quot;collection date&quot;,
+          &quot;value&quot;: &quot;not collected&quot;,
+          &quot;unit&quot;: null
+        }
+      ],
+      &quot;accession&quot;: &quot;SRS10016989&quot;,
+      &quot;analysis-completed&quot;: null,
+      &quot;collection-date&quot;: null,
+      &quot;geo-loc-name&quot;: null,
+      &quot;sample-desc&quot;: &quot;Amox_7d_control&quot;,
+      &quot;environment-biome&quot;: null,
+      &quot;environment-feature&quot;: null,
+      &quot;environment-material&quot;: null,
+      &quot;sample-name&quot;: &quot;SampleID-CA24bGut.fasta&quot;,
+      &quot;sample-alias&quot;: &quot;SampleID-CA24bGut.fasta&quot;,
+      &quot;host-tax-id&quot;: 9606,
+      &quot;species&quot;: &quot;Homo sapiens&quot;,
+      &quot;last-update&quot;: &quot;2026-04-24T07:54:59&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;biome&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;biomes&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;studies&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;type&quot;: &quot;studies&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;runs&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-samples">#/components/schemas/SamplesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-taxonomy-genomes">Taxonomy &amp; Genomes</h4>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/biomes</code>
+<span class="op-summary">List environmental biomes</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[biomes]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>biomes</code> (samples-count, biome-name, lineage).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;biomes&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;samples-count&quot;: 291,
+        &quot;biome-name&quot;: &quot;Engineered&quot;,
+        &quot;lineage&quot;: &quot;root:Engineered&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;samples&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;studies&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;children&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;genomes&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-biomes">#/components/schemas/BiomesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-5">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/biomes/{id}</code>
+<span class="op-summary">Get biome</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;biomes&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;samples-count&quot;: 291,
+      &quot;biome-name&quot;: &quot;Engineered&quot;,
+      &quot;lineage&quot;: &quot;root:Engineered&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;samples&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;studies&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;children&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;genomes&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-biomes">#/components/schemas/BiomesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-6">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/genomes</code>
+<span class="op-summary">List catalogued genomes</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[genomes]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>genomes</code> (genome-id, geographic-range, geographic-origin, accession, ena-genome-accession).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;genomes&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;genome-id&quot;: 63283,
+        &quot;geographic-range&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;geographic-origin&quot;: &quot;Europe&quot;,
+        &quot;accession&quot;: &quot;MGYG000535630&quot;,
+        &quot;ena-genome-accession&quot;: null,
+        &quot;ena-sample-accession&quot;: &quot;SAMEA119169862&quot;,
+        &quot;ena-study-accession&quot;: &quot;ERP178658&quot;,
+        &quot;ncbi-genome-accession&quot;: null,
+        &quot;ncbi-sample-accession&quot;: null,
+        &quot;ncbi-study-accession&quot;: null,
+        &quot;img-genome-accession&quot;: null,
+        &quot;patric-genome-accession&quot;: null,
+        &quot;length&quot;: 2086810,
+        &quot;num-contigs&quot;: 488,
+        &quot;n-50&quot;: 5161,
+        &quot;gc-content&quot;: 60.87,
+        &quot;type&quot;: &quot;MAG&quot;,
+        &quot;completeness&quot;: 84.01,
+        &quot;contamination&quot;: 2.22,
+        &quot;busco-completeness&quot;: null,
+        &quot;rna-5s&quot;: 0.0,
+        &quot;rna-16s&quot;: 0.0,
+        &quot;rna-23s&quot;: 0.0,
+        &quot;rna-5-8s&quot;: null,
+        &quot;rna-18s&quot;: null,
+        &quot;rna-28s&quot;: null,
+        &quot;trnas&quot;: 16.0,
+        &quot;nc-rnas&quot;: 6,
+        &quot;num-proteins&quot;: 2383,
+        &quot;eggnog-coverage&quot;: 75.95,
+        &quot;ipr-coverage&quot;: 72.6,
+        &quot;taxon-lineage&quot;: &quot;d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__S36-B12;f__S36-B12;g__UBA11...&quot;,
+        &quot;num-genomes-total&quot;: 1,
+        &quot;pangenome-size&quot;: null,
+        &quot;pangenome-core-size&quot;: null,
+        &quot;pangenome-accessory-size&quot;: null,
+        &quot;last-update&quot;: &quot;2025-12-12T16:05:05.646084&quot;,
+        &quot;first-created&quot;: &quot;2025-12-12T16:05:05.643972&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;cog-matches&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;antismash-geneclusters&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;kegg-class-matches&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;kegg-modules-matches&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;downloads&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;biome&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;biomes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;catalogue&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;genome-catalogues&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genomes">#/components/schemas/GenomesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-7">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/genomes/{id}</code>
+<span class="op-summary">Get genome</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;genomes&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;genome-id&quot;: 63283,
+      &quot;geographic-range&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;geographic-origin&quot;: &quot;Europe&quot;,
+      &quot;accession&quot;: &quot;MGYG000535630&quot;,
+      &quot;ena-genome-accession&quot;: null,
+      &quot;ena-sample-accession&quot;: &quot;SAMEA119169862&quot;,
+      &quot;ena-study-accession&quot;: &quot;ERP178658&quot;,
+      &quot;ncbi-genome-accession&quot;: null,
+      &quot;ncbi-sample-accession&quot;: null,
+      &quot;ncbi-study-accession&quot;: null,
+      &quot;img-genome-accession&quot;: null,
+      &quot;patric-genome-accession&quot;: null,
+      &quot;length&quot;: 2086810,
+      &quot;num-contigs&quot;: 488,
+      &quot;n-50&quot;: 5161,
+      &quot;gc-content&quot;: 60.87,
+      &quot;type&quot;: &quot;MAG&quot;,
+      &quot;completeness&quot;: 84.01,
+      &quot;contamination&quot;: 2.22,
+      &quot;busco-completeness&quot;: null,
+      &quot;rna-5s&quot;: 0.0,
+      &quot;rna-16s&quot;: 0.0,
+      &quot;rna-23s&quot;: 0.0,
+      &quot;rna-5-8s&quot;: null,
+      &quot;rna-18s&quot;: null,
+      &quot;rna-28s&quot;: null,
+      &quot;trnas&quot;: 16.0,
+      &quot;nc-rnas&quot;: 6,
+      &quot;num-proteins&quot;: 2383,
+      &quot;eggnog-coverage&quot;: 75.95,
+      &quot;ipr-coverage&quot;: 72.6,
+      &quot;taxon-lineage&quot;: &quot;d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__S36-B12;f__S36-B12;g__UBA11...&quot;,
+      &quot;num-genomes-total&quot;: 1,
+      &quot;pangenome-size&quot;: null,
+      &quot;pangenome-core-size&quot;: null,
+      &quot;pangenome-accessory-size&quot;: null,
+      &quot;last-update&quot;: &quot;2025-12-12T16:05:05.646084&quot;,
+      &quot;first-created&quot;: &quot;2025-12-12T16:05:05.643972&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;cog-matches&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;antismash-geneclusters&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;kegg-class-matches&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;kegg-modules-matches&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;downloads&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;biome&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;biomes&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;catalogue&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;genome-catalogues&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genomes">#/components/schemas/GenomesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-studies">
+<div class="card-head"><code class="op-path">studies</code><span class="op-summary">Schema: <code>StudiesResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>samples-count</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>84</code></span></td></tr>
+<tr><td><code>bioproject</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>PRJEB92327</code></span></td></tr>
+<tr><td><code>accession</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>MGYS00006862</code></span></td></tr>
+<tr><td><code>is-private</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>last-update</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-04-24T07:54:59</code></span></td></tr>
+<tr><td><code>secondary-accession</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>ERP175206</code></span></td></tr>
+<tr><td><code>centre-name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>EMG</code></span></td></tr>
+<tr><td><code>public-release-date</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>study-abstract</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>The Third Party Annotation (TPA) assembly was derived from the primary data s...</code></span></td></tr>
+<tr><td><code>study-name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Metagenome assembly of PRJNA715245 data set (human gut metagenome Metagenome)</code></span></td></tr>
+<tr><td><code>data-origination</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>SUBMITTED</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>downloads</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>geocoordinates</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>analyses</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>biomes</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-biomes">biomes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>samples</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>publications</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-samples">
+<div class="card-head"><code class="op-path">samples</code><span class="op-summary">Schema: <code>SamplesResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>latitude</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>longitude</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>biosample</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>SAMN21216536</code></span></td></tr>
+<tr><td><code>sample-metadata</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>accession</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>SRS10016989</code></span></td></tr>
+<tr><td><code>analysis-completed</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>collection-date</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>geo-loc-name</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>sample-desc</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Amox_7d_control</code></span></td></tr>
+<tr><td><code>environment-biome</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>environment-feature</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>environment-material</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>sample-name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>SampleID-CA24bGut.fasta</code></span></td></tr>
+<tr><td><code>sample-alias</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>SampleID-CA24bGut.fasta</code></span></td></tr>
+<tr><td><code>host-tax-id</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>9606</code></span></td></tr>
+<tr><td><code>species</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Homo sapiens</code></span></td></tr>
+<tr><td><code>last-update</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-04-24T07:54:59</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>biome</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-biomes">biomes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>studies</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-studies">studies</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>runs</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-biomes">
+<div class="card-head"><code class="op-path">biomes</code><span class="op-summary">Schema: <code>BiomesResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>samples-count</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>291</code></span></td></tr>
+<tr><td><code>biome-name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Engineered</code></span></td></tr>
+<tr><td><code>lineage</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>root:Engineered</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>samples</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>studies</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>children</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>genomes</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-genomes">
+<div class="card-head"><code class="op-path">genomes</code><span class="op-summary">Schema: <code>GenomesResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>genome-id</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>63283</code></span></td></tr>
+<tr><td><code>geographic-range</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>geographic-origin</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Europe</code></span></td></tr>
+<tr><td><code>accession</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>MGYG000535630</code></span></td></tr>
+<tr><td><code>ena-genome-accession</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>ena-sample-accession</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>SAMEA119169862</code></span></td></tr>
+<tr><td><code>ena-study-accession</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>ERP178658</code></span></td></tr>
+<tr><td><code>ncbi-genome-accession</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>ncbi-sample-accession</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>ncbi-study-accession</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>img-genome-accession</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>patric-genome-accession</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>length</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2086810</code></span></td></tr>
+<tr><td><code>num-contigs</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>488</code></span></td></tr>
+<tr><td><code>n-50</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>5161</code></span></td></tr>
+<tr><td><code>gc-content</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>60.87</code></span></td></tr>
+<tr><td><code>type</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>MAG</code></span></td></tr>
+<tr><td><code>completeness</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>84.01</code></span></td></tr>
+<tr><td><code>contamination</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>2.22</code></span></td></tr>
+<tr><td><code>busco-completeness</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rna-5s</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>0.0</code></span></td></tr>
+<tr><td><code>rna-16s</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>0.0</code></span></td></tr>
+<tr><td><code>rna-23s</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>0.0</code></span></td></tr>
+<tr><td><code>rna-5-8s</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rna-18s</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>rna-28s</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>trnas</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>16.0</code></span></td></tr>
+<tr><td><code>nc-rnas</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>6</code></span></td></tr>
+<tr><td><code>num-proteins</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2383</code></span></td></tr>
+<tr><td><code>eggnog-coverage</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>75.95</code></span></td></tr>
+<tr><td><code>ipr-coverage</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>double</code> &middot; example: <code>72.6</code></span></td></tr>
+<tr><td><code>taxon-lineage</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__S36-B12;f__S36-B12;g__UBA11...</code></span></td></tr>
+<tr><td><code>num-genomes-total</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>pangenome-size</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>pangenome-core-size</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>pangenome-accessory-size</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>last-update</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-12-12T16:05:05.646084</code></span></td></tr>
+<tr><td><code>first-created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-12-12T16:05:05.643972</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>cog-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>antismash-geneclusters</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>kegg-class-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>kegg-modules-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>downloads</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>biome</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-biomes">biomes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>catalogue</code></td><td>to-one</td><td><code>genome-catalogues</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-JsonApiObject"><summary><code>JsonApiObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;1.1&quot;
+    },
+    &quot;ext&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;profile&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-LinkObject"><summary><code>LinkObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;href&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    &quot;rel&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;describedby&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hreflang&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      ]
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;href&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Link"><summary><code>Link</code></summary><pre>{
+  &quot;anyOf&quot;: [
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-LinkObject">#/components/schemas/LinkObject</a>&quot;
+    },
+    {
+      &quot;type&quot;: &quot;null&quot;
+    }
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Links"><summary><code>Links</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaginationLinks"><summary><code>PaginationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;self&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;first&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;prev&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;next&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;last&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ResourceIdentifier"><summary><code>ResourceIdentifier</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;lid&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ErrorSource"><summary><code>ErrorSource</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;pointer&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;parameter&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;header&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorObject"><summary><code>ErrorObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;detail&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;source&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorSource">#/components/schemas/ErrorSource</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorDocument"><summary><code>ErrorDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;errors&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorObject">#/components/schemas/ErrorObject</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;errors&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-StudiesDocument"><summary><code>StudiesDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-studies">#/components/schemas/StudiesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-StudiesCollectionDocument"><summary><code>StudiesCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-studies">#/components/schemas/StudiesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-SamplesDocument"><summary><code>SamplesDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-samples">#/components/schemas/SamplesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-SamplesCollectionDocument"><summary><code>SamplesCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-samples">#/components/schemas/SamplesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-BiomesDocument"><summary><code>BiomesDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-biomes">#/components/schemas/BiomesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-BiomesCollectionDocument"><summary><code>BiomesCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-biomes">#/components/schemas/BiomesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-GenomesDocument"><summary><code>GenomesDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genomes">#/components/schemas/GenomesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-GenomesCollectionDocument"><summary><code>GenomesCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-genomes">#/components/schemas/GenomesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</main>
+</div>
+</body>
+</html>

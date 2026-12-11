@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Observer API — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>Ember Observer API</h1>
+<div class="meta-line">v2.0 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
+<a class="api-link" href="../datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span>EMBL-EBI MGnify</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span>Open Science Framework</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span>Potter DB</span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span>Dog API v2</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Transit &amp; Developer Tools</div>
+<div class="api-switcher">
+<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link is-active" href="../emberobserver/"><span>Ember Observer</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
+</div>
+</details>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-addons">Addons</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/addons</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/addons/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-taxonomy">Taxonomy</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/categories</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/categories/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-addons"><code>addons</code></a></li>
+<li><a class="nav-item" href="#res-categories"><code>categories</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-JsonApiObject"><code>JsonApiObject</code></a></li>
+<li><a class="nav-item" href="#schema-LinkObject"><code>LinkObject</code></a></li>
+<li><a class="nav-item" href="#schema-Link"><code>Link</code></a></li>
+<li><a class="nav-item" href="#schema-Links"><code>Links</code></a></li>
+<li><a class="nav-item" href="#schema-PaginationLinks"><code>PaginationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ResourceIdentifier"><code>ResourceIdentifier</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorSource"><code>ErrorSource</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorObject"><code>ErrorObject</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorDocument"><code>ErrorDocument</code></a></li>
+<li><a class="nav-item" href="#schema-AddonsDocument"><code>AddonsDocument</code></a></li>
+<li><a class="nav-item" href="#schema-AddonsCollectionDocument"><code>AddonsCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-CategoriesDocument"><code>CategoriesDocument</code></a></li>
+<li><a class="nav-item" href="#schema-CategoriesCollectionDocument"><code>CategoriesCollectionDocument</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>Ember Observer API</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v2.0</span>
+</div>
+<p>Public Ember.js addon directory and category taxonomy JSON:API service.</p>
+<div class="servers">
+<div class="server-chip"><code>https://emberobserver.com/api/v2</code></div>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-addons">Addons</h4>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/addons</code>
+<span class="op-summary">List recently reviewed Ember addons</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[addons]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>addons</code> (name, latest-version-date, description, is-deprecated, is-official).</td></tr>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>0-based item offset.</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Maximum number of items to return.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;addons&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;ember-data-model-fragments&quot;,
+        &quot;latest-version-date&quot;: &quot;2026-12-09T22:18:58.316Z&quot;,
+        &quot;description&quot;: &quot;Ember Data addon to support nested JSON documents&quot;,
+        &quot;is-deprecated&quot;: false,
+        &quot;is-official&quot;: false,
+        &quot;is-cli-dependency&quot;: false,
+        &quot;is-hidden&quot;: false,
+        &quot;score&quot;: &quot;10.0&quot;,
+        &quot;is-wip&quot;: false,
+        &quot;is-fully-loaded&quot;: true,
+        &quot;ranking&quot;: 19,
+        &quot;published-date&quot;: &quot;2015-01-05T19:24:44.176Z&quot;,
+        &quot;repository-url&quot;: &quot;https://github.com/adopted-ember-addons/ember-data-model-fragments&quot;,
+        &quot;license&quot;: &quot;MIT&quot;,
+        &quot;note&quot;: &quot;string&quot;,
+        &quot;has-invalid-github-repo&quot;: false,
+        &quot;last-month-downloads&quot;: 82998,
+        &quot;is-top-downloaded&quot;: true,
+        &quot;is-top-starred&quot;: true,
+        &quot;demo-url&quot;: &quot;http://ember-concurrency.com/&quot;,
+        &quot;updated-at&quot;: &quot;2026-12-11T08:47:27.932Z&quot;,
+        &quot;has-been-reviewed&quot;: true,
+        &quot;override-repository-url&quot;: null,
+        &quot;extends-ember&quot;: false,
+        &quot;extends-ember-cli&quot;: false,
+        &quot;is-monorepo&quot;: false,
+        &quot;latest-addon-version-id&quot;: 169515
+      },
+      &quot;relationships&quot;: {
+        &quot;maintainers&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;versions&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;keywords&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;github-users&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;categories&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;github-stats&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;readme&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;latest-addon-version&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;latest-review&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-addons">#/components/schemas/AddonsResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/addons/{id}</code>
+<span class="op-summary">Get addon</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;addons&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;ember-data-model-fragments&quot;,
+      &quot;latest-version-date&quot;: &quot;2026-12-09T22:18:58.316Z&quot;,
+      &quot;description&quot;: &quot;Ember Data addon to support nested JSON documents&quot;,
+      &quot;is-deprecated&quot;: false,
+      &quot;is-official&quot;: false,
+      &quot;is-cli-dependency&quot;: false,
+      &quot;is-hidden&quot;: false,
+      &quot;score&quot;: &quot;10.0&quot;,
+      &quot;is-wip&quot;: false,
+      &quot;is-fully-loaded&quot;: true,
+      &quot;ranking&quot;: 19,
+      &quot;published-date&quot;: &quot;2015-01-05T19:24:44.176Z&quot;,
+      &quot;repository-url&quot;: &quot;https://github.com/adopted-ember-addons/ember-data-model-fragments&quot;,
+      &quot;license&quot;: &quot;MIT&quot;,
+      &quot;note&quot;: &quot;string&quot;,
+      &quot;has-invalid-github-repo&quot;: false,
+      &quot;last-month-downloads&quot;: 82998,
+      &quot;is-top-downloaded&quot;: true,
+      &quot;is-top-starred&quot;: true,
+      &quot;demo-url&quot;: &quot;http://ember-concurrency.com/&quot;,
+      &quot;updated-at&quot;: &quot;2026-12-11T08:47:27.932Z&quot;,
+      &quot;has-been-reviewed&quot;: true,
+      &quot;override-repository-url&quot;: null,
+      &quot;extends-ember&quot;: false,
+      &quot;extends-ember-cli&quot;: false,
+      &quot;is-monorepo&quot;: false,
+      &quot;latest-addon-version-id&quot;: 169515
+    },
+    &quot;relationships&quot;: {
+      &quot;maintainers&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;versions&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;keywords&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;github-users&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;categories&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;github-stats&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;readme&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;latest-addon-version&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;latest-review&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-addons">#/components/schemas/AddonsResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-taxonomy">Taxonomy</h4>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/categories</code>
+<span class="op-summary">List addon categories</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[categories]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>categories</code> (name, description, position, addon-count).</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;categories&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Authentication&quot;,
+        &quot;description&quot;: &quot;Addons for auth&quot;,
+        &quot;position&quot;: 3,
+        &quot;addon-count&quot;: 43
+      },
+      &quot;relationships&quot;: {
+        &quot;subcategories&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;parent&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;addons&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-categories">#/components/schemas/CategoriesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/categories/{id}</code>
+<span class="op-summary">Get categorie</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;categories&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Authentication&quot;,
+      &quot;description&quot;: &quot;Addons for auth&quot;,
+      &quot;position&quot;: 3,
+      &quot;addon-count&quot;: 43
+    },
+    &quot;relationships&quot;: {
+      &quot;subcategories&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;parent&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;addons&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-categories">#/components/schemas/CategoriesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-addons">
+<div class="card-head"><code class="op-path">addons</code><span class="op-summary">Schema: <code>AddonsResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>ember-data-model-fragments</code></span></td></tr>
+<tr><td><code>latest-version-date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-09T22:18:58.316Z</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Ember Data addon to support nested JSON documents</code></span></td></tr>
+<tr><td><code>is-deprecated</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>is-official</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>is-cli-dependency</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>is-hidden</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>score</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.0</code></span></td></tr>
+<tr><td><code>is-wip</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>is-fully-loaded</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>ranking</code></td><td><code>integer | null</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>19</code></span></td></tr>
+<tr><td><code>published-date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2015-01-05T19:24:44.176Z</code></span></td></tr>
+<tr><td><code>repository-url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://github.com/adopted-ember-addons/ember-data-model-fragments</code></span></td></tr>
+<tr><td><code>license</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>MIT</code></span></td></tr>
+<tr><td><code>note</code></td><td><code>string | null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>has-invalid-github-repo</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>last-month-downloads</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>82998</code></span></td></tr>
+<tr><td><code>is-top-downloaded</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>is-top-starred</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>demo-url</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>http://ember-concurrency.com/</code></span></td></tr>
+<tr><td><code>updated-at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T08:47:27.932Z</code></span></td></tr>
+<tr><td><code>has-been-reviewed</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>override-repository-url</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>extends-ember</code></td><td><code>boolean | null</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>extends-ember-cli</code></td><td><code>boolean | null</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>is-monorepo</code></td><td><code>boolean | null</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>latest-addon-version-id</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>169515</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>maintainers</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>versions</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>keywords</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>github-users</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>categories</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>github-stats</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>readme</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>latest-addon-version</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>latest-review</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-categories">
+<div class="card-head"><code class="op-path">categories</code><span class="op-summary">Schema: <code>CategoriesResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Authentication</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Addons for auth</code></span></td></tr>
+<tr><td><code>position</code></td><td><code>integer | null</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>3</code></span></td></tr>
+<tr><td><code>addon-count</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>43</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>subcategories</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>parent</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>addons</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-JsonApiObject"><summary><code>JsonApiObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;1.1&quot;
+    },
+    &quot;ext&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;profile&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-LinkObject"><summary><code>LinkObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;href&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    &quot;rel&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;describedby&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hreflang&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      ]
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;href&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Link"><summary><code>Link</code></summary><pre>{
+  &quot;anyOf&quot;: [
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-LinkObject">#/components/schemas/LinkObject</a>&quot;
+    },
+    {
+      &quot;type&quot;: &quot;null&quot;
+    }
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Links"><summary><code>Links</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaginationLinks"><summary><code>PaginationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;self&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;first&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;prev&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;next&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;last&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ResourceIdentifier"><summary><code>ResourceIdentifier</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;lid&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ErrorSource"><summary><code>ErrorSource</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;pointer&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;parameter&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;header&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorObject"><summary><code>ErrorObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;detail&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;source&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorSource">#/components/schemas/ErrorSource</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorDocument"><summary><code>ErrorDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;errors&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorObject">#/components/schemas/ErrorObject</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;errors&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-AddonsDocument"><summary><code>AddonsDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-addons">#/components/schemas/AddonsResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-AddonsCollectionDocument"><summary><code>AddonsCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-addons">#/components/schemas/AddonsResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-CategoriesDocument"><summary><code>CategoriesDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-categories">#/components/schemas/CategoriesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-CategoriesCollectionDocument"><summary><code>CategoriesCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-categories">#/components/schemas/CategoriesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</main>
+</div>
+</body>
+</html>

@@ -803,7 +803,7 @@
         "properties": {
           "doi": {
             "type": "string",
-            "example": "10.21268/20250114-1"
+            "example": "10.17185/ude-va-d-1992-501"
           },
           "identifiers": {
             "type": "array",
@@ -812,7 +812,7 @@
               "properties": {
                 "identifier": {
                   "type": "string",
-                  "example": "clausthal_mods_00002813"
+                  "example": "duepublico_mods_00088830"
                 },
                 "identifierType": {
                   "type": "string",
@@ -828,19 +828,11 @@
               "properties": {
                 "nameType": {
                   "type": "string",
-                  "example": "Personal"
-                },
-                "givenName": {
-                  "type": "string",
-                  "example": "Walter"
-                },
-                "familyName": {
-                  "type": "string",
-                  "example": "Hermülheim"
+                  "example": "Organizational"
                 },
                 "name": {
                   "type": "string",
-                  "example": "Hermülheim, Walter"
+                  "example": "Universität Duisburg"
                 },
                 "affiliation": {
                   "type": "array",
@@ -860,27 +852,52 @@
               "properties": {
                 "lang": {
                   "type": "string",
-                  "example": "en"
+                  "example": "de"
                 },
                 "title": {
                   "type": "string",
-                  "example": "The mine manager’s guide to underground emergency response: TUC-lectures on m..."
+                  "example": "Praktikantenordnung für den integrierten Studiengang Schiffstechnik an der Un..."
                 }
               }
             }
           },
           "publisher": {
             "type": "string",
-            "example": "TU Clausthal"
+            "example": "DuEPublico"
           },
           "container": {
             "type": "object",
-            "additionalProperties": true
+            "properties": {
+              "volume": {
+                "type": "string",
+                "example": "Gesamthochschule 1972 - 2002: Amtliche Mitteilungen"
+              },
+              "identifier": {
+                "type": "string",
+                "example": "10.17185/ude-va-d"
+              },
+              "firstPage": {
+                "type": "string",
+                "example": "no. 501"
+              },
+              "identifierType": {
+                "type": "string",
+                "example": "DOI"
+              },
+              "type": {
+                "type": "string",
+                "example": "Series"
+              },
+              "title": {
+                "type": "string",
+                "example": "Verkündungsanzeiger Gerhard-Mercator-Universität Duisburg"
+              }
+            }
           },
           "publicationYear": {
             "type": "integer",
             "format": "int64",
-            "example": 2025
+            "example": 1992
           },
           "subjects": {
             "type": "array",
@@ -889,7 +906,7 @@
               "properties": {
                 "subject": {
                   "type": "string",
-                  "example": "Mine Rescue"
+                  "example": "Praktikantenordnung"
                 }
               }
             }
@@ -905,7 +922,7 @@
                 },
                 "name": {
                   "type": "string",
-                  "example": "Universitätsbibliothek der TU Clausthal"
+                  "example": "DuEPublico"
                 },
                 "contributorType": {
                   "type": "string",
@@ -929,7 +946,7 @@
               "properties": {
                 "date": {
                   "type": "string",
-                  "example": "2025-01"
+                  "example": "1992-06-10"
                 },
                 "dateType": {
                   "type": "string",
@@ -939,8 +956,11 @@
             }
           },
           "language": {
-            "type": "string",
-            "example": "en"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "de"
           },
           "types": {
             "type": "object",
@@ -967,7 +987,7 @@
               },
               "resourceType": {
                 "type": "string",
-                "example": "lecture"
+                "example": "in_house"
               }
             }
           },
@@ -988,7 +1008,7 @@
                 "relatedIdentifier": {
                   "type": "string",
                   "format": "uri",
-                  "example": "https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813?XSL.Tran..."
+                  "example": "https://duepublico2.uni-due.de/receive/duepublico_mods_00088830?XSL.Transform..."
                 },
                 "relatedIdentifierType": {
                   "type": "string",
@@ -1014,38 +1034,24 @@
             "items": {}
           },
           "version": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "1.0.0"
           },
           "rightsList": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "rightsIdentifierScheme": {
-                  "type": "string",
-                  "example": "SPDX"
-                },
-                "rightsUri": {
-                  "type": "string",
-                  "format": "uri",
-                  "example": "https://creativecommons.org/licenses/by/4.0/legalcode"
-                },
-                "schemeUri": {
-                  "type": "string",
-                  "format": "uri",
-                  "example": "https://spdx.org/licenses/"
-                },
                 "rights": {
                   "type": "string",
-                  "example": "Creative Commons Attribution 4.0 International"
+                  "example": "All rights reserved"
                 },
                 "lang": {
                   "type": "string",
                   "example": "en"
-                },
-                "rightsIdentifier": {
-                  "type": "string",
-                  "example": "cc-by-4.0"
                 }
               }
             }
@@ -1057,15 +1063,11 @@
               "properties": {
                 "descriptionType": {
                   "type": "string",
-                  "example": "Abstract"
+                  "example": "SeriesInformation"
                 },
                 "description": {
                   "type": "string",
-                  "example": "This textbook is a contribution to the literature on mine rescue, targeting s..."
-                },
-                "lang": {
-                  "type": "string",
-                  "example": "en"
+                  "example": "Verkündungsanzeiger Gerhard-Mercator-Universität Duisburg, Gesamthochschule 1..."
                 }
               }
             }
@@ -1081,7 +1083,7 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "example": "https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813"
+            "example": "https://duepublico2.uni-due.de/receive/duepublico_mods_00088830"
           },
           "contentUrl": {
             "type": "null"
@@ -1089,7 +1091,7 @@
           "metadataVersion": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 0
           },
           "schemaVersion": {
             "type": "string",
@@ -1139,7 +1141,7 @@
           "partOfCount": {
             "type": "integer",
             "format": "int64",
-            "example": 0
+            "example": 1
           },
           "versionCount": {
             "type": "integer",
@@ -1154,12 +1156,12 @@
           "created": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-01-17T08:57:27Z"
+            "example": "2026-12-11T08:58:54Z"
           },
           "registered": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-01-17T08:57:27Z"
+            "example": "2026-12-11T08:58:55Z"
           },
           "published": {
             "type": "null"
@@ -1167,7 +1169,7 @@
           "updated": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T08:18:39Z"
+            "example": "2026-12-11T08:58:55Z"
           }
         }
       },

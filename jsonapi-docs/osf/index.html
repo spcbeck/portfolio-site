@@ -1,0 +1,2787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Science Framework API — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>Open Science Framework API</h1>
+<div class="meta-line">v2.0 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
+<a class="api-link" href="../datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span>EMBL-EBI MGnify</span><span class="api-badge">Sampled</span></a>
+<a class="api-link is-active" href="../osf/"><span>Open Science Framework</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span>Potter DB</span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span>Dog API v2</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Transit &amp; Developer Tools</div>
+<div class="api-switcher">
+<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../emberobserver/"><span>Ember Observer</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
+</div>
+</details>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-research">Research</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/nodes/</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/nodes//{id}</span></a></li>
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/preprints/</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/preprints//{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-directory">Directory</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/institutions/</span></a></li>
+<li><a class="nav-item" href="#op-5"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/institutions//{id}</span></a></li>
+<li><a class="nav-item" href="#op-6"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/licenses/</span></a></li>
+<li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/licenses//{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-nodes"><code>nodes</code></a></li>
+<li><a class="nav-item" href="#res-preprints"><code>preprints</code></a></li>
+<li><a class="nav-item" href="#res-institutions"><code>institutions</code></a></li>
+<li><a class="nav-item" href="#res-licenses"><code>licenses</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-JsonApiObject"><code>JsonApiObject</code></a></li>
+<li><a class="nav-item" href="#schema-LinkObject"><code>LinkObject</code></a></li>
+<li><a class="nav-item" href="#schema-Link"><code>Link</code></a></li>
+<li><a class="nav-item" href="#schema-Links"><code>Links</code></a></li>
+<li><a class="nav-item" href="#schema-PaginationLinks"><code>PaginationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ResourceIdentifier"><code>ResourceIdentifier</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorSource"><code>ErrorSource</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorObject"><code>ErrorObject</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorDocument"><code>ErrorDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodesDocument"><code>NodesDocument</code></a></li>
+<li><a class="nav-item" href="#schema-NodesCollectionDocument"><code>NodesCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-PreprintsDocument"><code>PreprintsDocument</code></a></li>
+<li><a class="nav-item" href="#schema-PreprintsCollectionDocument"><code>PreprintsCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-InstitutionsDocument"><code>InstitutionsDocument</code></a></li>
+<li><a class="nav-item" href="#schema-InstitutionsCollectionDocument"><code>InstitutionsCollectionDocument</code></a></li>
+<li><a class="nav-item" href="#schema-LicensesDocument"><code>LicensesDocument</code></a></li>
+<li><a class="nav-item" href="#schema-LicensesCollectionDocument"><code>LicensesCollectionDocument</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>Open Science Framework API</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v2.0</span>
+</div>
+<p>Open-source research collaboration JSON:API for projects, institutions, preprints, and licenses.</p>
+<div class="servers">
+<div class="server-chip"><code>https://api.osf.io/v2</code></div>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-research">Research</h4>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/nodes/</code>
+<span class="op-summary">List public OSF projects &amp; components</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[nodes]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>nodes</code> (title, description, category, custom_citation, date_created).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;nodes&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;THE ATemporal METAPHYSICAL LOCK&quot;,
+        &quot;description&quot;: &quot;==========================================\nAMENDMENT ONE: ROOT NODE CODE FOR ...&quot;,
+        &quot;category&quot;: &quot;project&quot;,
+        &quot;custom_citation&quot;: &quot;string&quot;,
+        &quot;date_created&quot;: &quot;2026-06-02T22:15:31.754500&quot;,
+        &quot;date_modified&quot;: &quot;2026-12-11T08:58:41.092058&quot;,
+        &quot;registration&quot;: false,
+        &quot;preprint&quot;: false,
+        &quot;fork&quot;: false,
+        &quot;collection&quot;: false,
+        &quot;tags&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;access_requests_enabled&quot;: true,
+        &quot;node_license&quot;: {
+          &quot;copyright_holders&quot;: [
+            &quot;value&quot;
+          ],
+          &quot;year&quot;: &quot;string&quot;
+        },
+        &quot;analytics_key&quot;: &quot;string&quot;,
+        &quot;current_user_can_comment&quot;: false,
+        &quot;current_user_permissions&quot;: [
+          &quot;string&quot;
+        ],
+        &quot;current_user_is_contributor&quot;: false,
+        &quot;current_user_is_contributor_or_group_member&quot;: false,
+        &quot;wiki_enabled&quot;: true,
+        &quot;public&quot;: true,
+        &quot;subjects&quot;: [
+          &quot;value&quot;
+        ]
+      },
+      &quot;relationships&quot;: {
+        &quot;children&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;collected_in&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;comments&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;contributors&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;bibliographic_contributors&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;implicit_contributors&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;files&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;settings&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;node-setting&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;wikis&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;forks&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;node_links&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;linked_by_nodes&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;linked_by_registrations&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;identifiers&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;affiliated_institutions&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;draft_registrations&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;registrations&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;region&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;regions&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;root&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;nodes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;logs&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;linked_nodes&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;linked_registrations&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;view_only_links&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;citation&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;citation&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;preprints&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;storage&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;node-storage&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;cedar_metadata_records&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;subjects_acceptable&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;license&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;licenses&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;template_node&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;nodes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-nodes">#/components/schemas/NodesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/nodes//{id}</code>
+<span class="op-summary">Get node</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;nodes&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;title&quot;: &quot;THE ATemporal METAPHYSICAL LOCK&quot;,
+      &quot;description&quot;: &quot;==========================================\nAMENDMENT ONE: ROOT NODE CODE FOR ...&quot;,
+      &quot;category&quot;: &quot;project&quot;,
+      &quot;custom_citation&quot;: &quot;string&quot;,
+      &quot;date_created&quot;: &quot;2026-06-02T22:15:31.754500&quot;,
+      &quot;date_modified&quot;: &quot;2026-12-11T08:58:41.092058&quot;,
+      &quot;registration&quot;: false,
+      &quot;preprint&quot;: false,
+      &quot;fork&quot;: false,
+      &quot;collection&quot;: false,
+      &quot;tags&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;access_requests_enabled&quot;: true,
+      &quot;node_license&quot;: {
+        &quot;copyright_holders&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;year&quot;: &quot;string&quot;
+      },
+      &quot;analytics_key&quot;: &quot;string&quot;,
+      &quot;current_user_can_comment&quot;: false,
+      &quot;current_user_permissions&quot;: [
+        &quot;string&quot;
+      ],
+      &quot;current_user_is_contributor&quot;: false,
+      &quot;current_user_is_contributor_or_group_member&quot;: false,
+      &quot;wiki_enabled&quot;: true,
+      &quot;public&quot;: true,
+      &quot;subjects&quot;: [
+        &quot;value&quot;
+      ]
+    },
+    &quot;relationships&quot;: {
+      &quot;children&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;collected_in&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;comments&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;contributors&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;bibliographic_contributors&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;implicit_contributors&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;files&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;settings&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;node-setting&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;wikis&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;forks&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;node_links&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;linked_by_nodes&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;linked_by_registrations&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;identifiers&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;affiliated_institutions&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;draft_registrations&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;registrations&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;region&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;regions&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;root&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;nodes&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;logs&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;linked_nodes&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;linked_registrations&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;view_only_links&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;citation&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;citation&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;preprints&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;storage&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;node-storage&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;cedar_metadata_records&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;subjects_acceptable&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;license&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;licenses&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;template_node&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;nodes&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-nodes">#/components/schemas/NodesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/preprints/</code>
+<span class="op-summary">List research preprints</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[preprints]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>preprints</code> (date_created, date_modified, date_published, original_publication_date, custom_publication_citation).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;preprints&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;date_created&quot;: &quot;2026-12-10T18:48:15.703021&quot;,
+        &quot;date_modified&quot;: &quot;2026-12-10T18:56:16.317970&quot;,
+        &quot;date_published&quot;: &quot;2026-12-10T18:56:16.286243&quot;,
+        &quot;original_publication_date&quot;: &quot;2026-12-09T23:00:00&quot;,
+        &quot;custom_publication_citation&quot;: &quot;Lipsch-Wijnen, I., Nijland, F., Torres van Grinsven, V., &amp;amp; Peters, G.-J. ...&quot;,
+        &quot;doi&quot;: null,
+        &quot;title&quot;: &quot;Local Authority Employees’ Experience of the Digitally Transformed Workplace:...&quot;,
+        &quot;description&quot;: &quot;This article reports findings from an investigation into how local authority ...&quot;,
+        &quot;is_published&quot;: true,
+        &quot;is_preprint_orphan&quot;: false,
+        &quot;license_record&quot;: {
+          &quot;copyright_holders&quot;: [
+            &quot;value&quot;
+          ],
+          &quot;year&quot;: null
+        },
+        &quot;tags&quot;: [
+          &quot;string&quot;
+        ],
+        &quot;preprint_doi_created&quot;: null,
+        &quot;date_withdrawn&quot;: null,
+        &quot;current_user_permissions&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;public&quot;: true,
+        &quot;reviews_state&quot;: &quot;accepted&quot;,
+        &quot;date_last_transitioned&quot;: &quot;2026-12-10T18:56:16.286243&quot;,
+        &quot;version&quot;: 1,
+        &quot;is_latest_version&quot;: true,
+        &quot;is_migrated&quot;: false,
+        &quot;has_coi&quot;: false,
+        &quot;conflict_of_interest_statement&quot;: null,
+        &quot;has_data_links&quot;: &quot;not_applicable&quot;,
+        &quot;why_no_data&quot;: null,
+        &quot;data_links&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;has_prereg_links&quot;: &quot;not_applicable&quot;,
+        &quot;why_no_prereg&quot;: null,
+        &quot;prereg_links&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;prereg_link_info&quot;: null,
+        &quot;default_license_id&quot;: &quot;563c1cf88c5e4a3877f9e96a&quot;,
+        &quot;subjects&quot;: [
+          [
+            {
+              &quot;id&quot;: &quot;5a8c80f7c698300375c76d84&quot;,
+              &quot;text&quot;: &quot;Social and Behavioral Sciences&quot;
+            }
+          ]
+        ]
+      },
+      &quot;relationships&quot;: {
+        &quot;contributors&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;bibliographic_contributors&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;versions&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;citation&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;citation&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;identifiers&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;node&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;license&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;licenses&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;provider&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;preprint-providers&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;files&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;primary_file&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;files&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;review_actions&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;requests&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;affiliated_institutions&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-preprints">#/components/schemas/PreprintsResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/preprints//{id}</code>
+<span class="op-summary">Get preprint</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;preprints&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;date_created&quot;: &quot;2026-12-10T18:48:15.703021&quot;,
+      &quot;date_modified&quot;: &quot;2026-12-10T18:56:16.317970&quot;,
+      &quot;date_published&quot;: &quot;2026-12-10T18:56:16.286243&quot;,
+      &quot;original_publication_date&quot;: &quot;2026-12-09T23:00:00&quot;,
+      &quot;custom_publication_citation&quot;: &quot;Lipsch-Wijnen, I., Nijland, F., Torres van Grinsven, V., &amp;amp; Peters, G.-J. ...&quot;,
+      &quot;doi&quot;: null,
+      &quot;title&quot;: &quot;Local Authority Employees’ Experience of the Digitally Transformed Workplace:...&quot;,
+      &quot;description&quot;: &quot;This article reports findings from an investigation into how local authority ...&quot;,
+      &quot;is_published&quot;: true,
+      &quot;is_preprint_orphan&quot;: false,
+      &quot;license_record&quot;: {
+        &quot;copyright_holders&quot;: [
+          &quot;value&quot;
+        ],
+        &quot;year&quot;: null
+      },
+      &quot;tags&quot;: [
+        &quot;string&quot;
+      ],
+      &quot;preprint_doi_created&quot;: null,
+      &quot;date_withdrawn&quot;: null,
+      &quot;current_user_permissions&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;public&quot;: true,
+      &quot;reviews_state&quot;: &quot;accepted&quot;,
+      &quot;date_last_transitioned&quot;: &quot;2026-12-10T18:56:16.286243&quot;,
+      &quot;version&quot;: 1,
+      &quot;is_latest_version&quot;: true,
+      &quot;is_migrated&quot;: false,
+      &quot;has_coi&quot;: false,
+      &quot;conflict_of_interest_statement&quot;: null,
+      &quot;has_data_links&quot;: &quot;not_applicable&quot;,
+      &quot;why_no_data&quot;: null,
+      &quot;data_links&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;has_prereg_links&quot;: &quot;not_applicable&quot;,
+      &quot;why_no_prereg&quot;: null,
+      &quot;prereg_links&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;prereg_link_info&quot;: null,
+      &quot;default_license_id&quot;: &quot;563c1cf88c5e4a3877f9e96a&quot;,
+      &quot;subjects&quot;: [
+        [
+          {
+            &quot;id&quot;: &quot;5a8c80f7c698300375c76d84&quot;,
+            &quot;text&quot;: &quot;Social and Behavioral Sciences&quot;
+          }
+        ]
+      ]
+    },
+    &quot;relationships&quot;: {
+      &quot;contributors&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;bibliographic_contributors&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;versions&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;citation&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;citation&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;identifiers&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;node&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;license&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;licenses&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;provider&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;preprint-providers&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;files&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;primary_file&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;files&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;review_actions&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;requests&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;affiliated_institutions&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-preprints">#/components/schemas/PreprintsResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-directory">Directory</h4>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/institutions/</code>
+<span class="op-summary">List participating institutions</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[institutions]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>institutions</code> (name, sso_availability, description, iri, ror_iri).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;institutions&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Arizona State University&quot;,
+        &quot;sso_availability&quot;: &quot;Public&quot;,
+        &quot;description&quot;: &quot;&lt;a href=\&quot;https://asu.edu\&quot;&gt;Arizona State University&lt;/a&gt;&quot;,
+        &quot;iri&quot;: &quot;http://www.asu.edu/&quot;,
+        &quot;ror_iri&quot;: &quot;https://ror.org/03efmqc40&quot;,
+        &quot;iris&quot;: [
+          &quot;https://example.com/resource&quot;
+        ],
+        &quot;assets&quot;: {
+          &quot;logo&quot;: &quot;https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-shield.png&quot;,
+          &quot;logo_rounded&quot;: &quot;https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-shield-rounded-...&quot;,
+          &quot;banner&quot;: &quot;https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-banner.png&quot;
+        },
+        &quot;institutional_request_access_enabled&quot;: true,
+        &quot;logo_path&quot;: &quot;https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-shield.png&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;nodes&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;registrations&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;users&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        }
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-institutions">#/components/schemas/InstitutionsResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-5">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/institutions//{id}</code>
+<span class="op-summary">Get institution</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;institutions&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Arizona State University&quot;,
+      &quot;sso_availability&quot;: &quot;Public&quot;,
+      &quot;description&quot;: &quot;&lt;a href=\&quot;https://asu.edu\&quot;&gt;Arizona State University&lt;/a&gt;&quot;,
+      &quot;iri&quot;: &quot;http://www.asu.edu/&quot;,
+      &quot;ror_iri&quot;: &quot;https://ror.org/03efmqc40&quot;,
+      &quot;iris&quot;: [
+        &quot;https://example.com/resource&quot;
+      ],
+      &quot;assets&quot;: {
+        &quot;logo&quot;: &quot;https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-shield.png&quot;,
+        &quot;logo_rounded&quot;: &quot;https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-shield-rounded-...&quot;,
+        &quot;banner&quot;: &quot;https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-banner.png&quot;
+      },
+      &quot;institutional_request_access_enabled&quot;: true,
+      &quot;logo_path&quot;: &quot;https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-shield.png&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;nodes&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;registrations&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;users&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-institutions">#/components/schemas/InstitutionsResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-6">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/licenses/</code>
+<span class="op-summary">List supported open licenses</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fields[licenses]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>licenses</code> (name, text, url, required_fields).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;licenses&quot;,
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Academic Free License (AFL) 3.0&quot;,
+        &quot;text&quot;: &quot;Academic Free License (\&quot;AFL\&quot;) v. 3.0\nThis Academic Free License (the \&quot;License...&quot;,
+        &quot;url&quot;: &quot;http://opensource.org/licenses/AFL-3.0&quot;,
+        &quot;required_fields&quot;: [
+          &quot;value&quot;
+        ]
+      },
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-licenses">#/components/schemas/LicensesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;code&quot;: &quot;invalid_request&quot;,
+      &quot;title&quot;: &quot;Bad Request&quot;,
+      &quot;detail&quot;: &quot;The request parameters or payload are invalid.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-7">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/licenses//{id}</code>
+<span class="op-summary">Get license</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;licenses&quot;,
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Academic Free License (AFL) 3.0&quot;,
+      &quot;text&quot;: &quot;Academic Free License (\&quot;AFL\&quot;) v. 3.0\nThis Academic Free License (the \&quot;License...&quot;,
+      &quot;url&quot;: &quot;http://opensource.org/licenses/AFL-3.0&quot;,
+      &quot;required_fields&quot;: [
+        &quot;value&quot;
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+    }
+  },
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-licenses">#/components/schemas/LicensesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;jsonapi&quot;: {
+    &quot;version&quot;: &quot;1.1&quot;
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;status&quot;: &quot;404&quot;,
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;title&quot;: &quot;Resource Not Found&quot;,
+      &quot;detail&quot;: &quot;Requested resource could not be found.&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorDocument">#/components/schemas/ErrorDocument</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-nodes">
+<div class="card-head"><code class="op-path">nodes</code><span class="op-summary">Schema: <code>NodesResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>THE ATemporal METAPHYSICAL LOCK</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>==========================================
+AMENDMENT ONE: ROOT NODE CODE FOR ...</code></span></td></tr>
+<tr><td><code>category</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>project</code></span></td></tr>
+<tr><td><code>custom_citation</code></td><td><code>string | null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>date_created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-06-02T22:15:31.754500</code></span></td></tr>
+<tr><td><code>date_modified</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T08:58:41.092058</code></span></td></tr>
+<tr><td><code>registration</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>preprint</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>fork</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>collection</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>tags</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>access_requests_enabled</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>node_license</code></td><td><code>object | null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>analytics_key</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>current_user_can_comment</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>current_user_permissions</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>current_user_is_contributor</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>current_user_is_contributor_or_group_member</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>wiki_enabled</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>public</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>subjects</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>children</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>collected_in</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>comments</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>contributors</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>bibliographic_contributors</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>implicit_contributors</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>files</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>settings</code></td><td>to-one</td><td><code>node-setting</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>wikis</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>forks</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>node_links</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>linked_by_nodes</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>linked_by_registrations</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>identifiers</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>affiliated_institutions</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>draft_registrations</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>registrations</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>region</code></td><td>to-one</td><td><code>regions</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>root</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-nodes">nodes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>logs</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>linked_nodes</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>linked_registrations</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>view_only_links</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>citation</code></td><td>to-one</td><td><code>citation</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>preprints</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>storage</code></td><td>to-one</td><td><code>node-storage</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>cedar_metadata_records</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>subjects_acceptable</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>license</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-licenses">licenses</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>template_node</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-nodes">nodes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-preprints">
+<div class="card-head"><code class="op-path">preprints</code><span class="op-summary">Schema: <code>PreprintsResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>date_created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-10T18:48:15.703021</code></span></td></tr>
+<tr><td><code>date_modified</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-10T18:56:16.317970</code></span></td></tr>
+<tr><td><code>date_published</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-10T18:56:16.286243</code></span></td></tr>
+<tr><td><code>original_publication_date</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-09T23:00:00</code></span></td></tr>
+<tr><td><code>custom_publication_citation</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Lipsch-Wijnen, I., Nijland, F., Torres van Grinsven, V., &amp;amp; Peters, G.-J. ...</code></span></td></tr>
+<tr><td><code>doi</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Local Authority Employees’ Experience of the Digitally Transformed Workplace:...</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>This article reports findings from an investigation into how local authority ...</code></span></td></tr>
+<tr><td><code>is_published</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>is_preprint_orphan</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>license_record</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>tags</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>preprint_doi_created</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>date_withdrawn</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>current_user_permissions</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>public</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>reviews_state</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>accepted</code></span></td></tr>
+<tr><td><code>date_last_transitioned</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-10T18:56:16.286243</code></span></td></tr>
+<tr><td><code>version</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>is_latest_version</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>is_migrated</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>has_coi</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>conflict_of_interest_statement</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>has_data_links</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>not_applicable</code></span></td></tr>
+<tr><td><code>why_no_data</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>data_links</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>has_prereg_links</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>not_applicable</code></span></td></tr>
+<tr><td><code>why_no_prereg</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>prereg_links</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>prereg_link_info</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>default_license_id</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>563c1cf88c5e4a3877f9e96a</code></span></td></tr>
+<tr><td><code>subjects</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>contributors</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>bibliographic_contributors</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>versions</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>citation</code></td><td>to-one</td><td><code>citation</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>identifiers</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>node</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>license</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-licenses">licenses</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>provider</code></td><td>to-one</td><td><code>preprint-providers</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>files</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>primary_file</code></td><td>to-one</td><td><code>files</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>review_actions</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>requests</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>affiliated_institutions</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-institutions">
+<div class="card-head"><code class="op-path">institutions</code><span class="op-summary">Schema: <code>InstitutionsResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Arizona State University</code></span></td></tr>
+<tr><td><code>sso_availability</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Public</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>&lt;a href=&quot;https://asu.edu&quot;&gt;Arizona State University&lt;/a&gt;</code></span></td></tr>
+<tr><td><code>iri</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>http://www.asu.edu/</code></span></td></tr>
+<tr><td><code>ror_iri</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://ror.org/03efmqc40</code></span></td></tr>
+<tr><td><code>iris</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>assets</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>institutional_request_access_enabled</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>logo_path</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/asu-shield.png</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>nodes</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>registrations</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>users</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-licenses">
+<div class="card-head"><code class="op-path">licenses</code><span class="op-summary">Schema: <code>LicensesResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Academic Free License (AFL) 3.0</code></span></td></tr>
+<tr><td><code>text</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Academic Free License (&quot;AFL&quot;) v. 3.0
+This Academic Free License (the &quot;License...</code></span></td></tr>
+<tr><td><code>url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>http://opensource.org/licenses/AFL-3.0</code></span></td></tr>
+<tr><td><code>required_fields</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-JsonApiObject"><summary><code>JsonApiObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;1.1&quot;
+    },
+    &quot;ext&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;profile&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;format&quot;: &quot;uri&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-LinkObject"><summary><code>LinkObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;href&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    &quot;rel&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;describedby&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hreflang&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      ]
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;href&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Link"><summary><code>Link</code></summary><pre>{
+  &quot;anyOf&quot;: [
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uri-reference&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-LinkObject">#/components/schemas/LinkObject</a>&quot;
+    },
+    {
+      &quot;type&quot;: &quot;null&quot;
+    }
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Links"><summary><code>Links</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaginationLinks"><summary><code>PaginationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;self&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;first&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;prev&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;next&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    },
+    &quot;last&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: {
+    &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Link">#/components/schemas/Link</a>&quot;
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ResourceIdentifier"><summary><code>ResourceIdentifier</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;lid&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ErrorSource"><summary><code>ErrorSource</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;pointer&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;parameter&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;header&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorObject"><summary><code>ErrorObject</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;detail&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;source&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorSource">#/components/schemas/ErrorSource</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ErrorDocument"><summary><code>ErrorDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;errors&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorObject">#/components/schemas/ErrorObject</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;errors&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodesDocument"><summary><code>NodesDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-nodes">#/components/schemas/NodesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-NodesCollectionDocument"><summary><code>NodesCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-nodes">#/components/schemas/NodesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-PreprintsDocument"><summary><code>PreprintsDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-preprints">#/components/schemas/PreprintsResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-PreprintsCollectionDocument"><summary><code>PreprintsCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-preprints">#/components/schemas/PreprintsResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-InstitutionsDocument"><summary><code>InstitutionsDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-institutions">#/components/schemas/InstitutionsResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-InstitutionsCollectionDocument"><summary><code>InstitutionsCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-institutions">#/components/schemas/InstitutionsResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-LicensesDocument"><summary><code>LicensesDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-licenses">#/components/schemas/LicensesResource</a>&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-LicensesCollectionDocument"><summary><code>LicensesCollectionDocument</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-JsonApiObject">#/components/schemas/JsonApiObject</a>&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-licenses">#/components/schemas/LicensesResource</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Links">#/components/schemas/Links</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+</main>
+</div>
+</body>
+</html>

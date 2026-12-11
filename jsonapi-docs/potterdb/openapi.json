@@ -1,0 +1,1426 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Potter DB API",
+    "version": "v1",
+    "description": "This is the API for Potter DB. It is a RESTful API that uses JSON:API.           \n\nFurther links:           \n- [potterdb.com](https://potterdb.com)           \n- [docs.potterdb.com](https://docs.potterdb.com)           \n- [jsonapi.org](https://jsonapi.org)",
+    "contact": {
+      "name": "Support",
+      "url": "https://github.com/danielschuster-muc/potter-db/issues"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.potterdb.com",
+      "description": "Production server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "books",
+      "description": "Books"
+    },
+    {
+      "name": "characters",
+      "description": "Characters"
+    },
+    {
+      "name": "movies",
+      "description": "Movies"
+    },
+    {
+      "name": "potions",
+      "description": "Potions"
+    },
+    {
+      "name": "spells",
+      "description": "Spells"
+    }
+  ],
+  "paths": {
+    "/v1/books": {
+      "get": {
+        "tags": [
+          "books"
+        ],
+        "summary": "Retrieves a list of books",
+        "description": "Retrieves a list of books; paginated, sorted and filtered by attributes.",
+        "operationId": "getBooks",
+        "responses": {
+          "200": {
+            "description": "A list of books",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/books/{id}": {
+      "get": {
+        "tags": [
+          "books"
+        ],
+        "summary": "Retrieves a book",
+        "description": "Retrieves a specific book by id, use \"random\" to get a random book.",
+        "operationId": "getBook",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The identifier of the book. Must be a valid UUID v4 or slug.",
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/uuid_path"
+                },
+                {
+                  "$ref": "#/components/schemas/slug_path"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A single book",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Book not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/not_found"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/books/{id}/chapters": {
+      "get": {
+        "tags": [
+          "books"
+        ],
+        "summary": "Retrieves a list of chapters of a given book",
+        "description": "Retrieves a list of chapters of a given book; paginated, sorted and filtered by attributes.",
+        "operationId": "getChapters",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The identifier of the book. Must be a valid UUID v4 or slug.",
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/uuid_path"
+                },
+                {
+                  "$ref": "#/components/schemas/slug_path"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A list of chapters",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Chapter not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/not_found"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/books/{book_id}/chapters/{id}": {
+      "get": {
+        "tags": [
+          "books"
+        ],
+        "summary": "Retrieves a chapter of a given book",
+        "description": "Retrieves a specific chapter of a given book by id, use \"random\" to get a random chapter.",
+        "operationId": "getChapter",
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "description": "The identifier of the book. Must be a valid UUID v4 or slug.",
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/uuid_path"
+                },
+                {
+                  "$ref": "#/components/schemas/slug_path"
+                }
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The identifier of the book's chapter. Must be a valid UUID v4 or slug.",
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/uuid_path"
+                },
+                {
+                  "$ref": "#/components/schemas/slug_path"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A single chapter",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Book or Chapter not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/not_found"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/characters": {
+      "get": {
+        "tags": [
+          "characters"
+        ],
+        "summary": "Retrieves a list of characters",
+        "description": "Retrieves a list of characters; paginated, sorted and filtered by attributes.",
+        "operationId": "getCharacters",
+        "responses": {
+          "200": {
+            "description": "A list of characters",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/characters/{id}": {
+      "get": {
+        "tags": [
+          "characters"
+        ],
+        "summary": "Retrieves a character",
+        "description": "Retrieves a specific character by id, use \"random\" to get a random character.",
+        "operationId": "getCharacter",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The identifier of the character. Must be a valid UUID v4 or slug.",
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/uuid_path"
+                },
+                {
+                  "$ref": "#/components/schemas/slug_path"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A single character",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Character not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/not_found"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/movies": {
+      "get": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "Retrieves a list of movies",
+        "description": "Retrieves a list of movies; paginated, sorted and filtered by attributes.",
+        "operationId": "getMovies",
+        "responses": {
+          "200": {
+            "description": "A list of movies",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/movies/{id}": {
+      "get": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "Retrieves a movie",
+        "description": "Retrieves a specific movie by id, use \"random\" to get a random movie.",
+        "operationId": "getMovie",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The identifier of the movie. Must be a valid UUID v4 or slug.",
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/uuid_path"
+                },
+                {
+                  "$ref": "#/components/schemas/slug_path"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A single movie",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Movie not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/not_found"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/potions": {
+      "get": {
+        "tags": [
+          "potions"
+        ],
+        "summary": "Retrieves a list of potions",
+        "description": "Retrieves a list of potions; paginated, sorted and filtered by attributes.",
+        "operationId": "getPotions",
+        "responses": {
+          "200": {
+            "description": "A list of potions",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/potions/{id}": {
+      "get": {
+        "tags": [
+          "potions"
+        ],
+        "summary": "Retrieves a potion",
+        "description": "Retrieves a specific potion by id, use \"random\" to get a random potion.",
+        "operationId": "getPotion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The identifier of the potion. Must be a valid UUID v4 or slug.",
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/uuid_path"
+                },
+                {
+                  "$ref": "#/components/schemas/slug_path"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A single potion",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Potion not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/not_found"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spells": {
+      "get": {
+        "tags": [
+          "spells"
+        ],
+        "summary": "Retrieves a list of spells",
+        "description": "Retrieves a list of spells; paginated, sorted and filtered by attributes.",
+        "operationId": "getSpells",
+        "responses": {
+          "200": {
+            "description": "A list of spells",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spells/{id}": {
+      "get": {
+        "tags": [
+          "spells"
+        ],
+        "summary": "Retrieves a spell",
+        "description": "Retrieves a specific spell by id, use \"random\" to get a random spell.",
+        "operationId": "getSpell",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The identifier of the spell. Must be a valid UUID v4 or slug.",
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/uuid_path"
+                },
+                {
+                  "$ref": "#/components/schemas/slug_path"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A single spell",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Spell not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/not_found"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "meta": {
+        "type": "object",
+        "properties": {
+          "copyright": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date_time"
+          }
+        },
+        "description": "Meta information about the response.",
+        "example": {
+          "copyright": "Copyright © Potter DB 2023",
+          "generated_at": "2023-10-14T21:53:54+02:00"
+        }
+      },
+      "pagination_links": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The current page of data."
+          },
+          "current": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The current page of data."
+          },
+          "first": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first page of data."
+          },
+          "prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The prev page of data."
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The next page of data."
+          },
+          "last": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last page of data."
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "not_found": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "404"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Not found"
+                }
+              }
+            }
+          }
+        },
+        "example": {
+          "errors": [
+            {
+              "title": "Not found",
+              "status": "404"
+            }
+          ]
+        }
+      },
+      "success_without_data": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/meta"
+          },
+          "links": {
+            "$ref": "#/components/schemas/pagination_links"
+          }
+        }
+      },
+      "uuid_path": {
+        "type": "string",
+        "format": "uuid",
+        "example": "c1637a49-3cc8-4285-93a1-28e6579f1f20"
+      },
+      "slug_path": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+        "example": "harry-potter-and-the-philosopher-s-stone"
+      },
+      "to_many_chapters_relationship": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/to_one_chapter_relationship"
+        },
+        "example": [
+          {
+            "id": "c1637a49-3cc8-4285-93a1-28e6579f1f20",
+            "type": "chapter"
+          }
+        ]
+      },
+      "to_one_chapter_relationship": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+            "description": "The unique identifier of the chapter."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "chapter"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "to_one_book_relationship": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+            "description": "The unique identifier of the book."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "book"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "book": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+            "description": "The unique identifier of the book. Must be a valid UUID v4.",
+            "example": "c1637a49-3cc8-4285-93a1-28e6579f1f20"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "book"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "example": "harry-potter-and-the-philosopher-s-stone"
+              },
+              "title": {
+                "type": "string",
+                "example": "Harry Potter and the Philosopher's Stone"
+              },
+              "summary": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "author": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "release_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "dedication": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pages": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "order": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "cover": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "wiki": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              }
+            },
+            "required": [
+              "slug",
+              "title"
+            ]
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "chapters": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "$ref": "#/components/schemas/to_many_chapters_relationship"
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "pattern": "/v1/books/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+                "example": "/v1/books/c1637a49-3cc8-4285-93a1-28e6579f1f20"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "description": "Representation of a book."
+      },
+      "chapter": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+            "description": "The unique identifier of the chapter. Must be a valid UUID v4.",
+            "example": "c1637a49-3cc8-4285-93a1-28e6579f1f20"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "chapter"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "format": "slug",
+                "example": "the-boy-who-lived"
+              },
+              "title": {
+                "type": "string",
+                "example": "The Boy Who Lived"
+              },
+              "summary": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "order": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "slug",
+              "title"
+            ]
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "book": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "$ref": "#/components/schemas/to_one_book_relationship"
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "pattern": "/v1/books/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/chapters/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+                "example": "/v1/books/7f8d9b7c-5a7c-4f7c-9d5a-1d8e6f7a8b9d/chapters/c1637a49-3cc8-4285-93a1-28e6579f1f20"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "description": "Representation of a chapter."
+      },
+      "character": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+            "description": "The unique identifier of the character. Must be a valid UUID v4.",
+            "example": "c1637a49-3cc8-4285-93a1-28e6579f1f20"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "character"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "example": "harry-potter"
+              },
+              "name": {
+                "type": "string",
+                "example": "Harry James Potter"
+              },
+              "born": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "died": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "gender": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "species": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "weight": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hair_color": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "eye_color": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "skin_color": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "blood_status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "marital_status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nationality": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "animagus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "boggart": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "house": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "patronus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "alias_names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "family_members": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "jobs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "romances": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "titles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "wands": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "image": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "wiki": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              }
+            },
+            "required": [
+              "slug",
+              "name"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "pattern": "/v1/characters/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+                "example": "/v1/characters/c1637a49-3cc8-4285-93a1-28e6579f1f20"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "description": "Representation of a character."
+      },
+      "movie": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+            "description": "The unique identifier of the movie. Must be a valid UUID v4.",
+            "example": "c1637a49-3cc8-4285-93a1-28e6579f1f20"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "movie"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "example": "harry-potter-and-the-philosopher-s-stone"
+              },
+              "title": {
+                "type": "string",
+                "example": "Harry Potter and the Philosopher's Stone"
+              },
+              "summary": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "director": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "screenwriters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "producers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cinematographers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "editors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "distributors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "music_composers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "release_date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "running_time": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "budget": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "box_office": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rating": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "order": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "trailer": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "image": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "wiki": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              }
+            },
+            "required": [
+              "slug",
+              "title"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "pattern": "/v1/movies/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+                "example": "/v1/movies/c1637a49-3cc8-4285-93a1-28e6579f1f20"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "description": "Representation of a movie."
+      },
+      "potion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+            "description": "The unique identifier of the potion. Must be a valid UUID v4.",
+            "example": "c1637a49-3cc8-4285-93a1-28e6579f1f20"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "potion"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "example": "ageing-potion"
+              },
+              "name": {
+                "type": "string",
+                "example": "Ageing Potion"
+              },
+              "effect": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "side_effects": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "characteristics": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "time": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "difficulty": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ingredients": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "inventors": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "manufacturers": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "image": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "wiki": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              }
+            },
+            "required": [
+              "slug",
+              "name"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "pattern": "/v1/potions/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+                "example": "/v1/potions/c1637a49-3cc8-4285-93a1-28e6579f1f20"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "description": "Representation of a potion."
+      },
+      "spell": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9](?:[-\\w]*[a-zA-Z0-9])?$",
+            "description": "The unique identifier of the spells. Must be a valid UUID v4 or slug.",
+            "example": "c1637a49-3cc8-4285-93a1-28e6579f1f20"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "spell"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "example": "age-line"
+              },
+              "name": {
+                "type": "string",
+                "example": "Age Line"
+              },
+              "incantation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "effect": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "light": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hand": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "creator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "image": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "wiki": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              }
+            },
+            "required": [
+              "slug",
+              "name"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "pattern": "/v1/spells/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+                "example": "/v1/spells/c1637a49-3cc8-4285-93a1-28e6579f1f20"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "description": "Representation of a spells."
+      }
+    }
+  }
+}

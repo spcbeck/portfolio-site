@@ -122,7 +122,31 @@ a:hover { text-decoration: underline; }
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
 }
 .api-link {
   display: flex;
@@ -348,16 +372,31 @@ pre {
 <h1>DataCite REST API</h1>
 <div class="meta-line">v2.0 &middot; JSON:API v1.1</div>
 <a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
-<div class="nav-group">
-<div class="nav-title">Public JSON:API Catalog</div>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
 <div class="api-switcher">
 <a class="api-link" href="../"><span>Chinook Music Store</span><span class="api-badge">Crystal DSL</span></a>
-<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">OpenAPI</span></a>
-<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
 <a class="api-link is-active" href="../datacite/"><span>DataCite DOIs</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span>EMBL-EBI MGnify</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span>Open Science Framework</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span>Kitsu Anime &amp; Manga</span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span>Potter DB</span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span>Dog API v2</span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Transit &amp; Developer Tools</div>
+<div class="api-switcher">
+<a class="api-link" href="../mbta/"><span>MBTA v3 Transit</span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../emberobserver/"><span>Ember Observer</span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="../flarum/"><span>Flarum Forum</span><span class="api-badge">Sampled</span></a>
 </div>
-</div>
+</details>
 <div class="nav-group">
 <div class="nav-title"><a href="#tag-dois">DOIs</a></div>
 <ul class="nav-list">
@@ -449,19 +488,17 @@ pre {
       &quot;type&quot;: &quot;dois&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;doi&quot;: &quot;10.21268/20250114-1&quot;,
+        &quot;doi&quot;: &quot;10.17185/ude-va-d-1992-501&quot;,
         &quot;identifiers&quot;: [
           {
-            &quot;identifier&quot;: &quot;clausthal_mods_00002813&quot;,
+            &quot;identifier&quot;: &quot;duepublico_mods_00088830&quot;,
             &quot;identifierType&quot;: &quot;MyCoRe&quot;
           }
         ],
         &quot;creators&quot;: [
           {
-            &quot;nameType&quot;: &quot;Personal&quot;,
-            &quot;givenName&quot;: &quot;Walter&quot;,
-            &quot;familyName&quot;: &quot;Hermülheim&quot;,
-            &quot;name&quot;: &quot;Hermülheim, Walter&quot;,
+            &quot;nameType&quot;: &quot;Organizational&quot;,
+            &quot;name&quot;: &quot;Universität Duisburg&quot;,
             &quot;affiliation&quot;: [
               &quot;value&quot;
             ],
@@ -472,22 +509,29 @@ pre {
         ],
         &quot;titles&quot;: [
           {
-            &quot;lang&quot;: &quot;en&quot;,
-            &quot;title&quot;: &quot;The mine manager’s guide to underground emergency response: TUC-lectures on m...&quot;
+            &quot;lang&quot;: &quot;de&quot;,
+            &quot;title&quot;: &quot;Praktikantenordnung für den integrierten Studiengang Schiffstechnik an der Un...&quot;
           }
         ],
-        &quot;publisher&quot;: &quot;TU Clausthal&quot;,
-        &quot;container&quot;: {},
-        &quot;publicationYear&quot;: 2025,
+        &quot;publisher&quot;: &quot;DuEPublico&quot;,
+        &quot;container&quot;: {
+          &quot;volume&quot;: &quot;Gesamthochschule 1972 - 2002: Amtliche Mitteilungen&quot;,
+          &quot;identifier&quot;: &quot;10.17185/ude-va-d&quot;,
+          &quot;firstPage&quot;: &quot;no. 501&quot;,
+          &quot;identifierType&quot;: &quot;DOI&quot;,
+          &quot;type&quot;: &quot;Series&quot;,
+          &quot;title&quot;: &quot;Verkündungsanzeiger Gerhard-Mercator-Universität Duisburg&quot;
+        },
+        &quot;publicationYear&quot;: 1992,
         &quot;subjects&quot;: [
           {
-            &quot;subject&quot;: &quot;Mine Rescue&quot;
+            &quot;subject&quot;: &quot;Praktikantenordnung&quot;
           }
         ],
         &quot;contributors&quot;: [
           {
             &quot;nameType&quot;: &quot;Organizational&quot;,
-            &quot;name&quot;: &quot;Universitätsbibliothek der TU Clausthal&quot;,
+            &quot;name&quot;: &quot;DuEPublico&quot;,
             &quot;contributorType&quot;: &quot;HostingInstitution&quot;,
             &quot;affiliation&quot;: [
               &quot;value&quot;
@@ -499,24 +543,24 @@ pre {
         ],
         &quot;dates&quot;: [
           {
-            &quot;date&quot;: &quot;2025-01&quot;,
+            &quot;date&quot;: &quot;1992-06-10&quot;,
             &quot;dateType&quot;: &quot;Issued&quot;
           }
         ],
-        &quot;language&quot;: &quot;en&quot;,
+        &quot;language&quot;: &quot;de&quot;,
         &quot;types&quot;: {
           &quot;schemaOrg&quot;: &quot;ScholarlyArticle&quot;,
           &quot;resourceTypeGeneral&quot;: &quot;Text&quot;,
           &quot;citeproc&quot;: &quot;article-journal&quot;,
           &quot;bibtex&quot;: &quot;article&quot;,
           &quot;ris&quot;: &quot;RPRT&quot;,
-          &quot;resourceType&quot;: &quot;lecture&quot;
+          &quot;resourceType&quot;: &quot;in_house&quot;
         },
         &quot;relatedIdentifiers&quot;: [
           {
             &quot;relationType&quot;: &quot;HasMetadata&quot;,
             &quot;schemeUri&quot;: &quot;https://www.loc.gov/standards/mods/v3/mods-3-7.xsd&quot;,
-            &quot;relatedIdentifier&quot;: &quot;https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813?XSL.Tran...&quot;,
+            &quot;relatedIdentifier&quot;: &quot;https://duepublico2.uni-due.de/receive/duepublico_mods_00088830?XSL.Transform...&quot;,
             &quot;relatedIdentifierType&quot;: &quot;URL&quot;,
             &quot;relatedMetadataScheme&quot;: &quot;mods&quot;
           }
@@ -530,22 +574,17 @@ pre {
         &quot;formats&quot;: [
           &quot;value&quot;
         ],
-        &quot;version&quot;: null,
+        &quot;version&quot;: &quot;1.0.0&quot;,
         &quot;rightsList&quot;: [
           {
-            &quot;rightsIdentifierScheme&quot;: &quot;SPDX&quot;,
-            &quot;rightsUri&quot;: &quot;https://creativecommons.org/licenses/by/4.0/legalcode&quot;,
-            &quot;schemeUri&quot;: &quot;https://spdx.org/licenses/&quot;,
-            &quot;rights&quot;: &quot;Creative Commons Attribution 4.0 International&quot;,
-            &quot;lang&quot;: &quot;en&quot;,
-            &quot;rightsIdentifier&quot;: &quot;cc-by-4.0&quot;
+            &quot;rights&quot;: &quot;All rights reserved&quot;,
+            &quot;lang&quot;: &quot;en&quot;
           }
         ],
         &quot;descriptions&quot;: [
           {
-            &quot;descriptionType&quot;: &quot;Abstract&quot;,
-            &quot;description&quot;: &quot;This textbook is a contribution to the literature on mine rescue, targeting s...&quot;,
-            &quot;lang&quot;: &quot;en&quot;
+            &quot;descriptionType&quot;: &quot;SeriesInformation&quot;,
+            &quot;description&quot;: &quot;Verkündungsanzeiger Gerhard-Mercator-Universität Duisburg, Gesamthochschule 1...&quot;
           }
         ],
         &quot;geoLocations&quot;: [
@@ -554,9 +593,9 @@ pre {
         &quot;fundingReferences&quot;: [
           &quot;value&quot;
         ],
-        &quot;url&quot;: &quot;https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813&quot;,
+        &quot;url&quot;: &quot;https://duepublico2.uni-due.de/receive/duepublico_mods_00088830&quot;,
         &quot;contentUrl&quot;: null,
-        &quot;metadataVersion&quot;: 1,
+        &quot;metadataVersion&quot;: 0,
         &quot;schemaVersion&quot;: &quot;http://datacite.org/schema/kernel-4&quot;,
         &quot;source&quot;: &quot;mds&quot;,
         &quot;isActive&quot;: true,
@@ -567,13 +606,13 @@ pre {
         &quot;referenceCount&quot;: 0,
         &quot;citationCount&quot;: 0,
         &quot;partCount&quot;: 0,
-        &quot;partOfCount&quot;: 0,
+        &quot;partOfCount&quot;: 1,
         &quot;versionCount&quot;: 0,
         &quot;versionOfCount&quot;: 0,
-        &quot;created&quot;: &quot;2025-01-17T08:57:27Z&quot;,
-        &quot;registered&quot;: &quot;2025-01-17T08:57:27Z&quot;,
+        &quot;created&quot;: &quot;2026-12-11T08:58:54Z&quot;,
+        &quot;registered&quot;: &quot;2026-12-11T08:58:55Z&quot;,
         &quot;published&quot;: null,
-        &quot;updated&quot;: &quot;2026-12-11T08:18:39Z&quot;
+        &quot;updated&quot;: &quot;2026-12-11T08:58:55Z&quot;
       },
       &quot;relationships&quot;: {
         &quot;client&quot;: {
@@ -668,19 +707,17 @@ pre {
     &quot;type&quot;: &quot;dois&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;doi&quot;: &quot;10.21268/20250114-1&quot;,
+      &quot;doi&quot;: &quot;10.17185/ude-va-d-1992-501&quot;,
       &quot;identifiers&quot;: [
         {
-          &quot;identifier&quot;: &quot;clausthal_mods_00002813&quot;,
+          &quot;identifier&quot;: &quot;duepublico_mods_00088830&quot;,
           &quot;identifierType&quot;: &quot;MyCoRe&quot;
         }
       ],
       &quot;creators&quot;: [
         {
-          &quot;nameType&quot;: &quot;Personal&quot;,
-          &quot;givenName&quot;: &quot;Walter&quot;,
-          &quot;familyName&quot;: &quot;Hermülheim&quot;,
-          &quot;name&quot;: &quot;Hermülheim, Walter&quot;,
+          &quot;nameType&quot;: &quot;Organizational&quot;,
+          &quot;name&quot;: &quot;Universität Duisburg&quot;,
           &quot;affiliation&quot;: [
             &quot;value&quot;
           ],
@@ -691,22 +728,29 @@ pre {
       ],
       &quot;titles&quot;: [
         {
-          &quot;lang&quot;: &quot;en&quot;,
-          &quot;title&quot;: &quot;The mine manager’s guide to underground emergency response: TUC-lectures on m...&quot;
+          &quot;lang&quot;: &quot;de&quot;,
+          &quot;title&quot;: &quot;Praktikantenordnung für den integrierten Studiengang Schiffstechnik an der Un...&quot;
         }
       ],
-      &quot;publisher&quot;: &quot;TU Clausthal&quot;,
-      &quot;container&quot;: {},
-      &quot;publicationYear&quot;: 2025,
+      &quot;publisher&quot;: &quot;DuEPublico&quot;,
+      &quot;container&quot;: {
+        &quot;volume&quot;: &quot;Gesamthochschule 1972 - 2002: Amtliche Mitteilungen&quot;,
+        &quot;identifier&quot;: &quot;10.17185/ude-va-d&quot;,
+        &quot;firstPage&quot;: &quot;no. 501&quot;,
+        &quot;identifierType&quot;: &quot;DOI&quot;,
+        &quot;type&quot;: &quot;Series&quot;,
+        &quot;title&quot;: &quot;Verkündungsanzeiger Gerhard-Mercator-Universität Duisburg&quot;
+      },
+      &quot;publicationYear&quot;: 1992,
       &quot;subjects&quot;: [
         {
-          &quot;subject&quot;: &quot;Mine Rescue&quot;
+          &quot;subject&quot;: &quot;Praktikantenordnung&quot;
         }
       ],
       &quot;contributors&quot;: [
         {
           &quot;nameType&quot;: &quot;Organizational&quot;,
-          &quot;name&quot;: &quot;Universitätsbibliothek der TU Clausthal&quot;,
+          &quot;name&quot;: &quot;DuEPublico&quot;,
           &quot;contributorType&quot;: &quot;HostingInstitution&quot;,
           &quot;affiliation&quot;: [
             &quot;value&quot;
@@ -718,24 +762,24 @@ pre {
       ],
       &quot;dates&quot;: [
         {
-          &quot;date&quot;: &quot;2025-01&quot;,
+          &quot;date&quot;: &quot;1992-06-10&quot;,
           &quot;dateType&quot;: &quot;Issued&quot;
         }
       ],
-      &quot;language&quot;: &quot;en&quot;,
+      &quot;language&quot;: &quot;de&quot;,
       &quot;types&quot;: {
         &quot;schemaOrg&quot;: &quot;ScholarlyArticle&quot;,
         &quot;resourceTypeGeneral&quot;: &quot;Text&quot;,
         &quot;citeproc&quot;: &quot;article-journal&quot;,
         &quot;bibtex&quot;: &quot;article&quot;,
         &quot;ris&quot;: &quot;RPRT&quot;,
-        &quot;resourceType&quot;: &quot;lecture&quot;
+        &quot;resourceType&quot;: &quot;in_house&quot;
       },
       &quot;relatedIdentifiers&quot;: [
         {
           &quot;relationType&quot;: &quot;HasMetadata&quot;,
           &quot;schemeUri&quot;: &quot;https://www.loc.gov/standards/mods/v3/mods-3-7.xsd&quot;,
-          &quot;relatedIdentifier&quot;: &quot;https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813?XSL.Tran...&quot;,
+          &quot;relatedIdentifier&quot;: &quot;https://duepublico2.uni-due.de/receive/duepublico_mods_00088830?XSL.Transform...&quot;,
           &quot;relatedIdentifierType&quot;: &quot;URL&quot;,
           &quot;relatedMetadataScheme&quot;: &quot;mods&quot;
         }
@@ -749,22 +793,17 @@ pre {
       &quot;formats&quot;: [
         &quot;value&quot;
       ],
-      &quot;version&quot;: null,
+      &quot;version&quot;: &quot;1.0.0&quot;,
       &quot;rightsList&quot;: [
         {
-          &quot;rightsIdentifierScheme&quot;: &quot;SPDX&quot;,
-          &quot;rightsUri&quot;: &quot;https://creativecommons.org/licenses/by/4.0/legalcode&quot;,
-          &quot;schemeUri&quot;: &quot;https://spdx.org/licenses/&quot;,
-          &quot;rights&quot;: &quot;Creative Commons Attribution 4.0 International&quot;,
-          &quot;lang&quot;: &quot;en&quot;,
-          &quot;rightsIdentifier&quot;: &quot;cc-by-4.0&quot;
+          &quot;rights&quot;: &quot;All rights reserved&quot;,
+          &quot;lang&quot;: &quot;en&quot;
         }
       ],
       &quot;descriptions&quot;: [
         {
-          &quot;descriptionType&quot;: &quot;Abstract&quot;,
-          &quot;description&quot;: &quot;This textbook is a contribution to the literature on mine rescue, targeting s...&quot;,
-          &quot;lang&quot;: &quot;en&quot;
+          &quot;descriptionType&quot;: &quot;SeriesInformation&quot;,
+          &quot;description&quot;: &quot;Verkündungsanzeiger Gerhard-Mercator-Universität Duisburg, Gesamthochschule 1...&quot;
         }
       ],
       &quot;geoLocations&quot;: [
@@ -773,9 +812,9 @@ pre {
       &quot;fundingReferences&quot;: [
         &quot;value&quot;
       ],
-      &quot;url&quot;: &quot;https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813&quot;,
+      &quot;url&quot;: &quot;https://duepublico2.uni-due.de/receive/duepublico_mods_00088830&quot;,
       &quot;contentUrl&quot;: null,
-      &quot;metadataVersion&quot;: 1,
+      &quot;metadataVersion&quot;: 0,
       &quot;schemaVersion&quot;: &quot;http://datacite.org/schema/kernel-4&quot;,
       &quot;source&quot;: &quot;mds&quot;,
       &quot;isActive&quot;: true,
@@ -786,13 +825,13 @@ pre {
       &quot;referenceCount&quot;: 0,
       &quot;citationCount&quot;: 0,
       &quot;partCount&quot;: 0,
-      &quot;partOfCount&quot;: 0,
+      &quot;partOfCount&quot;: 1,
       &quot;versionCount&quot;: 0,
       &quot;versionOfCount&quot;: 0,
-      &quot;created&quot;: &quot;2025-01-17T08:57:27Z&quot;,
-      &quot;registered&quot;: &quot;2025-01-17T08:57:27Z&quot;,
+      &quot;created&quot;: &quot;2026-12-11T08:58:54Z&quot;,
+      &quot;registered&quot;: &quot;2026-12-11T08:58:55Z&quot;,
       &quot;published&quot;: null,
-      &quot;updated&quot;: &quot;2026-12-11T08:18:39Z&quot;
+      &quot;updated&quot;: &quot;2026-12-11T08:58:55Z&quot;
     },
     &quot;relationships&quot;: {
       &quot;client&quot;: {
@@ -1622,30 +1661,30 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>doi</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.21268/20250114-1</code></span></td></tr>
+<tr><td><code>doi</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.17185/ude-va-d-1992-501</code></span></td></tr>
 <tr><td><code>identifiers</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>creators</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>titles</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>publisher</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>TU Clausthal</code></span></td></tr>
+<tr><td><code>publisher</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>DuEPublico</code></span></td></tr>
 <tr><td><code>container</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>publicationYear</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2025</code></span></td></tr>
+<tr><td><code>publicationYear</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1992</code></span></td></tr>
 <tr><td><code>subjects</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>contributors</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>dates</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>language</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
+<tr><td><code>language</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>de</code></span></td></tr>
 <tr><td><code>types</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>relatedIdentifiers</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>relatedItems</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>sizes</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>formats</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>version</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>version</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>1.0.0</code></span></td></tr>
 <tr><td><code>rightsList</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>descriptions</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>geoLocations</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>fundingReferences</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://dokumente.ub.tu-clausthal.de/receive/clausthal_mods_00002813</code></span></td></tr>
+<tr><td><code>url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://duepublico2.uni-due.de/receive/duepublico_mods_00088830</code></span></td></tr>
 <tr><td><code>contentUrl</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>metadataVersion</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>metadataVersion</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>schemaVersion</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>http://datacite.org/schema/kernel-4</code></span></td></tr>
 <tr><td><code>source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>mds</code></span></td></tr>
 <tr><td><code>isActive</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
@@ -1656,13 +1695,13 @@ pre {
 <tr><td><code>referenceCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>citationCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>partCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
-<tr><td><code>partOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>partOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
 <tr><td><code>versionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>versionOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
-<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-01-17T08:57:27Z</code></span></td></tr>
-<tr><td><code>registered</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-01-17T08:57:27Z</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T08:58:54Z</code></span></td></tr>
+<tr><td><code>registered</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T08:58:55Z</code></span></td></tr>
 <tr><td><code>published</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T08:18:39Z</code></span></td></tr>
+<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T08:58:55Z</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
