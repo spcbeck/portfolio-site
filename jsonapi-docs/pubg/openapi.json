@@ -1,0 +1,1561 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PUBG API",
+    "version": "1.0.0",
+    "description": "The official PUBG API provides programmatic access to in-game PUBG data including player stats, match data, season statistics, leaderboards, weapon mastery, survival mastery, and telemetry. Data is formatted using the JSON:API specification.",
+    "contact": {
+      "name": "PUBG Developer Portal",
+      "url": "https://developer.pubg.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.pubg.com",
+      "description": "Production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Players",
+      "description": "Player lookup and search"
+    },
+    {
+      "name": "Seasons",
+      "description": "Season information"
+    },
+    {
+      "name": "Stats",
+      "description": "Player season and lifetime statistics"
+    },
+    {
+      "name": "Matches",
+      "description": "Match data and details"
+    },
+    {
+      "name": "Leaderboards",
+      "description": "Ranked leaderboards"
+    },
+    {
+      "name": "Mastery",
+      "description": "Weapon and survival mastery data"
+    },
+    {
+      "name": "Samples",
+      "description": "Sample match data"
+    },
+    {
+      "name": "Status",
+      "description": "API status"
+    }
+  ],
+  "paths": {
+    "/shards/{platform}/players": {
+      "get": {
+        "tags": [
+          "Players"
+        ],
+        "summary": "Get players",
+        "description": "Search for players by name or ID. Supports batch lookups of up to 10 players.",
+        "operationId": "getPlayers",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "description": "Platform shard",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "steam",
+                "kakao",
+                "xbox",
+                "psn",
+                "stadia",
+                "tournament"
+              ]
+            }
+          },
+          {
+            "name": "filter[playerNames]",
+            "in": "query",
+            "description": "Comma-separated player names (up to 10)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[playerIds]",
+            "in": "query",
+            "description": "Comma-separated player IDs (up to 10)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Player data",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayersResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/players/{playerId}": {
+      "get": {
+        "tags": [
+          "Players"
+        ],
+        "summary": "Get a single player",
+        "description": "Retrieve data for a specific player by their account ID.",
+        "operationId": "getPlayer",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "description": "Player account ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Player data",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/seasons": {
+      "get": {
+        "tags": [
+          "Seasons"
+        ],
+        "summary": "Get seasons",
+        "description": "Retrieve the list of available seasons for a platform.",
+        "operationId": "getSeasons",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of seasons",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeasonsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/players/{playerId}/seasons/{seasonId}": {
+      "get": {
+        "tags": [
+          "Stats"
+        ],
+        "summary": "Get player season stats",
+        "description": "Retrieve season statistics for a specific player.",
+        "operationId": "getPlayerSeasonStats",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonId",
+            "in": "path",
+            "required": true,
+            "description": "Season ID or 'lifetime'",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Season statistics",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerSeasonStatsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/players/{playerId}/seasons/{seasonId}/ranked": {
+      "get": {
+        "tags": [
+          "Stats"
+        ],
+        "summary": "Get player ranked stats",
+        "description": "Retrieve ranked season statistics for a specific player.",
+        "operationId": "getPlayerRankedStats",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked statistics",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerSeasonStatsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/players/{playerId}/seasons/lifetime": {
+      "get": {
+        "tags": [
+          "Stats"
+        ],
+        "summary": "Get player lifetime stats",
+        "description": "Retrieve lifetime statistics for a specific player.",
+        "operationId": "getPlayerLifetimeStats",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lifetime statistics",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerSeasonStatsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/seasons/{seasonId}/gameMode/{gameMode}/players": {
+      "get": {
+        "tags": [
+          "Stats"
+        ],
+        "summary": "Get batch season stats",
+        "description": "Retrieve season statistics for multiple players at once (batch up to 10).",
+        "operationId": "getBatchSeasonStats",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gameMode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "solo",
+                "solo-fpp",
+                "duo",
+                "duo-fpp",
+                "squad",
+                "squad-fpp"
+              ]
+            }
+          },
+          {
+            "name": "filter[playerIds]",
+            "in": "query",
+            "required": true,
+            "description": "Comma-separated player IDs (up to 10)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Batch season statistics",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchStatsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/matches/{matchId}": {
+      "get": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "Get a match",
+        "description": "Retrieve detailed data for a specific match. Match data is available for 14 days after creation.",
+        "operationId": "getMatch",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "description": "Match ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Match data",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/samples": {
+      "get": {
+        "tags": [
+          "Samples"
+        ],
+        "summary": "Get match samples",
+        "description": "Retrieve a list of sample match IDs.",
+        "operationId": "getSamples",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[createdAt-start]",
+            "in": "query",
+            "description": "Start time filter (ISO 8601)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sample match data",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SamplesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/players/{playerId}/weapon_mastery": {
+      "get": {
+        "tags": [
+          "Mastery"
+        ],
+        "summary": "Get weapon mastery",
+        "description": "Retrieve weapon mastery data for a specific player.",
+        "operationId": "getWeaponMastery",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Weapon mastery data",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeaponMasteryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/players/{playerId}/survival_mastery": {
+      "get": {
+        "tags": [
+          "Mastery"
+        ],
+        "summary": "Get survival mastery",
+        "description": "Retrieve survival mastery data for a specific player.",
+        "operationId": "getSurvivalMastery",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Survival mastery data",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurvivalMasteryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shards/{platform}/leaderboards/{seasonId}/{gameMode}": {
+      "get": {
+        "tags": [
+          "Leaderboards"
+        ],
+        "summary": "Get leaderboard",
+        "description": "Retrieve the leaderboard for a specific season and game mode.",
+        "operationId": "getLeaderboard",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gameMode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "solo",
+                "solo-fpp",
+                "duo",
+                "duo-fpp",
+                "squad",
+                "squad-fpp"
+              ]
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Leaderboard data",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaderboardResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key is missing or invalid",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/status": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "Get API status",
+        "description": "Check the status of the PUBG API.",
+        "operationId": "getStatus",
+        "responses": {
+          "200": {
+            "description": "API is up",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "example": "status"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "released": {
+                              "type": "boolean"
+                            },
+                            "version": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object"
+          }
+        }
+      },
+      "Player": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "player"
+          },
+          "id": {
+            "type": "string",
+            "description": "Player account ID"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Player name"
+              },
+              "stats": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "titleId": {
+                "type": "string"
+              },
+              "shardId": {
+                "type": "string"
+              },
+              "patchVersion": {
+                "type": "string"
+              },
+              "banType": {
+                "type": "string"
+              },
+              "clanId": {
+                "type": "string"
+              }
+            }
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "matches": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "PlayersResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Player"
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              }
+            }
+          },
+          "meta": {
+            "type": "object"
+          }
+        }
+      },
+      "PlayerResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              }
+            }
+          },
+          "meta": {
+            "type": "object"
+          }
+        }
+      },
+      "Season": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "season"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "isCurrentSeason": {
+                "type": "boolean"
+              },
+              "isOffseason": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "SeasonsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Season"
+            }
+          }
+        }
+      },
+      "GameModeStats": {
+        "type": "object",
+        "properties": {
+          "assists": {
+            "type": "integer"
+          },
+          "boosts": {
+            "type": "integer"
+          },
+          "dBNOs": {
+            "type": "integer"
+          },
+          "dailyKills": {
+            "type": "integer"
+          },
+          "damageDealt": {
+            "type": "number",
+            "format": "double"
+          },
+          "days": {
+            "type": "integer"
+          },
+          "headshotKills": {
+            "type": "integer"
+          },
+          "heals": {
+            "type": "integer"
+          },
+          "killPoints": {
+            "type": "number",
+            "format": "double"
+          },
+          "kills": {
+            "type": "integer"
+          },
+          "longestKill": {
+            "type": "number",
+            "format": "double"
+          },
+          "longestTimeSurvived": {
+            "type": "number",
+            "format": "double"
+          },
+          "losses": {
+            "type": "integer"
+          },
+          "maxKillStreaks": {
+            "type": "integer"
+          },
+          "mostSurvivalTime": {
+            "type": "number",
+            "format": "double"
+          },
+          "revives": {
+            "type": "integer"
+          },
+          "rideDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "roadKills": {
+            "type": "integer"
+          },
+          "roundMostKills": {
+            "type": "integer"
+          },
+          "roundsPlayed": {
+            "type": "integer"
+          },
+          "suicides": {
+            "type": "integer"
+          },
+          "swimDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "teamKills": {
+            "type": "integer"
+          },
+          "timeSurvived": {
+            "type": "number",
+            "format": "double"
+          },
+          "top10s": {
+            "type": "integer"
+          },
+          "vehicleDestroys": {
+            "type": "integer"
+          },
+          "walkDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "weaponsAcquired": {
+            "type": "integer"
+          },
+          "weeklyKills": {
+            "type": "integer"
+          },
+          "winPoints": {
+            "type": "number",
+            "format": "double"
+          },
+          "wins": {
+            "type": "integer"
+          }
+        }
+      },
+      "PlayerSeasonStatsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "playerSeason"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "gameModeStats": {
+                    "type": "object",
+                    "properties": {
+                      "solo": {
+                        "$ref": "#/components/schemas/GameModeStats"
+                      },
+                      "solo-fpp": {
+                        "$ref": "#/components/schemas/GameModeStats"
+                      },
+                      "duo": {
+                        "$ref": "#/components/schemas/GameModeStats"
+                      },
+                      "duo-fpp": {
+                        "$ref": "#/components/schemas/GameModeStats"
+                      },
+                      "squad": {
+                        "$ref": "#/components/schemas/GameModeStats"
+                      },
+                      "squad-fpp": {
+                        "$ref": "#/components/schemas/GameModeStats"
+                      }
+                    }
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "player": {
+                    "type": "object"
+                  },
+                  "season": {
+                    "type": "object"
+                  },
+                  "matchesSolo": {
+                    "type": "object"
+                  },
+                  "matchesDuo": {
+                    "type": "object"
+                  },
+                  "matchesSquad": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "BatchStatsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JsonApiResource"
+            }
+          }
+        }
+      },
+      "MatchResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "match"
+              },
+              "id": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "description": "Match duration in seconds"
+                  },
+                  "gameMode": {
+                    "type": "string"
+                  },
+                  "mapName": {
+                    "type": "string"
+                  },
+                  "isCustomMatch": {
+                    "type": "boolean"
+                  },
+                  "seasonState": {
+                    "type": "string"
+                  },
+                  "shardId": {
+                    "type": "string"
+                  },
+                  "titleId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "rosters": {
+                    "type": "object"
+                  },
+                  "assets": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JsonApiResource"
+            }
+          }
+        }
+      },
+      "SamplesResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "sample"
+              },
+              "id": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "shardId": {
+                    "type": "string"
+                  },
+                  "titleId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "matches": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "WeaponMasteryResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "weaponMastery"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "weaponSummaries": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "xpTotal": {
+                          "type": "integer"
+                        },
+                        "levelCurrent": {
+                          "type": "integer"
+                        },
+                        "tierCurrent": {
+                          "type": "integer"
+                        },
+                        "statsTotal": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "SurvivalMasteryResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "survivalMastery"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "xp": {
+                    "type": "integer"
+                  },
+                  "level": {
+                    "type": "integer"
+                  },
+                  "totalMatchesPlayed": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "LeaderboardResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "leaderboard"
+              },
+              "id": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "shardId": {
+                    "type": "string"
+                  },
+                  "gameMode": {
+                    "type": "string"
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object"
+              }
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JsonApiResource"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

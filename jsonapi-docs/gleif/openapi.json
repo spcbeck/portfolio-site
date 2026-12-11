@@ -1,0 +1,1909 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GLEIF Legal Entity Identifier API",
+    "version": "1.0",
+    "description": "Public Global Legal Entity Identifier Foundation JSON:API covering LEI records, issuers, entity legal forms, registration authorities, and countries."
+  },
+  "servers": [
+    {
+      "url": "https://api.gleif.org/api/v1"
+    }
+  ],
+  "paths": {
+    "/lei-records": {
+      "get": {
+        "tags": [
+          "LEI Records"
+        ],
+        "summary": "List LEI records",
+        "parameters": [
+          {
+            "name": "fields[lei-records]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `lei-records` (lei, entity, registration, bic, mic).",
+            "schema": {
+              "type": "string",
+              "example": "lei,entity,registration,bic,mic"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/LeiRecordsResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lei-records/{id}": {
+      "get": {
+        "tags": [
+          "LEI Records"
+        ],
+        "summary": "Get lei-record",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/LeiRecordsResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lei-issuers": {
+      "get": {
+        "tags": [
+          "Issuers"
+        ],
+        "summary": "List LEI issuers",
+        "parameters": [
+          {
+            "name": "fields[lei-issuers]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `lei-issuers` (lei, name, marketingName, website, accreditationDate).",
+            "schema": {
+              "type": "string",
+              "example": "lei,name,marketingName,website,accreditationDate"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/LeiIssuersResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lei-issuers/{id}": {
+      "get": {
+        "tags": [
+          "Issuers"
+        ],
+        "summary": "Get lei-issuer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/LeiIssuersResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/entity-legal-forms": {
+      "get": {
+        "tags": [
+          "Reference Data"
+        ],
+        "summary": "List entity legal forms",
+        "parameters": [
+          {
+            "name": "fields[entity-legal-forms]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `entity-legal-forms` (code, country, jurisdiction, countryCode, subdivisionCode).",
+            "schema": {
+              "type": "string",
+              "example": "code,country,jurisdiction,countryCode,subdivisionCode"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EntityLegalFormsResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/entity-legal-forms/{id}": {
+      "get": {
+        "tags": [
+          "Reference Data"
+        ],
+        "summary": "Get entity-legal-form",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/EntityLegalFormsResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registration-authorities": {
+      "get": {
+        "tags": [
+          "Reference Data"
+        ],
+        "summary": "List registration authorities",
+        "parameters": [
+          {
+            "name": "fields[registration-authorities]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `registration-authorities` (code, internationalName, localName, internationalOrganizationName, localOrganizationName).",
+            "schema": {
+              "type": "string",
+              "example": "code,internationalName,localName,internationalOrganizationName,localOrganizationName"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RegistrationAuthoritiesResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registration-authorities/{id}": {
+      "get": {
+        "tags": [
+          "Reference Data"
+        ],
+        "summary": "Get registration-authoritie",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/RegistrationAuthoritiesResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/countries": {
+      "get": {
+        "tags": [
+          "Reference Data"
+        ],
+        "summary": "List supported countries",
+        "parameters": [
+          {
+            "name": "fields[countries]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `countries` (code, name).",
+            "schema": {
+              "type": "string",
+              "example": "code,name"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CountriesResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/countries/{id}": {
+      "get": {
+        "tags": [
+          "Reference Data"
+        ],
+        "summary": "Get countrie",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/CountriesResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiObject": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.1"
+          },
+          "ext": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "LinkObject": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "describedby": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "hreflang": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "href"
+        ]
+      },
+      "Link": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          {
+            "$ref": "#/components/schemas/LinkObject"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "last": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "ResourceIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lid": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorObject"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "LeiRecordsAttributes": {
+        "type": "object",
+        "properties": {
+          "lei": {
+            "type": "string",
+            "example": "9845006C6D5B5DA85Y49"
+          },
+          "entity": {
+            "type": "object",
+            "properties": {
+              "legalName": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Bridgesound OÜ"
+                  },
+                  "language": {
+                    "type": "string",
+                    "example": "et"
+                  }
+                }
+              },
+              "otherNames": {
+                "type": "array",
+                "items": {}
+              },
+              "transliteratedOtherNames": {
+                "type": "array",
+                "items": {}
+              },
+              "legalAddress": {
+                "type": "object",
+                "properties": {
+                  "language": {
+                    "type": "string",
+                    "example": "et"
+                  },
+                  "addressLines": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "addressNumber": {
+                    "type": "null"
+                  },
+                  "addressNumberWithinBuilding": {
+                    "type": "null"
+                  },
+                  "mailRouting": {
+                    "type": "null"
+                  },
+                  "city": {
+                    "type": "string",
+                    "example": "Rae"
+                  },
+                  "region": {
+                    "type": "string",
+                    "example": "EE-37"
+                  },
+                  "country": {
+                    "type": "string",
+                    "example": "EE"
+                  },
+                  "postalCode": {
+                    "type": "string",
+                    "example": "75301"
+                  }
+                }
+              },
+              "headquartersAddress": {
+                "type": "object",
+                "properties": {
+                  "language": {
+                    "type": "string",
+                    "example": "et"
+                  },
+                  "addressLines": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "addressNumber": {
+                    "type": "null"
+                  },
+                  "addressNumberWithinBuilding": {
+                    "type": "null"
+                  },
+                  "mailRouting": {
+                    "type": "null"
+                  },
+                  "city": {
+                    "type": "string",
+                    "example": "Rae"
+                  },
+                  "region": {
+                    "type": "string",
+                    "example": "EE-37"
+                  },
+                  "country": {
+                    "type": "string",
+                    "example": "EE"
+                  },
+                  "postalCode": {
+                    "type": "string",
+                    "example": "75301"
+                  }
+                }
+              },
+              "registeredAt": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "example": "RA000181"
+                  },
+                  "other": {
+                    "type": "null"
+                  }
+                }
+              },
+              "registeredAs": {
+                "type": "string",
+                "example": "14730877"
+              },
+              "jurisdiction": {
+                "type": "string",
+                "example": "EE"
+              },
+              "category": {
+                "type": "string",
+                "example": "GENERAL"
+              },
+              "legalForm": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "example": "JC0Y"
+                  },
+                  "other": {
+                    "type": "null"
+                  }
+                }
+              },
+              "associatedEntity": {
+                "type": "object",
+                "properties": {
+                  "lei": {
+                    "type": "null"
+                  },
+                  "name": {
+                    "type": "null"
+                  }
+                }
+              },
+              "status": {
+                "type": "string",
+                "example": "ACTIVE"
+              },
+              "expiration": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "null"
+                  },
+                  "reason": {
+                    "type": "null"
+                  }
+                }
+              },
+              "successorEntity": {
+                "type": "object",
+                "properties": {
+                  "lei": {
+                    "type": "null"
+                  },
+                  "name": {
+                    "type": "null"
+                  }
+                }
+              },
+              "successorEntities": {
+                "type": "array",
+                "items": {}
+              },
+              "creationDate": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2019-05-27T00:00:00Z"
+              },
+              "subCategory": {
+                "type": "null"
+              },
+              "otherAddresses": {
+                "type": "array",
+                "items": {}
+              },
+              "eventGroups": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          },
+          "registration": {
+            "type": "object",
+            "properties": {
+              "initialRegistrationDate": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T22:52:16Z"
+              },
+              "lastUpdateDate": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T22:52:16Z"
+              },
+              "status": {
+                "type": "string",
+                "example": "ISSUED"
+              },
+              "nextRenewalDate": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2027-12-10T22:52:18Z"
+              },
+              "managingLou": {
+                "type": "string",
+                "example": "529900T8BM49AURSDO55"
+              },
+              "corroborationLevel": {
+                "type": "string",
+                "example": "FULLY_CORROBORATED"
+              },
+              "validatedAt": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "example": "RA000181"
+                  },
+                  "other": {
+                    "type": "null"
+                  }
+                }
+              },
+              "validatedAs": {
+                "type": "string",
+                "example": "14730877"
+              },
+              "otherValidationAuthorities": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          },
+          "bic": {
+            "type": "null"
+          },
+          "mic": {
+            "type": "null"
+          },
+          "ocid": {
+            "type": "null"
+          },
+          "qcc": {
+            "type": "null"
+          },
+          "gem": {
+            "type": "null"
+          },
+          "permid": {
+            "type": "null"
+          },
+          "openSupplyHub": {
+            "type": "null"
+          },
+          "spglobal": {
+            "type": "null"
+          },
+          "conformityFlag": {
+            "type": "null"
+          }
+        }
+      },
+      "LeiRecordsRelationships": {
+        "type": "object",
+        "properties": {
+          "managing-lou": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "lei-issuer": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field-modifications": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "direct-parent": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "ultimate-parent": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "LeiRecordsResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "lei-records"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/LeiRecordsAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/LeiRecordsRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "LeiRecordsDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeiRecordsResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LeiRecordsCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LeiRecordsResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LeiIssuersAttributes": {
+        "type": "object",
+        "properties": {
+          "lei": {
+            "type": "string",
+            "example": "029200067A7K6CH0H586"
+          },
+          "name": {
+            "type": "string",
+            "example": "Central Securities Clearing System PLC"
+          },
+          "marketingName": {
+            "type": "string",
+            "example": "Central Securities Clearing System plc of Nigeria"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://lei.cscs.ng/cscslei/cscs-lei.php"
+          },
+          "accreditationDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2018-01-30T00:00:00+00:00"
+          }
+        }
+      },
+      "LeiIssuersRelationships": {
+        "type": "object",
+        "properties": {
+          "jurisdictions": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "fundJurisdictions": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "LeiIssuersResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "lei-issuers"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/LeiIssuersAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/LeiIssuersRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "LeiIssuersDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeiIssuersResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LeiIssuersCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LeiIssuersResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "EntityLegalFormsAttributes": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "09K3"
+          },
+          "country": {
+            "type": "string",
+            "example": "Faroe Islands"
+          },
+          "jurisdiction": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Oregon"
+          },
+          "countryCode": {
+            "type": "string",
+            "example": "FO"
+          },
+          "subdivisionCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "US-OR"
+          },
+          "dateCreated": {
+            "type": "string",
+            "example": "2026-02-19"
+          },
+          "status": {
+            "type": "string",
+            "example": "ACTV"
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "localName": {
+                  "type": "string",
+                  "example": "Samstarvsfelag við ábyrgd"
+                },
+                "language": {
+                  "type": "string",
+                  "example": "Faroese"
+                },
+                "languageCode": {
+                  "type": "string",
+                  "example": "fo"
+                },
+                "transliteratedName": {
+                  "type": "string",
+                  "example": "Samstarvsfelag við ábyrgd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "EntityLegalFormsResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "entity-legal-forms"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/EntityLegalFormsAttributes"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "EntityLegalFormsDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EntityLegalFormsResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "EntityLegalFormsCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityLegalFormsResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "RegistrationAuthoritiesAttributes": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "RA000001"
+          },
+          "internationalName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Afghanistan Central Business Registry (Ministry of Commerce and Industries)"
+          },
+          "localName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Registre du Commerce"
+          },
+          "internationalOrganizationName": {
+            "type": "string",
+            "example": "Afghanistan Central Business Registry (Ministry of Commerce and Industries)"
+          },
+          "localOrganizationName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Qendra Kombetare e Regjistrimit"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "example": "http://www.acbr.gov.af/"
+          },
+          "jurisdictions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "country": {
+                  "type": "string",
+                  "example": "Afghanistan"
+                },
+                "countryCode": {
+                  "type": "string",
+                  "example": "AF"
+                },
+                "jurisdiction": {
+                  "type": "string",
+                  "example": "Afghanistan"
+                }
+              }
+            }
+          }
+        }
+      },
+      "RegistrationAuthoritiesResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "registration-authorities"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/RegistrationAuthoritiesAttributes"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "RegistrationAuthoritiesDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RegistrationAuthoritiesResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "RegistrationAuthoritiesCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegistrationAuthoritiesResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CountriesAttributes": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "AD"
+          },
+          "name": {
+            "type": "string",
+            "example": "Andorra"
+          }
+        }
+      },
+      "CountriesResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "countries"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/CountriesAttributes"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "CountriesDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CountriesResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CountriesCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountriesResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

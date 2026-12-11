@@ -803,11 +803,11 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "Processing compounds in English as L2"
+            "example": "COI-NET graminacee, obiettivo 2, sovrapposizione autoriale RCT e sintesi"
           },
           "description": {
             "type": "string",
-            "example": "Project created on 30 April 2026, when the protocol was finalised. Holds the ..."
+            "example": "Misura la proporzione di revisioni sistematiche, meta-analisi e linee guida s..."
           },
           "category": {
             "type": "string",
@@ -819,12 +819,12 @@
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-08-25T15:30:55.307160"
+            "example": "2026-08-02T16:32:21.799995"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:15:09.567443"
+            "example": "2026-12-11T09:27:33.368740"
           },
           "registration": {
             "type": "boolean",
@@ -1478,19 +1478,14 @@
             "example": "2026-12-11T09:17:09.180331"
           },
           "original_publication_date": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time",
-            "example": "2026-12-09T23:00:00"
+            "type": "null"
           },
           "custom_publication_citation": {
             "type": [
               "string",
               "null"
             ],
-            "example": "Lipsch-Wijnen, I., Nijland, F., Torres van Grinsven, V., &amp; Peters, G.-J. ..."
+            "example": "PESCHANSKI, João Alexandre; HILSENBECK FILHO, Alexander Maximilian; COSTA, Pe..."
           },
           "doi": {
             "type": "null"
@@ -1575,7 +1570,11 @@
             "example": "available"
           },
           "why_no_data": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Os dados brutos serão disponibilizados pela Wikimedia Brasil."
           },
           "data_links": {
             "type": "array",
@@ -1596,7 +1595,11 @@
             "items": {}
           },
           "prereg_link_info": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "prereg_both"
           },
           "default_license_id": {
             "type": "string",

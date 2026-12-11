@@ -1152,7 +1152,7 @@
         "properties": {
           "body": {
             "type": "string",
-            "example": "A person standing still 300 yards away is almost invisible to a dog. But a do..."
+            "example": "There is a dog-shaped building in New Zealand."
           }
         }
       },

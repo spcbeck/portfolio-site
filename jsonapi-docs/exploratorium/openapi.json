@@ -1,0 +1,4061 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Exploratorium JSON:API",
+    "version": "1.0",
+    "description": "Public museum activities, articles, awards, locations, and people JSON:API exposed by the Exploratorium (Drupal)."
+  },
+  "servers": [
+    {
+      "url": "https://www.exploratorium.edu/jsonapi"
+    }
+  ],
+  "paths": {
+    "/node/activity": {
+      "get": {
+        "tags": [
+          "Exhibits & Activities"
+        ],
+        "summary": "List museum activities",
+        "parameters": [
+          {
+            "name": "fields[node--activity]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--activity` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodeActivityResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/activity/{id}": {
+      "get": {
+        "tags": [
+          "Exhibits & Activities"
+        ],
+        "summary": "Get node--activity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodeActivityResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/article": {
+      "get": {
+        "tags": [
+          "Editorial"
+        ],
+        "summary": "List editorial articles",
+        "parameters": [
+          {
+            "name": "fields[node--article]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--article` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodeArticleResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/article/{id}": {
+      "get": {
+        "tags": [
+          "Editorial"
+        ],
+        "summary": "Get node--article",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodeArticleResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/award": {
+      "get": {
+        "tags": [
+          "Editorial"
+        ],
+        "summary": "List museum awards",
+        "parameters": [
+          {
+            "name": "fields[node--award]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--award` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodeAwardResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/award/{id}": {
+      "get": {
+        "tags": [
+          "Editorial"
+        ],
+        "summary": "Get node--award",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodeAwardResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/location": {
+      "get": {
+        "tags": [
+          "Museum"
+        ],
+        "summary": "List museum locations",
+        "parameters": [
+          {
+            "name": "fields[node--location]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--location` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodeLocationResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/location/{id}": {
+      "get": {
+        "tags": [
+          "Museum"
+        ],
+        "summary": "Get node--location",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodeLocationResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/person": {
+      "get": {
+        "tags": [
+          "Museum"
+        ],
+        "summary": "List museum people",
+        "parameters": [
+          {
+            "name": "fields[node--person]",
+            "in": "query",
+            "description": "Comma-separated sparse fieldset for `node--person` (drupal_internal__nid, drupal_internal__vid, langcode, revision_timestamp, status).",
+            "schema": {
+              "type": "string",
+              "example": "drupal_internal__nid,drupal_internal__vid,langcode,revision_timestamp,status"
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "1-based page number.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 1
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Number of items per page.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "example": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NodePersonResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/PaginationLinks"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — invalid query parameters or malformed JSON:API payload",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/node/person/{id}": {
+      "get": {
+        "tags": [
+          "Museum"
+        ],
+        "summary": "Get node--person",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Resource identifier `id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonapi": {
+                      "$ref": "#/components/schemas/JsonApiObject"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/NodePersonResource"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonApiObject": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.1"
+          },
+          "ext": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "LinkObject": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          },
+          "describedby": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "hreflang": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "href"
+        ]
+      },
+      "Link": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          {
+            "$ref": "#/components/schemas/LinkObject"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "last": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Link"
+        }
+      },
+      "ResourceIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lid": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "header": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ErrorDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorObject"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "NodeActivityAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 5327
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 61495
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-04-12T20:16:03+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "Dancing Boxes"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-11-27T17:08:13+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-04-12T20:16:03+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": "boolean",
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "Dancing Boxes | Exploratorium"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/tinkering/projects/dancing-boxes"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 62046
+              },
+              "langcode": {
+                "type": "string",
+                "example": "en"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>Transform&nbsp;an ordinary cardboard box into a dancing toy! In this activ..."
+              },
+              "format": {
+                "type": "string",
+                "example": "full_rte"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>Transform&nbsp;an ordinary cardboard box into a dancing toy! In this activ..."
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          },
+          "field_description_rte": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>Transform&nbsp;a thin&nbsp;cardboard box into a dancing toy!</p>\r\n"
+              },
+              "format": {
+                "type": "string",
+                "example": "full_rte"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>Transform&nbsp;a thin&nbsp;cardboard box into a dancing toy!</p>\n"
+              }
+            }
+          },
+          "field_display_title": {
+            "type": "string",
+            "example": "Dancing Boxes"
+          },
+          "field_enable_featured_image": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_exclude_from_search": {
+            "type": "null"
+          },
+          "field_featured": {
+            "type": "boolean",
+            "example": false
+          },
+          "field_img_container_width": {
+            "type": "null"
+          },
+          "field_legacy_nid": {
+            "type": "string",
+            "example": "18241"
+          },
+          "field_legacy_short_title": {
+            "type": "null"
+          },
+          "field_meta_tags": {
+            "type": "string",
+            "example": "{\"schema_web_site_publisher\":\"a:5:{s:5:\\u0022@type\\u0022;s:12:\\u0022Organizat..."
+          },
+          "field_short_description_rte": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>Transform&nbsp;a thin&nbsp;cardboard box into a dancing toy!&nbsp;</p>\r\n"
+              },
+              "format": {
+                "type": "string",
+                "example": "full_rte"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>Transform&nbsp;a thin&nbsp;cardboard box into a dancing toy!&nbsp;</p>\n"
+              }
+            }
+          },
+          "field_short_title": {
+            "type": "null"
+          },
+          "field_subtitle": {
+            "type": "null"
+          }
+        }
+      },
+      "NodeActivityRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "feeds_item": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_activity_image_slider": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_activity_section": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_activity_tags": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_activity_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--activity_type"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_activity_videos": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_audience": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_blog_tags": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_featured_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "media--generic_image"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_galleries": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_grade_band": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--grade_band"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_hero_images": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "media--generic_image"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_marquee_media": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_microsite": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "taxonomy_term--microsite"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_ngss_alignment": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_notes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_property_license": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_subject": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--subjects"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_tinkering_themes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--tinkering_themes"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodeActivityResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--activity"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodeActivityAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodeActivityRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodeActivityDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodeActivityResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeActivityCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodeActivityResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeArticleAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 3627
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 41768
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-09-15T21:59:06+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "Towards Museum Inclusion: Reflections from the STARS Internship Program"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2021-06-09T16:46:24+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-16T20:52:57+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "Towards Museum Inclusion: Reflections from the STARS Internship Program | Exp..."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/blogs/spectrum/towards-museum-inclusion-reflections-stars-internship-program"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 63746
+              },
+              "langcode": {
+                "type": "string",
+                "example": "en"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>\r\n\t<strong>A STARS Program Was Born</strong>\r\n</p>\r\n\r\n<p>\r\n\t<em>A foreword..."
+              },
+              "format": {
+                "type": "string",
+                "example": "full_rte"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>\n\t<strong>A STARS Program Was Born</strong>\n</p>\n\n<p>\n\t<em>A foreword by S..."
+              },
+              "summary": {
+                "type": "null"
+              }
+            }
+          },
+          "field_description_rte": {
+            "type": "null"
+          },
+          "field_display_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Towards Museum Inclusion: Reflections from the STARS Internship Program"
+          },
+          "field_enable_featured_image": {
+            "type": "null"
+          },
+          "field_exclude_from_search": {
+            "type": "null"
+          },
+          "field_legacy_nid": {
+            "type": "string",
+            "example": "18732"
+          },
+          "field_marquee_description_rte": {
+            "type": "null"
+          },
+          "field_meta_tags": {
+            "type": "null"
+          },
+          "field_search_keywords": {
+            "type": "null"
+          },
+          "field_short_description_rte": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>\r\n\tThrough interviewing my fellow STARS interns, several themes emerged re..."
+              },
+              "format": {
+                "type": "string",
+                "example": "full_rte"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>\n\tThrough interviewing my fellow STARS interns, several themes emerged rel..."
+              }
+            }
+          },
+          "field_short_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Towards Museum Inclusion"
+          },
+          "field_subtitle": {
+            "type": "null"
+          }
+        }
+      },
+      "NodeArticleRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "feeds_item": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "feeds_feed--taxonomy_collection_terms"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_audience": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--experience_audience"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_banner_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "media--generic_image"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_blog_channel": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--blog_channel"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_blog_tags": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--tags"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_featured_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "media--generic_image"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_grade_band": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_marquee_media": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_microsite": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_primary_blog_channel": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_subject": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodeArticleResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--article"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodeArticleAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodeArticleRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodeArticleDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodeArticleResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeArticleCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodeArticleResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeAwardAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 10349
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 214889
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-05-28T22:29:18+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "2025 Urban Design Award"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-05-28T21:25:17+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-05-28T22:29:18+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": "boolean",
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "2025 Urban Design Award | Exploratorium"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/awards/2025-urban-design-award"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 92620
+              },
+              "langcode": {
+                "type": "string",
+                "example": "en"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>Merit — Exploratorium at Piers 15 &amp; 17 with GLS Landscape | Architectu..."
+              },
+              "format": {
+                "type": "string",
+                "example": "full_rte"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>Merit — Exploratorium at Piers 15 &amp; 17 with GLS Landscape | Architectu..."
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          },
+          "field_award_type": {
+            "type": "null"
+          },
+          "field_award_url": {
+            "type": "object",
+            "properties": {
+              "uri": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://aiacalifornia.org/press-release/2025-urban-design-awards-recipients-a..."
+              },
+              "resolvable_uri": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://aiacalifornia.org/press-release/2025-urban-design-awards-recipients-a..."
+              },
+              "title": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          },
+          "field_display_title": {
+            "type": "null"
+          },
+          "field_legacy_nid": {
+            "type": "null"
+          },
+          "field_meta_tags": {
+            "type": "string",
+            "example": "{\"schema_web_site_publisher\":\"a:5:{s:5:\\u0022@type\\u0022;s:12:\\u0022Organizat..."
+          },
+          "field_presenter_name": {
+            "type": "string",
+            "example": "AIA California"
+          },
+          "field_presenter_url": {
+            "type": "object",
+            "properties": {
+              "uri": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://aiacalifornia.org"
+              },
+              "resolvable_uri": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://aiacalifornia.org"
+              },
+              "title": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          },
+          "field_short_description_rte": {
+            "type": "null"
+          },
+          "field_short_title": {
+            "type": "null"
+          },
+          "field_year": {
+            "type": "string",
+            "example": "2025"
+          }
+        }
+      },
+      "NodeAwardRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_award_logo": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "media--logo"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_award_type_taxonomy": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "taxonomy_term--award_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_featured_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_microsite": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodeAwardResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--award"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodeAwardAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodeAwardRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodeAwardDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodeAwardResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeAwardCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodeAwardResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeLocationAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 34
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 84
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-01-05T21:41:35+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "Not currently on view"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-01-05T21:41:08+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-01-05T21:43:55+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "Not currently on view | Exploratorium"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/location/not-currently-view"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 67
+              },
+              "langcode": {
+                "type": "string",
+                "example": "en"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "body": {
+            "type": "null"
+          },
+          "field_address": {
+            "type": "null"
+          },
+          "field_alternate_address": {
+            "type": "null"
+          },
+          "field_description": {
+            "type": "null"
+          },
+          "field_dis_featured_image_title": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": false
+          },
+          "field_enable_featured_image": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": false
+          },
+          "field_exclude_from_search": {
+            "type": "null"
+          },
+          "field_geo_data": {
+            "type": "null"
+          },
+          "field_geo_index": {
+            "type": "null"
+          },
+          "field_img_container_width": {
+            "type": "null"
+          },
+          "field_legacy_nid": {
+            "type": "null"
+          },
+          "field_marquee_description_rte": {
+            "type": "null"
+          },
+          "field_marquee_hide_title": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": false
+          },
+          "field_meta_tags": {
+            "type": "null"
+          },
+          "field_open_hours": {
+            "type": "array",
+            "items": {}
+          },
+          "field_planet": {
+            "type": "null"
+          },
+          "field_satellite": {
+            "type": "null"
+          },
+          "field_short_description_rte": {
+            "type": "null"
+          },
+          "field_subtitle": {
+            "type": "null"
+          },
+          "field_website_url": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "uri": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://www.seaglassrestaurantsf.com/"
+              },
+              "resolvable_uri": {
+                "type": "string",
+                "format": "uri",
+                "example": "https://www.seaglassrestaurantsf.com/"
+              },
+              "title": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          }
+        }
+      },
+      "NodeLocationRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_featured_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_galleries": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_knowledge_base": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_marquee_media": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_microsite": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodeLocationResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--location"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodeLocationAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodeLocationRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodeLocationDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodeLocationResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodeLocationCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodeLocationResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodePersonAttributes": {
+        "type": "object",
+        "properties": {
+          "drupal_internal__nid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1096
+          },
+          "drupal_internal__vid": {
+            "type": "integer",
+            "format": "int64",
+            "example": 16863
+          },
+          "langcode": {
+            "type": "string",
+            "example": "en"
+          },
+          "revision_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-09-15T21:39:12+00:00"
+          },
+          "status": {
+            "type": "boolean",
+            "example": true
+          },
+          "title": {
+            "type": "string",
+            "example": "Jeppe Hein"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2013-04-11T16:26:36+00:00"
+          },
+          "changed": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2016-02-11T01:26:44+00:00"
+          },
+          "promote": {
+            "type": "boolean",
+            "example": false
+          },
+          "sticky": {
+            "type": "boolean",
+            "example": false
+          },
+          "default_langcode": {
+            "type": "boolean",
+            "example": true
+          },
+          "revision_translation_affected": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "example": true
+          },
+          "moderation_state": {
+            "type": "string",
+            "example": "published"
+          },
+          "metatag": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "example": "meta"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "title"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "Jeppe Hein | Exploratorium"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "example": "/arts/artists/jeppe-hein"
+              },
+              "pid": {
+                "type": "integer",
+                "format": "int64",
+                "example": 65572
+              },
+              "langcode": {
+                "type": "string",
+                "example": "en"
+              }
+            }
+          },
+          "rh_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "rh_redirect": {
+            "type": "null"
+          },
+          "rh_redirect_response": {
+            "type": "integer",
+            "format": "int64",
+            "example": 301
+          },
+          "rh_redirect_fallback_action": {
+            "type": "string",
+            "example": "bundle_default"
+          },
+          "content_translation_source": {
+            "type": "string",
+            "example": "und"
+          },
+          "content_translation_outdated": {
+            "type": "boolean",
+            "example": false
+          },
+          "body": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "<p>Based in Denmark and Berlin, artist Jeppe Hein reconfigures the standard-i..."
+              },
+              "format": {
+                "type": "string",
+                "example": "full_rte"
+              },
+              "processed": {
+                "type": "string",
+                "example": "<p>Based in Denmark and Berlin, artist Jeppe Hein reconfigures the standard-i..."
+              },
+              "summary": {
+                "type": "null"
+              }
+            }
+          },
+          "field_affiliation_dates": {
+            "type": "null"
+          },
+          "field_affiliation_dates_legacy": {
+            "type": "null"
+          },
+          "field_description": {
+            "type": "null"
+          },
+          "field_description_rte": {
+            "type": "null"
+          },
+          "field_display_title": {
+            "type": "null"
+          },
+          "field_exclude_from_search": {
+            "type": "null"
+          },
+          "field_first_name": {
+            "type": "string",
+            "example": "Jeppe"
+          },
+          "field_last_name": {
+            "type": "string",
+            "example": "Hein"
+          },
+          "field_legacy_nid": {
+            "type": "string",
+            "example": "1232"
+          },
+          "field_meta_tags": {
+            "type": "null"
+          },
+          "field_node_subtitle": {
+            "type": "null"
+          },
+          "field_search_keywords": {
+            "type": "null"
+          },
+          "field_short_description_rte": {
+            "type": "null"
+          },
+          "field_show_date_as": {
+            "type": "null"
+          },
+          "field_website_url": {
+            "type": "null"
+          }
+        }
+      },
+      "NodePersonRelationships": {
+        "type": "object",
+        "properties": {
+          "node_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "node_type--node_type"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "revision_uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "uid": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "user--user"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "feeds_item": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_audience": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_blog_tags": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_components": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_experiences": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "node--experience"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_featured_image": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResourceIdentifier"
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_headshot": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "media--generic_image"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_microsite": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ResourceIdentifier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "field_person_type": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "taxonomy_term--people_type"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                }
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "NodePersonResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "node--person"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/NodePersonAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/NodePersonRelationships"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "NodePersonDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NodePersonResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "NodePersonCollectionDocument": {
+        "type": "object",
+        "properties": {
+          "jsonapi": {
+            "$ref": "#/components/schemas/JsonApiObject"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodePersonResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

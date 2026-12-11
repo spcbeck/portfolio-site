@@ -1,0 +1,3236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach API — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.api-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.compliance-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.c-strict { background: var(--blue); color: #ffffff; }
+.c-quirk { background: var(--yellow); color: var(--ink); }
+.c-partial { background: var(--red); color: #ffffff; }
+.compliance-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.compliance-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.compliance-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+}
+.compliance-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.compliance-notes li { margin-bottom: 3px; }
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>Outreach API</h1>
+<div class="meta-line">v2.0 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Civic &amp; Transit</div>
+<div class="api-switcher">
+<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Science &amp; Health</div>
+<div class="api-switcher">
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../optimade/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>OPTIMADE Materials</span></span><span class="api-badge">OpenAPI 3.1</span></a>
+<a class="api-link" href="../twinehealth/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Fitbit Plus Health</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../exploratorium/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Exploratorium</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../pubg/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>PUBG Game API</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../roadgoat/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>RoadGoat Cities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Developer Tools &amp; Cloud</div>
+<div class="api-switcher">
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../imgix/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>imgix Media CDN</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../flowroute/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flowroute Telecom</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Finance &amp; Business</div>
+<div class="api-switcher">
+<a class="api-link" href="../gleif/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>GLEIF Legal Entities</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link is-active" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+</details>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-accounts">Accounts</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/accounts</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/accounts</span></a></li>
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/accounts/{id}</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-patch">PATCH</span><span class="nav-path">/accounts/{id}</span></a></li>
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-delete">DELETE</span><span class="nav-path">/accounts/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-prospects">Prospects</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-5"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/prospects</span></a></li>
+<li><a class="nav-item" href="#op-6"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/prospects</span></a></li>
+<li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/prospects/{id}</span></a></li>
+<li><a class="nav-item" href="#op-8"><span class="badge badge-sm m-patch">PATCH</span><span class="nav-path">/prospects/{id}</span></a></li>
+<li><a class="nav-item" href="#op-9"><span class="badge badge-sm m-delete">DELETE</span><span class="nav-path">/prospects/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-sequences">Sequences</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-10"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/sequences</span></a></li>
+<li><a class="nav-item" href="#op-11"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/sequences</span></a></li>
+<li><a class="nav-item" href="#op-12"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/sequences/{id}</span></a></li>
+<li><a class="nav-item" href="#op-13"><span class="badge badge-sm m-patch">PATCH</span><span class="nav-path">/sequences/{id}</span></a></li>
+<li><a class="nav-item" href="#op-14"><span class="badge badge-sm m-delete">DELETE</span><span class="nav-path">/sequences/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-sequence-steps">Sequence Steps</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-15"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/sequenceSteps</span></a></li>
+<li><a class="nav-item" href="#op-16"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/sequenceSteps</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-sequence-states">Sequence States</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-17"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/sequenceStates</span></a></li>
+<li><a class="nav-item" href="#op-18"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/sequenceStates</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-templates">Templates</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-19"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/templates</span></a></li>
+<li><a class="nav-item" href="#op-20"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/templates</span></a></li>
+<li><a class="nav-item" href="#op-21"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/templates/{id}</span></a></li>
+<li><a class="nav-item" href="#op-22"><span class="badge badge-sm m-patch">PATCH</span><span class="nav-path">/templates/{id}</span></a></li>
+<li><a class="nav-item" href="#op-23"><span class="badge badge-sm m-delete">DELETE</span><span class="nav-path">/templates/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-snippets">Snippets</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-24"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/snippets</span></a></li>
+<li><a class="nav-item" href="#op-25"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/snippets</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-rulesets">Rulesets</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-26"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/rulesets</span></a></li>
+<li><a class="nav-item" href="#op-27"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/rulesets</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-sequence-templates">Sequence Templates</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-28"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/sequenceTemplates</span></a></li>
+<li><a class="nav-item" href="#op-29"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/sequenceTemplates</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-json_api"><code>json_api</code></a></li>
+<li><a class="nav-item" href="#res-account"><code>account</code></a></li>
+<li><a class="nav-item" href="#res-prospect"><code>prospect</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-ErrorResponse"><code>ErrorResponse</code></a></li>
+<li><a class="nav-item" href="#schema-AccountResponse"><code>AccountResponse</code></a></li>
+<li><a class="nav-item" href="#schema-AccountListResponse"><code>AccountListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-AccountCreateRequest"><code>AccountCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-AccountUpdateRequest"><code>AccountUpdateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-ProspectResponse"><code>ProspectResponse</code></a></li>
+<li><a class="nav-item" href="#schema-ProspectListResponse"><code>ProspectListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-ProspectCreateRequest"><code>ProspectCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-ProspectUpdateRequest"><code>ProspectUpdateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-SequenceCreateRequest"><code>SequenceCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-SequenceResponse"><code>SequenceResponse</code></a></li>
+<li><a class="nav-item" href="#schema-SequenceListResponse"><code>SequenceListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-SequenceStepCreateRequest"><code>SequenceStepCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-SequenceStateCreateRequest"><code>SequenceStateCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-TemplateCreateRequest"><code>TemplateCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-TemplateUpdateRequest"><code>TemplateUpdateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-SnippetCreateRequest"><code>SnippetCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-RulesetCreateRequest"><code>RulesetCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-SequenceTemplateCreateRequest"><code>SequenceTemplateCreateRequest</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>Outreach API</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v2.0</span>
+</div>
+<p>Outreach REST API built on JSON:API 1.0 specification. Provides access to accounts, prospects, sequences, templates, and other sales engagement resources.</p>
+<div class="servers">
+<div class="server-chip"><code>https://api.outreach.io/api/v2</code></div>
+</div>
+<div class="compliance-box">
+<div class="compliance-head"><span class="compliance-badge c-strict">Spec Compliance: Strict</span></div>
+<ul class="compliance-notes">
+<li>OpenAPI spec declares <code>application/vnd.api+json</code> and passes checked JSON:API schema rules.</li>
+</ul>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-accounts">Accounts</h4>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/accounts</code>
+<span class="op-summary">List accounts</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Sort field (prefix with - for descending)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Successful response</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;account&quot;,
+      &quot;id&quot;: 1,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;string&quot;,
+        &quot;domain&quot;: &quot;string&quot;,
+        &quot;description&quot;: &quot;string&quot;,
+        &quot;industry&quot;: &quot;string&quot;,
+        &quot;numberOfEmployees&quot;: 1,
+        &quot;createdAt&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+        &quot;updatedAt&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      },
+      &quot;relationships&quot;: {}
+    }
+  ],
+  &quot;meta&quot;: {
+    &quot;count&quot;: 1
+  },
+  &quot;links&quot;: {
+    &quot;next&quot;: &quot;string&quot;,
+    &quot;prev&quot;: &quot;string&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AccountListResponse">#/components/schemas/AccountListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/accounts</code>
+<span class="op-summary">Create an account</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;account&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;domain&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AccountCreateRequest">#/components/schemas/AccountCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">201</span>Account created</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;account&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;domain&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;string&quot;,
+      &quot;industry&quot;: &quot;string&quot;,
+      &quot;numberOfEmployees&quot;: 1,
+      &quot;createdAt&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    },
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AccountResponse">#/components/schemas/AccountResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/accounts/{id}</code>
+<span class="op-summary">Get an account by ID</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Successful response</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;account&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;domain&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;string&quot;,
+      &quot;industry&quot;: &quot;string&quot;,
+      &quot;numberOfEmployees&quot;: 1,
+      &quot;createdAt&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    },
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AccountResponse">#/components/schemas/AccountResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-patch">PATCH</span>
+<code class="op-path">/accounts/{id}</code>
+<span class="op-summary">Update an account</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;account&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;domain&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AccountUpdateRequest">#/components/schemas/AccountUpdateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Account updated</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;account&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;domain&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;string&quot;,
+      &quot;industry&quot;: &quot;string&quot;,
+      &quot;numberOfEmployees&quot;: 1,
+      &quot;createdAt&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    },
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AccountResponse">#/components/schemas/AccountResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-delete">DELETE</span>
+<code class="op-path">/accounts/{id}</code>
+<span class="op-summary">Delete an account</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">204</span>Account deleted</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-prospects">Prospects</h4>
+<article class="card" id="op-5">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/prospects</code>
+<span class="op-summary">List prospects</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Sort field (prefix with - for descending)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Successful response</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;prospect&quot;,
+      &quot;id&quot;: 1,
+      &quot;attributes&quot;: {
+        &quot;firstName&quot;: &quot;string&quot;,
+        &quot;lastName&quot;: &quot;string&quot;,
+        &quot;email&quot;: &quot;string&quot;,
+        &quot;title&quot;: &quot;string&quot;,
+        &quot;company&quot;: &quot;string&quot;,
+        &quot;createdAt&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+        &quot;updatedAt&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      },
+      &quot;relationships&quot;: {}
+    }
+  ],
+  &quot;links&quot;: {}
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProspectListResponse">#/components/schemas/ProspectListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-6">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/prospects</code>
+<span class="op-summary">Create a prospect</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;prospect&quot;,
+    &quot;attributes&quot;: {
+      &quot;firstName&quot;: &quot;string&quot;,
+      &quot;lastName&quot;: &quot;string&quot;,
+      &quot;email&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProspectCreateRequest">#/components/schemas/ProspectCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">201</span>Prospect created</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;prospect&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {
+      &quot;firstName&quot;: &quot;string&quot;,
+      &quot;lastName&quot;: &quot;string&quot;,
+      &quot;email&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;company&quot;: &quot;string&quot;,
+      &quot;createdAt&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    },
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProspectResponse">#/components/schemas/ProspectResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-7">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/prospects/{id}</code>
+<span class="op-summary">Get a prospect by ID</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Successful response</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;prospect&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {
+      &quot;firstName&quot;: &quot;string&quot;,
+      &quot;lastName&quot;: &quot;string&quot;,
+      &quot;email&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;company&quot;: &quot;string&quot;,
+      &quot;createdAt&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    },
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProspectResponse">#/components/schemas/ProspectResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-8">
+<div class="card-head">
+<span class="badge m-patch">PATCH</span>
+<code class="op-path">/prospects/{id}</code>
+<span class="op-summary">Update a prospect</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;prospect&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProspectUpdateRequest">#/components/schemas/ProspectUpdateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Prospect updated</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;prospect&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {
+      &quot;firstName&quot;: &quot;string&quot;,
+      &quot;lastName&quot;: &quot;string&quot;,
+      &quot;email&quot;: &quot;string&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;company&quot;: &quot;string&quot;,
+      &quot;createdAt&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    },
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProspectResponse">#/components/schemas/ProspectResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-9">
+<div class="card-head">
+<span class="badge m-delete">DELETE</span>
+<code class="op-path">/prospects/{id}</code>
+<span class="op-summary">Delete a prospect</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">204</span>Prospect deleted</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-sequences">Sequences</h4>
+<article class="card" id="op-10">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/sequences</code>
+<span class="op-summary">List sequences</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Sort field (prefix with - for descending)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Successful response</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {}
+  ],
+  &quot;links&quot;: {}
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SequenceListResponse">#/components/schemas/SequenceListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-11">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/sequences</code>
+<span class="op-summary">Create a sequence</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;sequence&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SequenceCreateRequest">#/components/schemas/SequenceCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">201</span>Sequence created</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {},
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SequenceResponse">#/components/schemas/SequenceResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-12">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/sequences/{id}</code>
+<span class="op-summary">Get a sequence by ID</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Successful response</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {},
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SequenceResponse">#/components/schemas/SequenceResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-13">
+<div class="card-head">
+<span class="badge m-patch">PATCH</span>
+<code class="op-path">/sequences/{id}</code>
+<span class="op-summary">Update a sequence</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/SequenceUpdateRequest&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Sequence updated</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {},
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SequenceResponse">#/components/schemas/SequenceResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-14">
+<div class="card-head">
+<span class="badge m-delete">DELETE</span>
+<code class="op-path">/sequences/{id}</code>
+<span class="op-summary">Delete a sequence</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">204</span>Sequence deleted</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-sequence-steps">Sequence Steps</h4>
+<article class="card" id="op-15">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/sequenceSteps</code>
+<span class="op-summary">List sequence steps</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">200</span>Successful response</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-16">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/sequenceSteps</code>
+<span class="op-summary">Create a sequence step</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;sequenceStep&quot;,
+    &quot;attributes&quot;: {},
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SequenceStepCreateRequest">#/components/schemas/SequenceStepCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">201</span>Sequence step created</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-sequence-states">Sequence States</h4>
+<article class="card" id="op-17">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/sequenceStates</code>
+<span class="op-summary">List sequence states</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">200</span>Successful response</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-18">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/sequenceStates</code>
+<span class="op-summary">Create a sequence state</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;sequenceState&quot;,
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SequenceStateCreateRequest">#/components/schemas/SequenceStateCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">201</span>Sequence state created</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-templates">Templates</h4>
+<article class="card" id="op-19">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/templates</code>
+<span class="op-summary">List templates</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">200</span>Successful response</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-20">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/templates</code>
+<span class="op-summary">Create a template</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;template&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;subject&quot;: &quot;string&quot;,
+      &quot;bodyHtml&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-TemplateCreateRequest">#/components/schemas/TemplateCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">201</span>Template created</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-21">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/templates/{id}</code>
+<span class="op-summary">Get a template by ID</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">200</span>Successful response</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-22">
+<div class="card-head">
+<span class="badge m-patch">PATCH</span>
+<code class="op-path">/templates/{id}</code>
+<span class="op-summary">Update a template</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;id&quot;: 1,
+    &quot;attributes&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-TemplateUpdateRequest">#/components/schemas/TemplateUpdateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">200</span>Template updated</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-23">
+<div class="card-head">
+<span class="badge m-delete">DELETE</span>
+<code class="op-path">/templates/{id}</code>
+<span class="op-summary">Delete a template</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>integer</code></td><td>Resource ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">204</span>Template deleted</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-snippets">Snippets</h4>
+<article class="card" id="op-24">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/snippets</code>
+<span class="op-summary">List snippets</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">200</span>Successful response</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-25">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/snippets</code>
+<span class="op-summary">Create a snippet</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;snippet&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;bodyHtml&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SnippetCreateRequest">#/components/schemas/SnippetCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">201</span>Snippet created</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-rulesets">Rulesets</h4>
+<article class="card" id="op-26">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/rulesets</code>
+<span class="op-summary">List rulesets</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">200</span>Successful response</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-27">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/rulesets</code>
+<span class="op-summary">Create a ruleset</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;ruleset&quot;,
+    &quot;attributes&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-RulesetCreateRequest">#/components/schemas/RulesetCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">201</span>Ruleset created</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-sequence-templates">Sequence Templates</h4>
+<article class="card" id="op-28">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/sequenceTemplates</code>
+<span class="op-summary">List sequence templates</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[offset]</code></td><td>query</td><td><code>integer</code></td><td>Page offset for pagination</td></tr>
+<tr><td><code>page[limit]</code></td><td>query</td><td><code>integer</code></td><td>Page limit for pagination</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">200</span>Successful response</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-29">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/sequenceTemplates</code>
+<span class="op-summary">Create a sequence template</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;sequenceTemplate&quot;,
+    &quot;attributes&quot;: {},
+    &quot;relationships&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SequenceTemplateCreateRequest">#/components/schemas/SequenceTemplateCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">201</span>Sequence template created</div>
+<details><summary><span class="status-tag">400</span>Bad request</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Unauthorized</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;detail&quot;: &quot;string&quot;,
+      &quot;status&quot;: 1,
+      &quot;source&quot;: {
+        &quot;pointer&quot;: &quot;string&quot;
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorResponse">#/components/schemas/ErrorResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-json_api">
+<div class="card-head"><code class="op-path">json_api</code><span class="op-summary">Schema: <code>JsonApiResource</code></span></div>
+<div class="card-body">
+</div>
+</article>
+<article class="card" id="res-account">
+<div class="card-head"><code class="op-path">account</code><span class="op-summary">Schema: <code>AccountResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>domain</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>industry</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>numberOfEmployees</code></td><td><code>integer</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>createdAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+<tr><td><code>updatedAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-prospect">
+<div class="card-head"><code class="op-path">prospect</code><span class="op-summary">Schema: <code>ProspectResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>firstName</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>lastName</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>email</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>company</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>createdAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+<tr><td><code>updatedAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-ErrorResponse"><summary><code>ErrorResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;errors&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;title&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;detail&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;status&quot;: {
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;source&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;pointer&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-AccountResponse"><summary><code>AccountResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-account">#/components/schemas/Account</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-AccountListResponse"><summary><code>AccountListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-account">#/components/schemas/Account</a>&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;count&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;next&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;prev&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      }
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-AccountCreateRequest"><summary><code>AccountCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;account&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;domain&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;name&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;,
+        &quot;attributes&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-AccountUpdateRequest"><summary><code>AccountUpdateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;account&quot;
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;domain&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          }
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;,
+        &quot;id&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ProspectResponse"><summary><code>ProspectResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-prospect">#/components/schemas/Prospect</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ProspectListResponse"><summary><code>ProspectListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-prospect">#/components/schemas/Prospect</a>&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;links&quot;: {
+      &quot;type&quot;: &quot;object&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ProspectCreateRequest"><summary><code>ProspectCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;prospect&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;firstName&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;lastName&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;email&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;email&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;,
+        &quot;attributes&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ProspectUpdateRequest"><summary><code>ProspectUpdateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;prospect&quot;
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;,
+        &quot;id&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SequenceCreateRequest"><summary><code>SequenceCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;sequence&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;name&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;,
+        &quot;attributes&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SequenceResponse"><summary><code>SequenceResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;relationships&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      }
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SequenceListResponse"><summary><code>SequenceListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;links&quot;: {
+      &quot;type&quot;: &quot;object&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SequenceStepCreateRequest"><summary><code>SequenceStepCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;sequenceStep&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;relationships&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SequenceStateCreateRequest"><summary><code>SequenceStateCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;sequenceState&quot;
+        },
+        &quot;relationships&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-TemplateCreateRequest"><summary><code>TemplateCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;template&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;subject&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;bodyHtml&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          }
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-TemplateUpdateRequest"><summary><code>TemplateUpdateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;,
+        &quot;id&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SnippetCreateRequest"><summary><code>SnippetCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;snippet&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;bodyHtml&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          }
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-RulesetCreateRequest"><summary><code>RulesetCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;ruleset&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SequenceTemplateCreateRequest"><summary><code>SequenceTemplateCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;sequenceTemplate&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;relationships&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ]
+    }
+  }
+}</pre></details>
+</main>
+</div>
+</body>
+</html>

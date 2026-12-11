@@ -803,11 +803,23 @@
         "properties": {
           "doi": {
             "type": "string",
-            "example": "10.83054/furvfg"
+            "example": "10.15468/dl.qmx9em"
           },
           "identifiers": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "object",
+              "properties": {
+                "identifier": {
+                  "type": "string",
+                  "example": "0014475-261203113834103"
+                },
+                "identifierType": {
+                  "type": "string",
+                  "example": "GBIF"
+                }
+              }
+            }
           },
           "creators": {
             "type": "array",
@@ -816,47 +828,19 @@
               "properties": {
                 "nameType": {
                   "type": "string",
-                  "example": "Personal"
-                },
-                "affiliation": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "givenName": {
-                  "type": "string",
-                  "example": "Tetyana"
-                },
-                "familyName": {
-                  "type": "string",
-                  "example": "Yaroshenko"
+                  "example": "Organizational"
                 },
                 "name": {
                   "type": "string",
-                  "example": "Yaroshenko, Tetyana"
+                  "example": "GBIF.org User"
+                },
+                "affiliation": {
+                  "type": "array",
+                  "items": {}
                 },
                 "nameIdentifiers": {
                   "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "nameIdentifierScheme": {
-                        "type": "string",
-                        "example": "ORCID"
-                      },
-                      "schemeUri": {
-                        "type": "string",
-                        "format": "uri",
-                        "example": "https://orcid.org"
-                      },
-                      "nameIdentifier": {
-                        "type": "string",
-                        "format": "uri",
-                        "example": "https://orcid.org/0000-0002-2985-2333"
-                      }
-                    }
-                  }
+                  "items": {}
                 }
               }
             }
@@ -868,14 +852,14 @@
               "properties": {
                 "title": {
                   "type": "string",
-                  "example": "Конкордансна таблиця відповідностей класифікації наукових галузей"
+                  "example": "Occurrence Download"
                 }
               }
             }
           },
           "publisher": {
             "type": "string",
-            "example": "UaRD"
+            "example": "The Global Biodiversity Information Facility"
           },
           "container": {
             "type": "object",
@@ -893,48 +877,18 @@
               "properties": {
                 "subject": {
                   "type": "string",
-                  "example": "Other"
+                  "example": "GBIF"
+                },
+                "lang": {
+                  "type": "string",
+                  "example": "eng"
                 }
               }
             }
           },
           "contributors": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "nameType": {
-                  "type": "string",
-                  "example": "Personal"
-                },
-                "affiliation": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "givenName": {
-                  "type": "string",
-                  "example": "Tetyana"
-                },
-                "familyName": {
-                  "type": "string",
-                  "example": "Yaroshenko"
-                },
-                "name": {
-                  "type": "string",
-                  "example": "Yaroshenko, Tetyana"
-                },
-                "contributorType": {
-                  "type": "string",
-                  "example": "ContactPerson"
-                },
-                "nameIdentifiers": {
-                  "type": "array",
-                  "items": {}
-                }
-              }
-            }
+            "items": {}
           },
           "dates": {
             "type": "array",
@@ -943,11 +897,11 @@
               "properties": {
                 "date": {
                   "type": "string",
-                  "example": "2026-12-04"
+                  "example": "2026-12-11"
                 },
                 "dateType": {
                   "type": "string",
-                  "example": "Submitted"
+                  "example": "Created"
                 }
               }
             }
@@ -957,7 +911,7 @@
               "string",
               "null"
             ],
-            "example": "und"
+            "example": "en"
           },
           "types": {
             "type": "object",
@@ -986,7 +940,24 @@
           },
           "relatedIdentifiers": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "object",
+              "properties": {
+                "relationType": {
+                  "type": "string",
+                  "example": "HasMetadata"
+                },
+                "relatedIdentifier": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://api.gbif.org/v1/occurrence/download/0014475-261203113834103"
+                },
+                "relatedIdentifierType": {
+                  "type": "string",
+                  "example": "URL"
+                }
+              }
+            }
           },
           "relatedItems": {
             "type": "array",
@@ -1009,16 +980,34 @@
               "string",
               "null"
             ],
-            "example": "1.0"
+            "example": "1"
           },
           "rightsList": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
+                "rightsIdentifierScheme": {
+                  "type": "string",
+                  "example": "SPDX"
+                },
                 "rightsUri": {
                   "type": "string",
-                  "example": "info:eu-repo/semantics/openAccess"
+                  "format": "uri",
+                  "example": "https://creativecommons.org/licenses/by-nc/4.0/legalcode"
+                },
+                "schemeUri": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://spdx.org/licenses/"
+                },
+                "rights": {
+                  "type": "string",
+                  "example": "Creative Commons Attribution Non Commercial 4.0 International"
+                },
+                "rightsIdentifier": {
+                  "type": "string",
+                  "example": "cc-by-nc-4.0"
                 }
               }
             }
@@ -1034,7 +1023,11 @@
                 },
                 "description": {
                   "type": "string",
-                  "example": "конкордансна таблиця відповідностей класифікації наукових галузей та предметн..."
+                  "example": "A dataset containing 0 species occurrences available in GBIF matching the que..."
+                },
+                "lang": {
+                  "type": "string",
+                  "example": "eng"
                 }
               }
             }
@@ -1050,7 +1043,7 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "example": "https://uard.dntb.gov.ua/citation?persistentId=doi:10.83054/FURVFG"
+            "example": "https://www.gbif.org/occurrence/download/0014475-261203113834103"
           },
           "contentUrl": {
             "type": "null"
@@ -1058,7 +1051,7 @@
           "metadataVersion": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 0
           },
           "schemaVersion": {
             "type": "string",
@@ -1067,7 +1060,7 @@
           },
           "source": {
             "type": "string",
-            "example": "mds"
+            "example": "api"
           },
           "isActive": {
             "type": "boolean",
@@ -1123,12 +1116,12 @@
           "created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-04T10:09:40Z"
+            "example": "2026-12-11T09:29:27Z"
           },
           "registered": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:17:35Z"
+            "example": "2026-12-11T09:29:27Z"
           },
           "published": {
             "type": "null"
@@ -1136,7 +1129,7 @@
           "updated": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:17:35Z"
+            "example": "2026-12-11T09:29:27Z"
           }
         }
       },

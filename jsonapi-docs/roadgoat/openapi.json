@@ -1,0 +1,497 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RoadGoat Cities API",
+    "version": "1.0.0",
+    "description": "The RoadGoat Cities API provides access to city and destination content including descriptions, photos, known-for tags, budget information, safety scores, and related destinations. It follows the JSON:API specification and provides rich data about cities worldwide for travel applications.",
+    "contact": {
+      "name": "RoadGoat",
+      "url": "https://www.roadgoat.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.roadgoat.com/api/v2",
+      "description": "RoadGoat API v2 production server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Destinations",
+      "description": "Search and retrieve city/destination information"
+    }
+  ],
+  "paths": {
+    "/destinations": {
+      "get": {
+        "tags": [
+          "Destinations"
+        ],
+        "summary": "Search Destinations",
+        "description": "Search for destinations (cities) by keyword. Returns a list of matching destinations with basic information.",
+        "operationId": "searchDestinations",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search query string (city name, country, etc.).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful search response in JSON:API format.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DestinationsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API credentials.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No destinations found.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/destinations/{id}": {
+      "get": {
+        "tags": [
+          "Destinations"
+        ],
+        "summary": "Get Destination by ID",
+        "description": "Retrieve detailed information about a specific destination by its unique ID. Includes descriptions, photos, known-for tags, budget info, safety scores, and related destinations.",
+        "operationId": "getDestination",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Unique destination identifier.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful destination detail response.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DestinationDetailResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Destination not found.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/destinations/auto_complete": {
+      "get": {
+        "tags": [
+          "Destinations"
+        ],
+        "summary": "Auto-Complete Destinations",
+        "description": "Get auto-complete suggestions for destination names. Useful for type-ahead search interfaces.",
+        "operationId": "autoCompleteDestinations",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Partial search query string for auto-completion.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Auto-complete suggestions.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DestinationsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DestinationsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Destination"
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IncludedResource"
+            }
+          }
+        }
+      },
+      "DestinationDetailResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Destination"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IncludedResource"
+            }
+          }
+        }
+      },
+      "Destination": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique destination identifier."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "destinations"
+            ],
+            "description": "Resource type (always 'destinations')."
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Destination name."
+              },
+              "slug": {
+                "type": "string",
+                "description": "URL-friendly slug."
+              },
+              "short_description": {
+                "type": "string",
+                "description": "Short description of the destination."
+              },
+              "description": {
+                "type": "string",
+                "description": "Full description of the destination."
+              },
+              "long_description": {
+                "type": "string",
+                "description": "Extended description."
+              },
+              "latitude": {
+                "type": "number",
+                "format": "double"
+              },
+              "longitude": {
+                "type": "number",
+                "format": "double"
+              },
+              "population": {
+                "type": "integer",
+                "description": "City population."
+              },
+              "budget": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string"
+                  }
+                },
+                "description": "Budget information."
+              },
+              "safety": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "description": "Safety score."
+              },
+              "known_for": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "description": "Tags describing what the city is known for."
+              },
+              "walk_score": {
+                "type": "integer",
+                "description": "Walk score for the destination."
+              },
+              "bike_score": {
+                "type": "integer",
+                "description": "Bike score for the destination."
+              },
+              "average_rating": {
+                "type": "number",
+                "format": "float",
+                "description": "Average user rating."
+              },
+              "reviews_count": {
+                "type": "integer",
+                "description": "Number of user reviews."
+              },
+              "wikipedia_url": {
+                "type": "string",
+                "description": "URL to the Wikipedia page."
+              },
+              "website": {
+                "type": "string",
+                "description": "Official destination website URL."
+              }
+            }
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "photos": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "nearby_destinations": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "IncludedResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "Resource type (e.g., 'photos', 'destinations')."
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "object",
+                "properties": {
+                  "full": {
+                    "type": "string"
+                  },
+                  "large": {
+                    "type": "string"
+                  },
+                  "medium": {
+                    "type": "string"
+                  },
+                  "small": {
+                    "type": "string"
+                  },
+                  "thumb": {
+                    "type": "string"
+                  }
+                },
+                "description": "Image URLs at various sizes."
+              },
+              "attribution": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "source_url": {
+                    "type": "string"
+                  },
+                  "photographer": {
+                    "type": "string"
+                  },
+                  "license": {
+                    "type": "string"
+                  },
+                  "license_url": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Sideloaded resource (photo, destination, etc.) per JSON:API spec."
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "description": "HTTP status code."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Error title."
+                },
+                "detail": {
+                  "type": "string",
+                  "description": "Detailed error message."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

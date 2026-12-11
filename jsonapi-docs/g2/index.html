@@ -1,0 +1,1887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2 API — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.api-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.compliance-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.c-strict { background: var(--blue); color: #ffffff; }
+.c-quirk { background: var(--yellow); color: var(--ink); }
+.c-partial { background: var(--red); color: #ffffff; }
+.compliance-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.compliance-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.compliance-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+}
+.compliance-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.compliance-notes li { margin-bottom: 3px; }
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>G2 API</h1>
+<div class="meta-line">v1.0.0 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Civic &amp; Transit</div>
+<div class="api-switcher">
+<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Science &amp; Health</div>
+<div class="api-switcher">
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../optimade/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>OPTIMADE Materials</span></span><span class="api-badge">OpenAPI 3.1</span></a>
+<a class="api-link" href="../twinehealth/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Fitbit Plus Health</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../exploratorium/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Exploratorium</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../pubg/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>PUBG Game API</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../roadgoat/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>RoadGoat Cities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Developer Tools &amp; Cloud</div>
+<div class="api-switcher">
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../imgix/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>imgix Media CDN</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../flowroute/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flowroute Telecom</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link is-active" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Finance &amp; Business</div>
+<div class="api-switcher">
+<a class="api-link" href="../gleif/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>GLEIF Legal Entities</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+</details>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-answers">Answers</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-9"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/answers</span></a></li>
+<li><a class="nav-item" href="#op-10"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/answers/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-buyer-intent">Buyer Intent</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-15"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/ahoy/companies/{id}</span></a></li>
+<li><a class="nav-item" href="#op-16"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/ahoy/remote-event-streams</span></a></li>
+<li><a class="nav-item" href="#op-17"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/intent-history</span></a></li>
+<li><a class="nav-item" href="#op-18"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/attribution_tracking/remote-conversions</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-categories">Categories</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-5"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/categories</span></a></li>
+<li><a class="nav-item" href="#op-6"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/categories/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-products">Products</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/products</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/products/{id}</span></a></li>
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/products/{id}/survey-responses</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-questions">Questions</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/questions</span></a></li>
+<li><a class="nav-item" href="#op-8"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/questions/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-reviews">Reviews</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/survey-responses</span></a></li>
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/survey-responses/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-syndication">Syndication</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-19"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/2018-01-01/syndication/products</span></a></li>
+<li><a class="nav-item" href="#op-20"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/2018-01-01/syndication/reviews</span></a></li>
+<li><a class="nav-item" href="#op-21"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/api/2018-01-01/syndication/reviews/{id}/comments</span></a></li>
+<li><a class="nav-item" href="#op-22"><span class="badge badge-sm m-delete">DELETE</span><span class="nav-path">/api/2018-01-01/syndication/reviews/{id}/comments</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-webhooks">Webhooks</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-11"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/resource-subscriptions</span></a></li>
+<li><a class="nav-item" href="#op-12"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/api/v1/resource-subscriptions</span></a></li>
+<li><a class="nav-item" href="#op-13"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/v1/resource-subscriptions/{id}</span></a></li>
+<li><a class="nav-item" href="#op-14"><span class="badge badge-sm m-delete">DELETE</span><span class="nav-path">/api/v1/resource-subscriptions/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-json_api"><code>json_api</code></a></li>
+<li><a class="nav-item" href="#res-products"><code>products</code></a></li>
+<li><a class="nav-item" href="#res-survey-responses"><code>survey-responses</code></a></li>
+<li><a class="nav-item" href="#res-categories"><code>categories</code></a></li>
+<li><a class="nav-item" href="#res-questions"><code>questions</code></a></li>
+<li><a class="nav-item" href="#res-answers"><code>answers</code></a></li>
+<li><a class="nav-item" href="#res-resource-subscriptions"><code>resource-subscriptions</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-PaginationMeta"><code>PaginationMeta</code></a></li>
+<li><a class="nav-item" href="#schema-PaginationLinks"><code>PaginationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ProductListResponse"><code>ProductListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-ProductResponse"><code>ProductResponse</code></a></li>
+<li><a class="nav-item" href="#schema-SurveyResponseListResponse"><code>SurveyResponseListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-SurveyResponseResponse"><code>SurveyResponseResponse</code></a></li>
+<li><a class="nav-item" href="#schema-CategoryListResponse"><code>CategoryListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-CategoryResponse"><code>CategoryResponse</code></a></li>
+<li><a class="nav-item" href="#schema-QuestionListResponse"><code>QuestionListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-QuestionResponse"><code>QuestionResponse</code></a></li>
+<li><a class="nav-item" href="#schema-AnswerListResponse"><code>AnswerListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-AnswerResponse"><code>AnswerResponse</code></a></li>
+<li><a class="nav-item" href="#schema-SubscriptionListResponse"><code>SubscriptionListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-SubscriptionResponse"><code>SubscriptionResponse</code></a></li>
+<li><a class="nav-item" href="#schema-SubscriptionCreateRequest"><code>SubscriptionCreateRequest</code></a></li>
+<li><a class="nav-item" href="#schema-CompanyResponse"><code>CompanyResponse</code></a></li>
+<li><a class="nav-item" href="#schema-EventStreamListResponse"><code>EventStreamListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-IntentHistoryListResponse"><code>IntentHistoryListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-ConversionListResponse"><code>ConversionListResponse</code></a></li>
+<li><a class="nav-item" href="#schema-CommentCreateRequest"><code>CommentCreateRequest</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>G2 API</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v1.0.0</span>
+</div>
+<p>The G2 API provides programmatic access to G2&#39;s software review and research data. It follows the JSON:API specification and includes endpoints for products, reviews, categories, questions, answers, buyer intent data, attribution tracking, and webhook subscriptions.</p>
+<div class="servers">
+<div class="server-chip"><code>https://data.g2.com</code> &mdash; G2 Data API</div>
+</div>
+<div class="compliance-box">
+<div class="compliance-head"><span class="compliance-badge c-strict">Spec Compliance: Strict</span></div>
+<ul class="compliance-notes">
+<li>OpenAPI spec declares <code>application/vnd.api+json</code> and passes checked JSON:API schema rules.</li>
+</ul>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-answers">Answers</h4>
+<article class="card" id="op-9">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/answers</code>
+<span class="op-summary">List answers</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a paginated list of answers.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of answers</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;answers&quot;,
+      &quot;attributes&quot;: {
+        &quot;body&quot;: &quot;string&quot;,
+        &quot;created_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AnswerListResponse">#/components/schemas/AnswerListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-10">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/answers/{id}</code>
+<span class="op-summary">Show answer</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns details of a specific answer.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Answer ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Answer details</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;type&quot;: &quot;answers&quot;,
+    &quot;attributes&quot;: {
+      &quot;body&quot;: &quot;string&quot;,
+      &quot;created_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AnswerResponse">#/components/schemas/AnswerResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Answer not found</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-buyer-intent">Buyer Intent</h4>
+<article class="card" id="op-15">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/ahoy/companies/{id}</code>
+<span class="op-summary">Get company information</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns buyer intent company information.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Company ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Company information</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;attributes&quot;: {}
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CompanyResponse">#/components/schemas/CompanyResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-16">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/ahoy/remote-event-streams</code>
+<span class="op-summary">Get event activity</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns buyer intent event activity stream.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Event activity stream</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {}
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-EventStreamListResponse">#/components/schemas/EventStreamListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-17">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/intent-history</code>
+<span class="op-summary">Get intent history</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns historical buyer intent data.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Historical intent data</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {}
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-IntentHistoryListResponse">#/components/schemas/IntentHistoryListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-18">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/attribution_tracking/remote-conversions</code>
+<span class="op-summary">Get conversion tracking</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns attribution tracking conversion data.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Conversion tracking data</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {}
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ConversionListResponse">#/components/schemas/ConversionListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-categories">Categories</h4>
+<article class="card" id="op-5">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/categories</code>
+<span class="op-summary">List categories</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a paginated list of software categories.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of categories</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;categories&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;string&quot;,
+        &quot;slug&quot;: &quot;string&quot;,
+        &quot;description&quot;: &quot;string&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CategoryListResponse">#/components/schemas/CategoryListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-6">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/categories/{id}</code>
+<span class="op-summary">Show category</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns details of a specific category.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Category ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Category details</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;type&quot;: &quot;categories&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;slug&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CategoryResponse">#/components/schemas/CategoryResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Category not found</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-products">Products</h4>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/products</code>
+<span class="op-summary">List products</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a paginated list of products associated with the authenticated account.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+<tr><td><code>filter[updated_at_gt]</code></td><td>query</td><td><code>string</code></td><td>Filter products updated after this date (RFC3339 format)</td></tr>
+<tr><td><code>filter[updated_at_lt]</code></td><td>query</td><td><code>string</code></td><td>Filter products updated before this date (RFC3339 format)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of products</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;products&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;string&quot;,
+        &quot;slug&quot;: &quot;string&quot;,
+        &quot;domain&quot;: &quot;string&quot;,
+        &quot;description&quot;: &quot;string&quot;,
+        &quot;star_rating&quot;: 1.0,
+        &quot;review_count&quot;: 1,
+        &quot;updated_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProductListResponse">#/components/schemas/ProductListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">401</span>Unauthorized - invalid or missing token</div>
+<div style="padding:6px 0"><span class="status-tag">429</span>Rate limit exceeded</div>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/products/{id}</code>
+<span class="op-summary">Show product</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns details of a specific product.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Product ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Product details</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;type&quot;: &quot;products&quot;,
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;slug&quot;: &quot;string&quot;,
+      &quot;domain&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;string&quot;,
+      &quot;star_rating&quot;: 1.0,
+      &quot;review_count&quot;: 1,
+      &quot;updated_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProductResponse">#/components/schemas/ProductResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Product not found</div>
+</div>
+</article>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/products/{id}/survey-responses</code>
+<span class="op-summary">List product reviews</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a paginated list of reviews for a specific product.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Product ID</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+<tr><td><code>filter[updated_at_gt]</code></td><td>query</td><td><code>string</code></td><td>Filter reviews updated after this date (RFC3339 format)</td></tr>
+<tr><td><code>order</code></td><td>query</td><td><code>string</code></td><td>Sort order for results</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of reviews for the product</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;survey-responses&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;string&quot;,
+        &quot;star_rating&quot;: 1.0,
+        &quot;comment_answers&quot;: {},
+        &quot;submitted_at&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SurveyResponseListResponse">#/components/schemas/SurveyResponseListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-questions">Questions</h4>
+<article class="card" id="op-7">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/questions</code>
+<span class="op-summary">List questions</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a paginated list of questions.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of questions</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;questions&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;string&quot;,
+        &quot;body&quot;: &quot;string&quot;,
+        &quot;created_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-QuestionListResponse">#/components/schemas/QuestionListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-8">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/questions/{id}</code>
+<span class="op-summary">Show question</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns details of a specific question.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Question ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Question details</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;type&quot;: &quot;questions&quot;,
+    &quot;attributes&quot;: {
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;body&quot;: &quot;string&quot;,
+      &quot;created_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-QuestionResponse">#/components/schemas/QuestionResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Question not found</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-reviews">Reviews</h4>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/survey-responses</code>
+<span class="op-summary">List reviews</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a paginated list of all reviews (survey responses).</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+<tr><td><code>filter[updated_at_gt]</code></td><td>query</td><td><code>string</code></td><td>Filter reviews updated after this date</td></tr>
+<tr><td><code>filter[updated_at_lt]</code></td><td>query</td><td><code>string</code></td><td>Filter reviews updated before this date</td></tr>
+<tr><td><code>order</code></td><td>query</td><td><code>string</code></td><td>Sort order for results</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of reviews</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;survey-responses&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;string&quot;,
+        &quot;star_rating&quot;: 1.0,
+        &quot;comment_answers&quot;: {},
+        &quot;submitted_at&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SurveyResponseListResponse">#/components/schemas/SurveyResponseListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/survey-responses/{id}</code>
+<span class="op-summary">Show review</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns details of a specific review (survey response).</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Review ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Review details</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;type&quot;: &quot;survey-responses&quot;,
+    &quot;attributes&quot;: {
+      &quot;title&quot;: &quot;string&quot;,
+      &quot;star_rating&quot;: 1.0,
+      &quot;comment_answers&quot;: {},
+      &quot;submitted_at&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SurveyResponseResponse">#/components/schemas/SurveyResponseResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Review not found</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-syndication">Syndication</h4>
+<article class="card" id="op-19">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/2018-01-01/syndication/products</code>
+<span class="op-summary">List syndicated products</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a list of products available for syndication.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of syndicated products</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;products&quot;,
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;string&quot;,
+        &quot;slug&quot;: &quot;string&quot;,
+        &quot;domain&quot;: &quot;string&quot;,
+        &quot;description&quot;: &quot;string&quot;,
+        &quot;star_rating&quot;: 1.0,
+        &quot;review_count&quot;: 1,
+        &quot;updated_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ProductListResponse">#/components/schemas/ProductListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-20">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/2018-01-01/syndication/reviews</code>
+<span class="op-summary">List syndicated reviews</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a list of syndicated reviews.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of syndicated reviews</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;survey-responses&quot;,
+      &quot;attributes&quot;: {
+        &quot;title&quot;: &quot;string&quot;,
+        &quot;star_rating&quot;: 1.0,
+        &quot;comment_answers&quot;: {},
+        &quot;submitted_at&quot;: &quot;2026-01-15T12:00:00Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-01-15T12:00:00Z&quot;
+      }
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;self&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;first&quot;: &quot;https://example.com/api/items?page[number]=1&amp;page[size]=20&quot;,
+    &quot;next&quot;: &quot;https://example.com/api/items?page[number]=2&amp;page[size]=20&quot;,
+    &quot;last&quot;: &quot;https://example.com/api/items?page[number]=5&amp;page[size]=20&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SurveyResponseListResponse">#/components/schemas/SurveyResponseListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-21">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/api/2018-01-01/syndication/reviews/{id}/comments</code>
+<span class="op-summary">Create review comment</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Add a comment to a syndicated review.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Review ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;comments&quot;,
+    &quot;attributes&quot;: {
+      &quot;body&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CommentCreateRequest">#/components/schemas/CommentCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">201</span>Comment created</div>
+</div>
+</article>
+<article class="card" id="op-22">
+<div class="card-head">
+<span class="badge m-delete">DELETE</span>
+<code class="op-path">/api/2018-01-01/syndication/reviews/{id}/comments</code>
+<span class="op-summary">Delete review comment</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Remove a comment from a syndicated review.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Review ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">204</span>Comment deleted</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-webhooks">Webhooks</h4>
+<article class="card" id="op-11">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/resource-subscriptions</code>
+<span class="op-summary">List subscriptions</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns a list of webhook subscriptions (RESThooks).</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of results per page (default: 10, max: 100)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Page number (default: 1)</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>A list of webhook subscriptions</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;type&quot;: &quot;resource-subscriptions&quot;,
+      &quot;attributes&quot;: {
+        &quot;target_url&quot;: &quot;https://example.com/resource&quot;,
+        &quot;event&quot;: &quot;string&quot;,
+        &quot;active&quot;: true
+      }
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SubscriptionListResponse">#/components/schemas/SubscriptionListResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-12">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/api/v1/resource-subscriptions</code>
+<span class="op-summary">Create subscription</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Subscribe to webhook events (RESThook).</p>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Example &amp; Schema</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;type&quot;: &quot;resource-subscriptions&quot;,
+    &quot;attributes&quot;: {
+      &quot;target_url&quot;: &quot;https://example.com/resource&quot;,
+      &quot;event&quot;: &quot;string&quot;
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SubscriptionCreateRequest">#/components/schemas/SubscriptionCreateRequest</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">201</span>Subscription created</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;type&quot;: &quot;resource-subscriptions&quot;,
+    &quot;attributes&quot;: {
+      &quot;target_url&quot;: &quot;https://example.com/resource&quot;,
+      &quot;event&quot;: &quot;string&quot;,
+      &quot;active&quot;: true
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SubscriptionResponse">#/components/schemas/SubscriptionResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-13">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/v1/resource-subscriptions/{id}</code>
+<span class="op-summary">Show subscription</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns details of a specific webhook subscription.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Subscription ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Subscription details</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;type&quot;: &quot;resource-subscriptions&quot;,
+    &quot;attributes&quot;: {
+      &quot;target_url&quot;: &quot;https://example.com/resource&quot;,
+      &quot;event&quot;: &quot;string&quot;,
+      &quot;active&quot;: true
+    }
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-SubscriptionResponse">#/components/schemas/SubscriptionResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-14">
+<div class="card-head">
+<span class="badge m-delete">DELETE</span>
+<code class="op-path">/api/v1/resource-subscriptions/{id}</code>
+<span class="op-summary">Delete subscription</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Unsubscribe from webhook events.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Subscription ID</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">204</span>Subscription deleted</div>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-json_api">
+<div class="card-head"><code class="op-path">json_api</code><span class="op-summary">Schema: <code>JsonApiResource</code></span></div>
+<div class="card-body">
+</div>
+</article>
+<article class="card" id="res-products">
+<div class="card-head"><code class="op-path">products</code><span class="op-summary">Schema: <code>ProductResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>domain</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>star_rating</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>float</code></span></td></tr>
+<tr><td><code>review_count</code></td><td><code>integer</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>updated_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-survey-responses">
+<div class="card-head"><code class="op-path">survey-responses</code><span class="op-summary">Schema: <code>SurveyResponseResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>star_rating</code></td><td><code>number</code></td><td><span class="meta-note">format: <code>float</code></span></td></tr>
+<tr><td><code>comment_answers</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>submitted_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+<tr><td><code>updated_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-categories">
+<div class="card-head"><code class="op-path">categories</code><span class="op-summary">Schema: <code>CategoryResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td></tr>
+<tr><td><code>slug</code></td><td><code>string</code></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-questions">
+<div class="card-head"><code class="op-path">questions</code><span class="op-summary">Schema: <code>QuestionResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>body</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>created_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-answers">
+<div class="card-head"><code class="op-path">answers</code><span class="op-summary">Schema: <code>AnswerResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>created_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-resource-subscriptions">
+<div class="card-head"><code class="op-path">resource-subscriptions</code><span class="op-summary">Schema: <code>SubscriptionResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>target_url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code></span></td></tr>
+<tr><td><code>event</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>active</code></td><td><code>boolean</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-PaginationMeta"><summary><code>PaginationMeta</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;total_count&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;page_count&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;current_page&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;per_page&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaginationLinks"><summary><code>PaginationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;self&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;next&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;prev&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;first&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;last&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ProductListResponse"><summary><code>ProductListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-products">#/components/schemas/Product</a>&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationMeta">#/components/schemas/PaginationMeta</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ProductResponse"><summary><code>ProductResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-products">#/components/schemas/Product</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SurveyResponseListResponse"><summary><code>SurveyResponseListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-survey-responses">#/components/schemas/SurveyResponse</a>&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationMeta">#/components/schemas/PaginationMeta</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SurveyResponseResponse"><summary><code>SurveyResponseResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-survey-responses">#/components/schemas/SurveyResponse</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CategoryListResponse"><summary><code>CategoryListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-categories">#/components/schemas/Category</a>&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationMeta">#/components/schemas/PaginationMeta</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CategoryResponse"><summary><code>CategoryResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-categories">#/components/schemas/Category</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-QuestionListResponse"><summary><code>QuestionListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-questions">#/components/schemas/Question</a>&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationMeta">#/components/schemas/PaginationMeta</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-QuestionResponse"><summary><code>QuestionResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-questions">#/components/schemas/Question</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-AnswerListResponse"><summary><code>AnswerListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-answers">#/components/schemas/Answer</a>&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationMeta">#/components/schemas/PaginationMeta</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationLinks">#/components/schemas/PaginationLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-AnswerResponse"><summary><code>AnswerResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-answers">#/components/schemas/Answer</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SubscriptionListResponse"><summary><code>SubscriptionListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-resource-subscriptions">#/components/schemas/Subscription</a>&quot;
+      }
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SubscriptionResponse"><summary><code>SubscriptionResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-resource-subscriptions">#/components/schemas/Subscription</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SubscriptionCreateRequest"><summary><code>SubscriptionCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;resource-subscriptions&quot;
+          ]
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;target_url&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;format&quot;: &quot;uri&quot;
+            },
+            &quot;event&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;target_url&quot;,
+            &quot;event&quot;
+          ]
+        }
+      }
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CompanyResponse"><summary><code>CompanyResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      }
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-EventStreamListResponse"><summary><code>EventStreamListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationMeta">#/components/schemas/PaginationMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-IntentHistoryListResponse"><summary><code>IntentHistoryListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationMeta">#/components/schemas/PaginationMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ConversionListResponse"><summary><code>ConversionListResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaginationMeta">#/components/schemas/PaginationMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CommentCreateRequest"><summary><code>CommentCreateRequest</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;comments&quot;
+          ]
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;body&quot;
+          ]
+        }
+      }
+    }
+  }
+}</pre></details>
+</main>
+</div>
+</body>
+</html>
