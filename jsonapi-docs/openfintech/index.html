@@ -1,0 +1,3258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFinTech.io — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.api-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.compliance-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.c-strict { background: var(--blue); color: #ffffff; }
+.c-quirk { background: var(--yellow); color: var(--ink); }
+.c-partial { background: var(--red); color: #ffffff; }
+.compliance-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.compliance-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.compliance-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+}
+.compliance-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.compliance-notes li { margin-bottom: 3px; }
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>OpenFinTech.io</h1>
+<div class="meta-line">v2017-08-24 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Civic &amp; Transit</div>
+<div class="api-switcher">
+<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Developer Tools &amp; Finance</div>
+<div class="api-switcher">
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link is-active" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
+</div>
+</details>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-countries">Countries</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/countries</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/countries/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-currencies">Currencies</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/currencies</span></a></li>
+<li><a class="nav-item" href="#op-5"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/currencies/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-organizations">Organizations</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-12"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/organizations</span></a></li>
+<li><a class="nav-item" href="#op-13"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/organizations/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-exchangers">Exchangers</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-8"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/exchangers</span></a></li>
+<li><a class="nav-item" href="#op-9"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/exchangers/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-banks">Banks</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/banks</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/banks/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-payment-methods">Payment methods</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-14"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/payment-methods</span></a></li>
+<li><a class="nav-item" href="#op-15"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/payment-methods/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-deposit-methods">Deposit methods</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-6"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/deposit-methods</span></a></li>
+<li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/deposit-methods/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-payment-providers">Payment providers</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-16"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/payment-providers</span></a></li>
+<li><a class="nav-item" href="#op-17"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/payment-providers/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-merchant-industries">Merchant industries</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-10"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/merchant-industries</span></a></li>
+<li><a class="nav-item" href="#op-11"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/merchant-industries/{id}</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-bank"><code>bank</code></a></li>
+<li><a class="nav-item" href="#res-country"><code>country</code></a></li>
+<li><a class="nav-item" href="#res-currency"><code>currency</code></a></li>
+<li><a class="nav-item" href="#res-deposit_method"><code>deposit_method</code></a></li>
+<li><a class="nav-item" href="#res-exchanger"><code>exchanger</code></a></li>
+<li><a class="nav-item" href="#res-merchant_industry"><code>merchant_industry</code></a></li>
+<li><a class="nav-item" href="#res-organization"><code>organization</code></a></li>
+<li><a class="nav-item" href="#res-payment_method"><code>payment_method</code></a></li>
+<li><a class="nav-item" href="#res-payment_provider"><code>payment_provider</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-ActiveInCountriesRelationship"><code>ActiveInCountriesRelationship</code></a></li>
+<li><a class="nav-item" href="#schema-BankOrganization"><code>BankOrganization</code></a></li>
+<li><a class="nav-item" href="#schema-BankOrganizationData"><code>BankOrganizationData</code></a></li>
+<li><a class="nav-item" href="#schema-BankOrganizationLinks"><code>BankOrganizationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-BankResponse"><code>BankResponse</code></a></li>
+<li><a class="nav-item" href="#schema-BanksResponse"><code>BanksResponse</code></a></li>
+<li><a class="nav-item" href="#schema-CountriesResponse"><code>CountriesResponse</code></a></li>
+<li><a class="nav-item" href="#schema-CountryResponse"><code>CountryResponse</code></a></li>
+<li><a class="nav-item" href="#schema-CountryTranslations"><code>CountryTranslations</code></a></li>
+<li><a class="nav-item" href="#schema-CountryTranslationsLinks"><code>CountryTranslationsLinks</code></a></li>
+<li><a class="nav-item" href="#schema-CurrenciesResponse"><code>CurrenciesResponse</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyAttributesIcon"><code>CurrencyAttributesIcon</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyCountries"><code>CurrencyCountries</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyCountryLinks"><code>CurrencyCountryLinks</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyIssuer"><code>CurrencyIssuer</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyIssuerLinks"><code>CurrencyIssuerLinks</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyIssuerOrganization"><code>CurrencyIssuerOrganization</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyIssuerOrganizationData"><code>CurrencyIssuerOrganizationData</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyIssuerOrganizationLinks"><code>CurrencyIssuerOrganizationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyIssuertData"><code>CurrencyIssuertData</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyParent"><code>CurrencyParent</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyParentData"><code>CurrencyParentData</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyParentLinks"><code>CurrencyParentLinks</code></a></li>
+<li><a class="nav-item" href="#schema-CurrencyResponse"><code>CurrencyResponse</code></a></li>
+<li><a class="nav-item" href="#schema-DepositMethodProcessorData"><code>DepositMethodProcessorData</code></a></li>
+<li><a class="nav-item" href="#schema-DepositMethodResponse"><code>DepositMethodResponse</code></a></li>
+<li><a class="nav-item" href="#schema-DepositMethodsResponse"><code>DepositMethodsResponse</code></a></li>
+<li><a class="nav-item" href="#schema-ExchangerOrganization"><code>ExchangerOrganization</code></a></li>
+<li><a class="nav-item" href="#schema-ExchangerOrganizationData"><code>ExchangerOrganizationData</code></a></li>
+<li><a class="nav-item" href="#schema-ExchangerOrganizationLinks"><code>ExchangerOrganizationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ExchangerResponse"><code>ExchangerResponse</code></a></li>
+<li><a class="nav-item" href="#schema-ExchangersResponse"><code>ExchangersResponse</code></a></li>
+<li><a class="nav-item" href="#schema-MerchantIndustriesResponse"><code>MerchantIndustriesResponse</code></a></li>
+<li><a class="nav-item" href="#schema-MerchantIndustryResponse"><code>MerchantIndustryResponse</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationActive"><code>OrganizationActive</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationActiveLinks"><code>OrganizationActiveLinks</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationAddress"><code>OrganizationAddress</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationAttributesIcon"><code>OrganizationAttributesIcon</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationAttributesLogo"><code>OrganizationAttributesLogo</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationContacts"><code>OrganizationContacts</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationHq"><code>OrganizationHq</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationHqData"><code>OrganizationHqData</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationHqLinks"><code>OrganizationHqLinks</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationResponse"><code>OrganizationResponse</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationSocial"><code>OrganizationSocial</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationSource"><code>OrganizationSource</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationSourceData"><code>OrganizationSourceData</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationSourceLinks"><code>OrganizationSourceLinks</code></a></li>
+<li><a class="nav-item" href="#schema-OrganizationsResponse"><code>OrganizationsResponse</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentMethodCurrencies"><code>PaymentMethodCurrencies</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentMethodCurrenciesLinks"><code>PaymentMethodCurrenciesLinks</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentMethodProcessor"><code>PaymentMethodProcessor</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentMethodProcessorData"><code>PaymentMethodProcessorData</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentMethodProcessorLinks"><code>PaymentMethodProcessorLinks</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentMethodResponse"><code>PaymentMethodResponse</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentMethodsResponse"><code>PaymentMethodsResponse</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentProviderOrganization"><code>PaymentProviderOrganization</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentProviderOrganizationData"><code>PaymentProviderOrganizationData</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentProviderOrganizationLinks"><code>PaymentProviderOrganizationLinks</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentProviderPaymentMethods"><code>PaymentProviderPaymentMethods</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentProviderPaymentMethodsLinks"><code>PaymentProviderPaymentMethodsLinks</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentProviderResponse"><code>PaymentProviderResponse</code></a></li>
+<li><a class="nav-item" href="#schema-PaymentProvidersResponse"><code>PaymentProvidersResponse</code></a></li>
+<li><a class="nav-item" href="#schema-ResponseLinks"><code>ResponseLinks</code></a></li>
+<li><a class="nav-item" href="#schema-ResponseMeta"><code>ResponseMeta</code></a></li>
+<li><a class="nav-item" href="#schema-SelfLinks"><code>SelfLinks</code></a></li>
+<li><a class="nav-item" href="#schema-SupportedPspsRelationship"><code>SupportedPspsRelationship</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>OpenFinTech.io</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v2017-08-24</span>
+</div>
+<p># Introduction
+[OpenFinTech.io](https://openfintech.io) is an open database that comprises of standardized primary data for FinTech industry.&lt;br&gt;
+It contains such information as geolocation data (countries, cities, regions), organizations, currencies (national, digital, virtual, crypto), banks, digital exchangers, payment providers (PSP), payment methods, etc.&lt;br&gt;
+It is created for communication of cross-integrated micro-services on &quot;one language&quot;. This is achieved through standardization of entity identifiers that are used to exchange information among different services.&lt;br&gt;
+
+### UML
+UML Domain Model diagram you can find [here](https://api.openfintech.io/public_domain_model.png).&lt;br&gt;
+
+### Persistence
+Entities are updated not more than 1 time per day.&lt;br&gt;
+
+### Terms and Conditions
+This *OpenFinTech.io* is made available under the [Open Database License](http://opendatacommons.org/licenses/odbl/1.0/).&lt;br&gt;
+Any rights in individual contents of the database are licensed under the [Database Contents License](http://opendatacommons.org/licenses/dbcl/1.0/).&lt;br&gt;
+
+### Contacts
+For any questions, please email - info@openfintech.io&lt;br&gt;
+Or you can contact us at &lt;a href=&quot;https://gitter.im/paymaxicom/openfintech.io&quot;&gt;Gitter&lt;/a&gt;&lt;br&gt;
+
+Powered by [Paymaxi](https://www.paymaxi.com)
+
+# Get Started
+
+If you use [POSTMAN](https://www.getpostman.com) or similar program which can operate with swagger<code>s files - just [download](https://docs.openfintech.io) our spec and [import it](https://www.getpostman.com/docs/importing_swagger). Also you can try live [API demo](https://api.openfintech.io).
+
+## Overview
+
+The OpenFinTech API is organized around [REST](https://en.wikipedia.org/wiki/Representational_state_transfer). Our API has predictable, resource-oriented URLs, and uses HTTP response codes to indicate API errors.&lt;br&gt;
+API is based on [JSON API](http://jsonapi.org) standard. JSON is returned by all API responses, including errors, although our API libraries convert responses to appropriate language-specific objects.&lt;br&gt;
+JSON API requires use of the JSON API media type (</code>application/vnd.api+json<code>) for exchanging data.&lt;br&gt;
+### Additional Request Headers
+#### ACCEPT HEADER
+Your requests should always include the header:
+</code>`<code>curl
+Accept: application/vnd.api+json
+</code>`<code>
+
+## Authentication
+
+To use OpenFinTech API no needed authorization.
+
+## Versioning
+
+When we make changes to the API, we release new, dated versions. The current version is **2017-08-24**. Read our [API upgrades guide]() to see our API changelog and to learn more about backwards compatibility.
+
+## Pagination
+
+OpenFinTech APIs to retrieve lists of banks, currencies and other resources - paginated to **100** items by default. The pagination information will be included in the list API response under the node name </code>meta<code> - contains information about listed objects [</code>total<code> - contains information about total count of listed objects, </code>pages<code> - count of pages], </code>links<code> - contain links to navigate between pages [</code>first<code> - link to first page, </code>prev<code> - link to previous page, </code>next<code> - link to next page, </code>last<code> - link to last page].&lt;br&gt;
+By default first page will be listed. For navigating through pages, use the page parameter (e.g. </code>page[number]<code>, </code>page[size]<code>).&lt;br&gt;
+The </code>page[size]<code> parameter can be used to set the number of records that you want to receive in the response.&lt;br&gt;
+The </code>page[number]<code> parameter can be used to set needed page number.&lt;br&gt;
+Example of response:
+</code>`<code>json
+{
+  &quot;meta&quot;: {
+    &quot;total&quot;: 419,
+    &quot;pages&quot;: 42
+  },
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;
+  }
+</code>`<code>
+
+### Sorting
+
+OpenFinTech\</code>s API supported query parameter to sort result collection [e.g. <code>?sort=code</code>]. Information about available parameters may be found in the endpoint description. Positive parameter [e.g. <code>?sort=code</code>] points to ascending sorting, negative  [e.g. <code>?sort=-code</code>] - to descending sorting. Also, supported multiple sorting parameters [e.g. <code>?sort=code, -name, id</code>, etc.]
+``<code>curl
+https://api.openfintech.io/v1/countries?sort=name,-area
+</code>`<code>
+
+### Filtering
+
+Filtering provided by unique query key </code>filter[*filtering_condition*]<code>. Information about available parameters may be found in the endpoint description.
+</code>`<code>curl
+https://api.openfintech.io/v1/countries?filter[region]=europe
+</code>`<code>
+
+## Images
+
+OpenFinTech provides two types of images: icons and logos. To get one of those types you should to use next url pattern:
+</code>`<code> curl
+https://api.openfintech.io/v1/{path}/{id}/{icon/logo}
+</code>`<code>
+Also, images can be resized by adding next parameters: </code>h={height}&amp;w={width}<code>. For example, you want to get organization icon with width equals to 20 pixels:
+</code>`<code> curl
+https://api.openfintech.io/v1/organizations/{id}/icon?w=20&amp;h=20
+</code>`<code>
+If argument height or width is missing API returns original image with real sizes.
+
+## Errors
+
+API uses conventional HTTP response codes to indicate the success or failure of an API request. In general, codes in the </code>2xx<code> range indicate success, codes in the </code>4xx<code> range indicate an error that failed given the information provided (e.g., a required parameter was omitted, etc.), and codes in the </code>5xx` range indicate an error with OpenFinTech&#39;s servers (these are rare).
+
+| Code | Description |
+|------|-------------|
+| 200 - OK	| Everything worked as expected. |
+| 400 - Bad Request |	The request was unacceptable, often due to missing a required parameter. |
+| 401 - Unauthorized |	No valid API key provided. |
+| 402 - Request Failed	| The parameters were valid but the request failed. |
+| 404 - Not Found |	The requested resource doesn&#39;t exist. |
+| 409 - Conflict	| The request conflicts with another request (perhaps due to using the same idempotent key). |
+| 429 - Too Many Requests |	Too many requests hit the API too quickly. We recommend an exponential backoff of your requests. |
+| 500, 502, 503, 504 - Server Errors |	Something went wrong on OpenFinTech&#39;s end. (These are rare.) |
+</p>
+<div class="servers">
+<div class="server-chip"><code>https://api.openfintech.io/v1/</code></div>
+</div>
+<div class="compliance-box">
+<div class="compliance-head"><span class="compliance-badge c-partial">Spec Compliance: Partial</span></div>
+<ul class="compliance-notes">
+<li>Shares field names across both <code>attributes</code> and <code>relationships</code> (§7.2.2.2).</li>
+</ul>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-countries">Countries</h4>
+<p class="tag-desc">Information about countries</p>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/countries</code>
+<span class="op-summary">List of countries</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns all available countries.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[region]</code></td><td>query</td><td><code>array</code></td><td>Filtration by region.</td></tr>
+<tr><td><code>filter[sub_region]</code></td><td>query</td><td><code>array</code></td><td>Filtration by sub region.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort params:&lt;br&gt;
+
+| ASC | DESC |
+|-----|------|
+| name | -name |
+| area | -area |
+| population | -population |
+| region | -region |
+| sub_region | -sub_region |</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of countries.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;area&quot;: 603700,
+        &quot;calling_codes&quot;: [
+          380
+        ],
+        &quot;capital&quot;: &quot;Kyiv&quot;,
+        &quot;code_alpha3&quot;: &quot;UKR&quot;,
+        &quot;languages&quot;: [
+          &quot;uk&quot;
+        ],
+        &quot;name&quot;: &quot;Ukraine&quot;,
+        &quot;native_name&quot;: &quot;Ð£ÐºÑ€Ð°Ñ—Ð½Ð°&quot;,
+        &quot;population&quot;: 42836922,
+        &quot;region&quot;: &quot;europe&quot;,
+        &quot;sub_region&quot;: &quot;eastern_europe&quot;,
+        &quot;timezones&quot;: [
+          &quot;UTC+02:00&quot;
+        ],
+        &quot;top_level_domains&quot;: [
+          &quot;.ua&quot;
+        ]
+      },
+      &quot;id&quot;: &quot;UA&quot;,
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;translations&quot;: {
+          &quot;links&quot;: {}
+        }
+      },
+      &quot;type&quot;: &quot;countries&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CountriesResponse">#/components/schemas/CountriesResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/countries/{id}</code>
+<span class="op-summary">Country by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns country with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Country informatiion.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;area&quot;: 603700,
+      &quot;calling_codes&quot;: [
+        380
+      ],
+      &quot;capital&quot;: &quot;Kyiv&quot;,
+      &quot;code_alpha3&quot;: &quot;UKR&quot;,
+      &quot;languages&quot;: [
+        &quot;uk&quot;
+      ],
+      &quot;name&quot;: &quot;Ukraine&quot;,
+      &quot;native_name&quot;: &quot;Ð£ÐºÑ€Ð°Ñ—Ð½Ð°&quot;,
+      &quot;population&quot;: 42836922,
+      &quot;region&quot;: &quot;europe&quot;,
+      &quot;sub_region&quot;: &quot;eastern_europe&quot;,
+      &quot;timezones&quot;: [
+        &quot;UTC+02:00&quot;
+      ],
+      &quot;top_level_domains&quot;: [
+        &quot;.ua&quot;
+      ]
+    },
+    &quot;id&quot;: &quot;UA&quot;,
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;translations&quot;: {
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/countries/UA/translations&quot;
+        }
+      }
+    },
+    &quot;type&quot;: &quot;countries&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CountryResponse">#/components/schemas/CountryResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Country ID is not valid.</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-currencies">Currencies</h4>
+<p class="tag-desc">Information about currencies</p>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/currencies</code>
+<span class="op-summary">List of currencies</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns all available currencies.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[search]</code></td><td>query</td><td><code>string</code></td><td>Full text search with name, code, type, code_iso_alpha3, code_jsons_alpha, code_estandards_alpha, category.</td></tr>
+<tr><td><code>filter[code_iso_alpha3]</code></td><td>query</td><td><code>string</code></td><td>Filtering by ISO code.</td></tr>
+<tr><td><code>filter[code_iso_numeric3]</code></td><td>query</td><td><code>integer</code></td><td>Filtering by ISO number.</td></tr>
+<tr><td><code>filter[code_estandards_alpha]</code></td><td>query</td><td><code>string</code></td><td>Filtering by estandards code.</td></tr>
+<tr><td><code>filter[currency_type]</code></td><td>query</td><td><code>array</code></td><td>Filtration by currency type.</td></tr>
+<tr><td><code>filter[category]</code></td><td>query</td><td><code>array</code></td><td>Filtration by category.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort params:&lt;br&gt;
+
+| ASC | DESC |
+|-----|------|
+| name | -name |
+| type | -type |
+| category | -category |
+| code | -code |
+| code_iso_alpha3 | -code_iso_alpha3 |
+| code_iso_numeric3 | -code_iso_numeric3 |
+| code_estandards_alpha | -code_estandards_alpha |</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of currencies.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;category&quot;: &quot;others&quot;,
+        &quot;code&quot;: &quot;UAH&quot;,
+        &quot;code_estandards_alpha&quot;: &quot;none&quot;,
+        &quot;code_iso_alpha3&quot;: &quot;UAH&quot;,
+        &quot;code_iso_numeric3&quot;: 980,
+        &quot;code_json_alpha&quot;: &quot;none&quot;,
+        &quot;created&quot;: 1486051665,
+        &quot;currency_type&quot;: &quot;national&quot;,
+        &quot;decimal_e&quot;: 2,
+        &quot;icon&quot;: {
+          &quot;16&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_16.png&quot;,
+          &quot;32&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_32.png&quot;,
+          &quot;64&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_64.png&quot;
+        },
+        &quot;issuer&quot;: &quot;string&quot;,
+        &quot;name&quot;: &quot;Hryvnia&quot;,
+        &quot;native_symbol&quot;: &quot;â‚´&quot;,
+        &quot;symbol&quot;: &quot;â‚´&quot;
+      },
+      &quot;id&quot;: &quot;UAH&quot;,
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;countries&quot;: {
+          &quot;links&quot;: {}
+        },
+        &quot;issuer&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        },
+        &quot;issuer_organization&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        },
+        &quot;parent&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        }
+      },
+      &quot;type&quot;: &quot;currencies&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrenciesResponse">#/components/schemas/CurrenciesResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-5">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/currencies/{id}</code>
+<span class="op-summary">Currency by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns currency with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Currency information.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;category&quot;: &quot;others&quot;,
+      &quot;code&quot;: &quot;UAH&quot;,
+      &quot;code_estandards_alpha&quot;: &quot;none&quot;,
+      &quot;code_iso_alpha3&quot;: &quot;UAH&quot;,
+      &quot;code_iso_numeric3&quot;: 980,
+      &quot;code_json_alpha&quot;: &quot;none&quot;,
+      &quot;created&quot;: 1486051665,
+      &quot;currency_type&quot;: &quot;national&quot;,
+      &quot;decimal_e&quot;: 2,
+      &quot;icon&quot;: {
+        &quot;16&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_16.png&quot;,
+        &quot;32&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_32.png&quot;,
+        &quot;64&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_64.png&quot;
+      },
+      &quot;issuer&quot;: &quot;string&quot;,
+      &quot;name&quot;: &quot;Hryvnia&quot;,
+      &quot;native_symbol&quot;: &quot;â‚´&quot;,
+      &quot;symbol&quot;: &quot;â‚´&quot;
+    },
+    &quot;id&quot;: &quot;UAH&quot;,
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;countries&quot;: {
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/currencies/UAH/countries&quot;
+        }
+      },
+      &quot;issuer&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: {},
+          &quot;type&quot;: &quot;issuer&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/currencies/UAH/issuer&quot;
+        }
+      },
+      &quot;issuer_organization&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: {},
+          &quot;type&quot;: &quot;currencies&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/currencies/UAH/issuer_organization&quot;
+        }
+      },
+      &quot;parent&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: &quot;UAH&quot;,
+          &quot;type&quot;: &quot;currencies&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/currencies/UAH/parent&quot;
+        }
+      }
+    },
+    &quot;type&quot;: &quot;currencies&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrencyResponse">#/components/schemas/CurrencyResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Currency ID is not valid.</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-organizations">Organizations</h4>
+<p class="tag-desc">Information about organizations</p>
+<article class="card" id="op-12">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/organizations</code>
+<span class="op-summary">List of organizations</span>
+</div>
+<div class="card-body">
+<p class="card-desc">This endpoint retrievs the list of organizations present in the system. The data displays general, public information, without reference to the type of activity (for example - name, address, contacts, etc.).</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[search]</code></td><td>query</td><td><code>string</code></td><td>Full text search with id, name, code.</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Filtering by name.</td></tr>
+<tr><td><code>filter[code]</code></td><td>query</td><td><code>string</code></td><td>Filtering by code.</td></tr>
+<tr><td><code>filter[status]</code></td><td>query</td><td><code>array</code></td><td>Filtration by status.</td></tr>
+<tr><td><code>filter[industries]</code></td><td>query</td><td><code>string</code></td><td>Filtering by industries.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort params:&lt;br&gt;
+
+| ASC | DESC |
+|-----|------|
+| name | -name |
+| code | -code |
+| status | -status |
+| description | -description |</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of Organizations.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;address&quot;: {
+          &quot;city&quot;: &quot;Kyiv&quot;,
+          &quot;country&quot;: &quot;Ukraine&quot;,
+          &quot;post_code&quot;: 2184,
+          &quot;region&quot;: &quot;Europe&quot;,
+          &quot;street&quot;: &quot;Obolonska nab&quot;
+        },
+        &quot;blog&quot;: &quot;none&quot;,
+        &quot;code&quot;: &quot;interkassa&quot;,
+        &quot;contacts&quot;: {
+          &quot;email&quot;: &quot;support@interkassa.com&quot;,
+          &quot;fax&quot;: 1234,
+          &quot;phone&quot;: 380445859331,
+          &quot;skype&quot;: &quot;skype.ik&quot;
+        },
+        &quot;description&quot;: &quot;Payment acceptance system&quot;,
+        &quot;icon&quot;: {
+          &quot;16&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_16.png&quot;,
+          &quot;32&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_32.png&quot;,
+          &quot;64&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_64.png&quot;
+        },
+        &quot;industries&quot;: [
+          &quot;psp&quot;
+        ],
+        &quot;logo&quot;: {
+          &quot;50&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_50.png&quot;,
+          &quot;100&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_100.png&quot;,
+          &quot;150&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_150.png&quot;
+        },
+        &quot;name&quot;: &quot;Interkassa&quot;,
+        &quot;site&quot;: &quot;https://www.interkassa.com&quot;,
+        &quot;social_profiles&quot;: {
+          &quot;facebook&quot;: &quot;none&quot;,
+          &quot;google_plus&quot;: &quot;none&quot;,
+          &quot;linked_in&quot;: &quot;none&quot;,
+          &quot;twitter&quot;: &quot;none&quot;,
+          &quot;vkontakte&quot;: &quot;none&quot;
+        },
+        &quot;status&quot;: &quot;active&quot;,
+        &quot;wiki&quot;: &quot;https://www.interkassa.com/wiki/&quot;
+      },
+      &quot;id&quot;: &quot;org_RysJXOwKaGT5o1SZ&quot;,
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;active_in_countries&quot;: {
+          &quot;data&quot;: &quot;none&quot;,
+          &quot;links&quot;: {}
+        },
+        &quot;hq_in_country&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        },
+        &quot;source_register_org&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        }
+      },
+      &quot;type&quot;: &quot;organizations&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-OrganizationsResponse">#/components/schemas/OrganizationsResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-13">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/organizations/{id}</code>
+<span class="op-summary">Organization by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns organization with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Organization information.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;address&quot;: {
+        &quot;city&quot;: &quot;Kyiv&quot;,
+        &quot;country&quot;: &quot;Ukraine&quot;,
+        &quot;post_code&quot;: 2184,
+        &quot;region&quot;: &quot;Europe&quot;,
+        &quot;street&quot;: &quot;Obolonska nab&quot;
+      },
+      &quot;blog&quot;: &quot;none&quot;,
+      &quot;code&quot;: &quot;interkassa&quot;,
+      &quot;contacts&quot;: {
+        &quot;email&quot;: &quot;support@interkassa.com&quot;,
+        &quot;fax&quot;: 1234,
+        &quot;phone&quot;: 380445859331,
+        &quot;skype&quot;: &quot;skype.ik&quot;
+      },
+      &quot;description&quot;: &quot;Payment acceptance system&quot;,
+      &quot;icon&quot;: {
+        &quot;16&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_16.png&quot;,
+        &quot;32&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_32.png&quot;,
+        &quot;64&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_64.png&quot;
+      },
+      &quot;industries&quot;: [
+        &quot;psp&quot;
+      ],
+      &quot;logo&quot;: {
+        &quot;50&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_50.png&quot;,
+        &quot;100&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_100.png&quot;,
+        &quot;150&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_150.png&quot;
+      },
+      &quot;name&quot;: &quot;Interkassa&quot;,
+      &quot;site&quot;: &quot;https://www.interkassa.com&quot;,
+      &quot;social_profiles&quot;: {
+        &quot;facebook&quot;: &quot;none&quot;,
+        &quot;google_plus&quot;: &quot;none&quot;,
+        &quot;linked_in&quot;: &quot;none&quot;,
+        &quot;twitter&quot;: &quot;none&quot;,
+        &quot;vkontakte&quot;: &quot;none&quot;
+      },
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;wiki&quot;: &quot;https://www.interkassa.com/wiki/&quot;
+    },
+    &quot;id&quot;: &quot;org_RysJXOwKaGT5o1SZ&quot;,
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;active_in_countries&quot;: {
+        &quot;data&quot;: &quot;none&quot;,
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/organizations/org_lK1mIKXO1kHOrTeJ/active_in_countries&quot;
+        }
+      },
+      &quot;hq_in_country&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: &quot;UA&quot;,
+          &quot;type&quot;: &quot;countries&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/organizations/org_lK1mIKXO1kHOrTeJ/hq_in_country&quot;
+        }
+      },
+      &quot;source_register_org&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: {},
+          &quot;type&quot;: {}
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/organizations/org_lK1mIKXO1kHOrTeJ/source_register_org&quot;
+        }
+      }
+    },
+    &quot;type&quot;: &quot;organizations&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-OrganizationResponse">#/components/schemas/OrganizationResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Organization ID is not valid.</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-exchangers">Exchangers</h4>
+<p class="tag-desc">Information about exchangers</p>
+<article class="card" id="op-8">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/exchangers</code>
+<span class="op-summary">List of exchangers</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns list of exchange markets. Each object contains general information about exchanger such as name and status, also information about rates export and related link to main organization.&lt;br&gt;
+Rates export standards is represented by:
+* [estandards](http://estandards.info)
+* [jsons](http://jsons.info)
+* ratex - our internal standard</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Filtering by name.</td></tr>
+<tr><td><code>filter[status]</code></td><td>query</td><td><code>array</code></td><td>Filtration by status.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort params:&lt;br&gt;
+
+| ASC | DESC |
+|-----|------|
+| name | -name |
+| status | -status |
+| wmid | -wmid |
+| rate_type | -rate_type |
+| rates_export_standard | &lt;nobr&gt;-rates_export_standard&lt;/nobr&gt; |</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of exchangers.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Xchange.cc&quot;,
+        &quot;rates_export_standard&quot;: &quot;estandard&quot;,
+        &quot;rates_export_url&quot;: &quot;https://xchange.cc/valuta.xml&quot;,
+        &quot;status&quot;: &quot;active&quot;,
+        &quot;wmid&quot;: 612345678901
+      },
+      &quot;id&quot;: &quot;exch_1oClKBr43J1xxxAa&quot;,
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;organization&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        }
+      },
+      &quot;type&quot;: &quot;exchangers&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ExchangersResponse">#/components/schemas/ExchangersResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-9">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/exchangers/{id}</code>
+<span class="op-summary">Exchanger by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns exchanger with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Exchanger information.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Xchange.cc&quot;,
+      &quot;rates_export_standard&quot;: &quot;estandard&quot;,
+      &quot;rates_export_url&quot;: &quot;https://xchange.cc/valuta.xml&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;wmid&quot;: 612345678901
+    },
+    &quot;id&quot;: &quot;exch_1oClKBr43J1xxxAa&quot;,
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;organization&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: &quot;org_Dr5Wi728plQ0RPA5&quot;,
+          &quot;type&quot;: &quot;organizations&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/exchangers/exch_1oClKBr43J1xxxAa/organization&quot;
+        }
+      }
+    },
+    &quot;type&quot;: &quot;exchangers&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ExchangerResponse">#/components/schemas/ExchangerResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Exchanger ID is not valid.</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-banks">Banks</h4>
+<p class="tag-desc">Information about banks</p>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/banks</code>
+<span class="op-summary">List of banks</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns list of banks. Each object contains general information about bank such as name and status, also information about bank details and related link to main organization.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[sort_code]</code></td><td>query</td><td><code>string</code></td><td>Filtering by banks code.</td></tr>
+<tr><td><code>filter[code]</code></td><td>query</td><td><code>string</code></td><td>Filtering by code.</td></tr>
+<tr><td><code>filter[status]</code></td><td>query</td><td><code>array</code></td><td>Filtration by status.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort params:&lt;br&gt;
+
+| ASC | DESC |
+|-----|------|
+| name | -name |
+| code | -code |
+| status | -status |
+| sort_code | -sort_code |</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of banks.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;account_number&quot;: &quot;string&quot;,
+        &quot;bank_code&quot;: &quot;string&quot;,
+        &quot;bic&quot;: &quot;string&quot;,
+        &quot;code&quot;: &quot;pat_kb_privatbank&quot;,
+        &quot;iban&quot;: &quot;string&quot;,
+        &quot;name&quot;: &quot;Test&quot;,
+        &quot;sort_code&quot;: 305299,
+        &quot;status&quot;: &quot;active&quot;,
+        &quot;vatin&quot;: &quot;string&quot;
+      },
+      &quot;id&quot;: &quot;bnk_ROO9xUfcBUwOIsqI&quot;,
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;organization&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        }
+      },
+      &quot;type&quot;: &quot;banks&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-BanksResponse">#/components/schemas/BanksResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/banks/{id}</code>
+<span class="op-summary">Bank by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns bank with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Bank information.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;account_number&quot;: &quot;string&quot;,
+      &quot;bank_code&quot;: &quot;string&quot;,
+      &quot;bic&quot;: &quot;string&quot;,
+      &quot;code&quot;: &quot;pat_kb_privatbank&quot;,
+      &quot;iban&quot;: &quot;string&quot;,
+      &quot;name&quot;: &quot;Test&quot;,
+      &quot;sort_code&quot;: 305299,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;vatin&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: &quot;bnk_ROO9xUfcBUwOIsqI&quot;,
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;organization&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: &quot;org_qXJX8D9I5VCQjCOH&quot;,
+          &quot;type&quot;: &quot;organizations&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/banks/bnk_ROO9xUfcBUwOIsqI/organization&quot;
+        }
+      }
+    },
+    &quot;type&quot;: &quot;banks&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-BankResponse">#/components/schemas/BankResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Bank ID is not valid.</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-payment-methods">Payment methods</h4>
+<p class="tag-desc">Information about payment methods</p>
+<article class="card" id="op-14">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/payment-methods</code>
+<span class="op-summary">List of payment methods</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns list of payment methods. Each object contains information about payment method such as name and category, also related link to payment method issuer (which processing it).</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[search]</code></td><td>query</td><td><code>string</code></td><td>Full text search with id, name, code, category.</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Filtering by name.</td></tr>
+<tr><td><code>filter[code]</code></td><td>query</td><td><code>string</code></td><td>Filtering by code.</td></tr>
+<tr><td><code>filter[processor_name]</code></td><td>query</td><td><code>string</code></td><td>Filtering by processor_name.</td></tr>
+<tr><td><code>filter[category]</code></td><td>query</td><td><code>array</code></td><td>Filtering by category.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort params:&lt;br&gt;
+
+| ASC | DESC |
+|-----|------|
+| name | -name |
+| code | -code |
+| processor_name | -processor_name |
+| category | -category |</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of payment methods.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;category&quot;: &quot;wallet&quot;,
+        &quot;code&quot;: &quot;justpayewallet&quot;,
+        &quot;name&quot;: &quot;TOT Just Pay&quot;,
+        &quot;processor_name&quot;: &quot;TOT Just Pay&quot;
+      },
+      &quot;id&quot;: &quot;paym_8NBX4V5fAEmqr3PO&quot;,
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;currencies&quot;: {
+          &quot;data&quot;: [
+            {}
+          ],
+          &quot;links&quot;: {}
+        },
+        &quot;payment-processor&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        }
+      },
+      &quot;type&quot;: &quot;payment-methods&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentMethodsResponse">#/components/schemas/PaymentMethodsResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-15">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/payment-methods/{id}</code>
+<span class="op-summary">Payment method by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns payment method with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Payment method information.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;category&quot;: &quot;wallet&quot;,
+      &quot;code&quot;: &quot;justpayewallet&quot;,
+      &quot;name&quot;: &quot;TOT Just Pay&quot;,
+      &quot;processor_name&quot;: &quot;TOT Just Pay&quot;
+    },
+    &quot;id&quot;: &quot;paym_8NBX4V5fAEmqr3PO&quot;,
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;currencies&quot;: {
+        &quot;data&quot;: [
+          &quot;string&quot;
+        ],
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/payment-methods/pm_QcW80uZ5XefiQYwp/payment-processor&quot;
+        }
+      },
+      &quot;payment-processor&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: &quot;ppr_zkqg6xJKCIoWjBB9&quot;,
+          &quot;type&quot;: &quot;payment-method-issuer&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/payment-methods/paym_8NBX4V5fAEmqr3PO/payment-processor&quot;
+        }
+      }
+    },
+    &quot;type&quot;: &quot;payment-methods&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentMethodResponse">#/components/schemas/PaymentMethodResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Payment method ID is not valid.</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-deposit-methods">Deposit methods</h4>
+<p class="tag-desc">Information about deposit methods</p>
+<article class="card" id="op-6">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/deposit-methods</code>
+<span class="op-summary">List of deposit methods</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns list of deposit methods. Each object contains information about deposit method such as name and category, also related link to deposit method issuer (which processing it).</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[search]</code></td><td>query</td><td><code>string</code></td><td>Full text search with id, name, code, category.</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Filtering by name.</td></tr>
+<tr><td><code>filter[code]</code></td><td>query</td><td><code>string</code></td><td>Filtering by code.</td></tr>
+<tr><td><code>filter[processor_name]</code></td><td>query</td><td><code>string</code></td><td>Filtering by processor_name.</td></tr>
+<tr><td><code>filter[category]</code></td><td>query</td><td><code>array</code></td><td>Filtering by category.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort params:&lt;br&gt;
+
+| ASC | DESC |
+|-----|------|
+| name | -name |
+| code | -code |
+| processor_name | -processor_name |
+| category | -category |</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of deposit methods.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;category&quot;: &quot;wallet&quot;,
+        &quot;code&quot;: &quot;justpayewallet&quot;,
+        &quot;name&quot;: &quot;TOT Just Pay&quot;,
+        &quot;processor_name&quot;: &quot;TOT Just Pay&quot;
+      },
+      &quot;id&quot;: &quot;paym_8NBX4V5fAEmqr3PO&quot;,
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;actiove_in_countries&quot;: {
+          &quot;data&quot;: [
+            {}
+          ],
+          &quot;links&quot;: {
+            &quot;related&quot;: &quot;/v1/deposit-methods/dm_fyBYShF7DuOXzeiR/active_in_countries&quot;
+          }
+        },
+        &quot;currencies&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        },
+        &quot;payment_processor&quot;: {
+          &quot;data&quot;: [
+            {}
+          ],
+          &quot;links&quot;: {
+            &quot;related&quot;: &quot;/v1/payment-methods/pm_QcW80uZ5XefiQYwp/payment-processor&quot;
+          }
+        },
+        &quot;supported_psps&quot;: {
+          &quot;data&quot;: [
+            {}
+          ],
+          &quot;links&quot;: {
+            &quot;related&quot;: &quot;/v1/deposit-methods/dm_fyBYShF7DuOXzeiR/supported_psps&quot;
+          }
+        }
+      },
+      &quot;type&quot;: &quot;deposit-methods&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-DepositMethodsResponse">#/components/schemas/DepositMethodsResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-7">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/deposit-methods/{id}</code>
+<span class="op-summary">Deposit method by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns deposit method with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Deposit method information.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;category&quot;: &quot;wallet&quot;,
+      &quot;code&quot;: &quot;justpayewallet&quot;,
+      &quot;name&quot;: &quot;TOT Just Pay&quot;,
+      &quot;processor_name&quot;: &quot;TOT Just Pay&quot;
+    },
+    &quot;id&quot;: &quot;paym_8NBX4V5fAEmqr3PO&quot;,
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;actiove_in_countries&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;id&quot;: &quot;UA&quot;,
+            &quot;type&quot;: &quot;countries&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/deposit-methods/dm_fyBYShF7DuOXzeiR/active_in_countries&quot;
+        }
+      },
+      &quot;currencies&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: &quot;UAH&quot;,
+          &quot;type&quot;: &quot;currencies&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/currencies/UAH/parent&quot;
+        }
+      },
+      &quot;payment_processor&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;id&quot;: &quot;ppr_zkqg6xJKCIoWjBB9&quot;,
+            &quot;type&quot;: &quot;organizations&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/payment-methods/pm_QcW80uZ5XefiQYwp/payment-processor&quot;
+        }
+      },
+      &quot;supported_psps&quot;: {
+        &quot;data&quot;: [
+          {
+            &quot;id&quot;: &quot;psp_xhaKgsBvEUZzWGIP&quot;,
+            &quot;type&quot;: &quot;payment-providers&quot;
+          }
+        ],
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/deposit-methods/dm_fyBYShF7DuOXzeiR/supported_psps&quot;
+        }
+      }
+    },
+    &quot;type&quot;: &quot;deposit-methods&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-DepositMethodResponse">#/components/schemas/DepositMethodResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>deposit method ID is not valid.</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-payment-providers">Payment providers</h4>
+<p class="tag-desc">Information about payment providers</p>
+<article class="card" id="op-16">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/payment-providers</code>
+<span class="op-summary">List of payment providers</span>
+</div>
+<div class="card-body">
+<p class="card-desc">A payment service provider (PSP) offers shops online services for accepting electronic payments by a variety of payment methods.&lt;br&gt; Endpoint returns list of PSPs. Each object contains: name, type, supported features and sales channels, also related link to available payment methods and main organization.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[search]</code></td><td>query</td><td><code>string</code></td><td>Full text search with id, code, name.</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Filtering by name.</td></tr>
+<tr><td><code>filter[code]</code></td><td>query</td><td><code>string</code></td><td>Filtering by code.</td></tr>
+<tr><td><code>filter[types]</code></td><td>query</td><td><code>array</code></td><td>Filtering by types.</td></tr>
+<tr><td><code>filter[sales_channels]</code></td><td>query</td><td><code>array</code></td><td>Filtering by sales channels.</td></tr>
+<tr><td><code>filter[features]</code></td><td>query</td><td><code>array</code></td><td>Filtering by features.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort params:&lt;br&gt;
+
+| ASC | DESC |
+|-----|------|
+| name | -name |
+| code | -code |</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of Payment providers.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;code&quot;: &quot;Interkassa&quot;,
+        &quot;features&quot;: &quot;[ \&quot;multi_currency\&quot; ]&quot;,
+        &quot;name&quot;: &quot;interkassa&quot;,
+        &quot;sales_channels&quot;: &quot;[ \&quot;e_commerce\&quot; ]&quot;,
+        &quot;types&quot;: &quot;[\n  \&quot;aggregator\&quot;\n]&quot;
+      },
+      &quot;id&quot;: &quot;psp_f9VUSVUhsl7Rm0JD&quot;,
+      &quot;links&quot;: {
+        &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+      },
+      &quot;relationships&quot;: {
+        &quot;organization&quot;: {
+          &quot;data&quot;: {},
+          &quot;links&quot;: {}
+        },
+        &quot;payment-methods&quot;: {
+          &quot;data&quot;: [],
+          &quot;links&quot;: {}
+        }
+      },
+      &quot;type&quot;: &quot;payment-providers&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentProvidersResponse">#/components/schemas/PaymentProvidersResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-17">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/payment-providers/{id}</code>
+<span class="op-summary">Payment provider by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns payment provider with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Payment provider.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;code&quot;: &quot;Interkassa&quot;,
+      &quot;features&quot;: &quot;[ \&quot;multi_currency\&quot; ]&quot;,
+      &quot;name&quot;: &quot;interkassa&quot;,
+      &quot;sales_channels&quot;: &quot;[ \&quot;e_commerce\&quot; ]&quot;,
+      &quot;types&quot;: &quot;[\n  \&quot;aggregator\&quot;\n]&quot;
+    },
+    &quot;id&quot;: &quot;psp_f9VUSVUhsl7Rm0JD&quot;,
+    &quot;links&quot;: {
+      &quot;self&quot;: &quot;/v1/{path}/{id}&quot;
+    },
+    &quot;relationships&quot;: {
+      &quot;organization&quot;: {
+        &quot;data&quot;: {
+          &quot;id&quot;: &quot;org_lK1mIKXO1kHOrTeJ&quot;,
+          &quot;type&quot;: &quot;organizations&quot;
+        },
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/payment-providers/psp_f9VUSVUhsl7Rm0JD/organization&quot;
+        }
+      },
+      &quot;payment-methods&quot;: {
+        &quot;data&quot;: [],
+        &quot;links&quot;: {
+          &quot;related&quot;: &quot;/v1/payment-providers/psp_f9VUSVUhsl7Rm0JD/payment-methods&quot;
+        }
+      }
+    },
+    &quot;type&quot;: &quot;payment-providers&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentProviderResponse">#/components/schemas/PaymentProviderResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Payment provider ID is not valid.</div>
+</div>
+</article>
+<h4 class="tag-heading" id="tag-merchant-industries">Merchant industries</h4>
+<p class="tag-desc">Information about merchant industries</p>
+<article class="card" id="op-10">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/merchant-industries</code>
+<span class="op-summary">List of merchant industries</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns all available merchant fields of activity.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>Current page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Page size.&lt;br&gt;*Default value: 100*</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Filtering by name.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>List of Merchant industries.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;name&quot;: &quot;Airlines&quot;
+      },
+      &quot;id&quot;: &quot;merchind_Cukwq7LEFXiaRpkZ&quot;,
+      &quot;type&quot;: &quot;merchant-industries&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;,
+    &quot;last&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;,
+    &quot;next&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;,
+    &quot;prev&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-MerchantIndustriesResponse">#/components/schemas/MerchantIndustriesResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-11">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/merchant-industries/{id}</code>
+<span class="op-summary">Merchant industry by ID</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Returns merchant industry with specific ID.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Unique ID.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Merchant industry.</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;name&quot;: &quot;Airlines&quot;
+    },
+    &quot;id&quot;: &quot;merchind_Cukwq7LEFXiaRpkZ&quot;,
+    &quot;type&quot;: &quot;merchant-industries&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-MerchantIndustryResponse">#/components/schemas/MerchantIndustryResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<div style="padding:6px 0"><span class="status-tag">404</span>Merchant industry ID is not valid.</div>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-bank">
+<div class="card-head"><code class="op-path">bank</code><span class="op-summary">Schema: <code>BankResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>account_number</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>bank_code</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>bic</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>code</code></td><td><code>string</code></td><td>Bank`s code<br><span class="meta-note">example: <code>pat_kb_privatbank</code></span></td></tr>
+<tr><td><code>iban</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Bank`s name<br><span class="meta-note">example: <code>Test</code></span></td></tr>
+<tr><td><code>sort_code</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>305299</code></span></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td>Status [active, liquidated, problem, deleted]<br><span class="meta-note">example: <code>active</code></span></td></tr>
+<tr><td><code>vatin</code></td><td><code>string</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>organization</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-country">
+<div class="card-head"><code class="op-path">country</code><span class="op-summary">Schema: <code>CountryResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>area</code></td><td><code>string</code></td><td>Countryâ€™s area (sq km)<br><span class="meta-note">example: <code>603700</code></span></td></tr>
+<tr><td><code>calling_codes</code></td><td><code>array</code></td><td>Array of country`s phone codes<br><span class="meta-note">example: <code>[JSON::Any(380)]</code></span></td></tr>
+<tr><td><code>capital</code></td><td><code>string</code></td><td>Countryâ€™s capital<br><span class="meta-note">example: <code>Kyiv</code></span></td></tr>
+<tr><td><code>code_alpha3</code></td><td><code>string</code></td><td>Country`s ISO alpha3 code<br><span class="meta-note">example: <code>UKR</code></span></td></tr>
+<tr><td><code>languages</code></td><td><code>array</code></td><td>Array of country`s languages<br><span class="meta-note">example: <code>[JSON::Any(&quot;uk&quot;)]</code></span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Country`s name<br><span class="meta-note">example: <code>Ukraine</code></span></td></tr>
+<tr><td><code>native_name</code></td><td><code>string</code></td><td>Country`s nativ name<br><span class="meta-note">example: <code>Ð£ÐºÑ€Ð°Ñ—Ð½Ð°</code></span></td></tr>
+<tr><td><code>population</code></td><td><code>string</code></td><td>Countryâ€™s population<br><span class="meta-note">example: <code>42836922</code></span></td></tr>
+<tr><td><code>region</code></td><td><code>string</code></td><td>Countryâ€™s region:&lt;br&gt;
+
+  * Africa
+  * Americas
+  * Asia
+  * Europe
+  * Oceania
+  * Polar<br><span class="meta-note">example: <code>europe</code></span></td></tr>
+<tr><td><code>sub_region</code></td><td><code>string</code></td><td>Countryâ€™s sub region:&lt;br&gt;
+
+  * Northern Africa
+  * Southern Africa
+  * Western Africa
+  * Eastern Africa
+  * Middle Africa
+  * Northern America
+  * South America
+  * Central America
+  * Caribbean
+  * Southern Asia
+  * Western Asia
+  * Eastern Asia
+  * South-Eastern Asia
+  * Central Asia
+  * Northern Europe
+  * Southern Europe
+  * Western Europe
+  * Eastern Europe
+  * Polynesia
+  * Australia and New Zealand
+  * Micronesia
+  * Melanesia<br><span class="meta-note">example: <code>eastern_europe</code></span></td></tr>
+<tr><td><code>timezones</code></td><td><code>array</code></td><td>Array of country`s timezones (UTC)<br><span class="meta-note">example: <code>[JSON::Any(&quot;UTC+02:00&quot;)]</code></span></td></tr>
+<tr><td><code>top_level_domains</code></td><td><code>array</code></td><td>Array of country`s domains<br><span class="meta-note">example: <code>[JSON::Any(&quot;.ua&quot;)]</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>translations</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-currency">
+<div class="card-head"><code class="op-path">currency</code><span class="op-summary">Schema: <code>CurrencyResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>category</code></td><td><code>string</code></td><td>Currency category<br><span class="meta-note">example: <code>others</code></span></td></tr>
+<tr><td><code>code</code></td><td><code>string</code></td><td>Currency system code<br><span class="meta-note">example: <code>UAH</code></span></td></tr>
+<tr><td><code>code_estandards_alpha</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>none</code></span></td></tr>
+<tr><td><code>code_iso_alpha3</code></td><td><code>string</code></td><td>Currency ISO code<br><span class="meta-note">example: <code>UAH</code></span></td></tr>
+<tr><td><code>code_iso_numeric3</code></td><td><code>integer</code></td><td>Currency ISO numeric code<br><span class="meta-note">example: <code>980</code></span></td></tr>
+<tr><td><code>code_json_alpha</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>none</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td>Created date in system (in Unixtime)<br><span class="meta-note">example: <code>1486051665</code></span></td></tr>
+<tr><td><code>currency_type</code></td><td><code>string</code></td><td>Type of currencies [national, digital, virtual, metal, energy]<br><span class="meta-note">example: <code>national</code></span></td></tr>
+<tr><td><code>decimal_e</code></td><td><code>string</code></td><td>Number of digits after the decimal separator<br><span class="meta-note">example: <code>2</code></span></td></tr>
+<tr><td><code>icon</code></td><td><code>CurrencyAttributesIcon</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>issuer</code></td><td><code>string</code></td><td>Currency`s issuer</td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Currency description<br><span class="meta-note">example: <code>Hryvnia</code></span></td></tr>
+<tr><td><code>native_symbol</code></td><td><code>string</code></td><td>Currencyâ€™s symbol. In general, only for nationals currencies<br><span class="meta-note">example: <code>â‚´</code></span></td></tr>
+<tr><td><code>symbol</code></td><td><code>string</code></td><td>Currencyâ€™s symbol. In general, only for nationals currencies<br><span class="meta-note">example: <code>â‚´</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>countries</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>issuer</code></td><td>to-one</td><td><code>any</code></td><td>Currency Issuer. &#39;Only for virtual currency&#39;<br><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>issuer_organization</code></td><td>to-one</td><td><code>any</code></td><td>Issuer.<br><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>parent</code></td><td>to-one</td><td><code>any</code></td><td>Parent currency. &#39;Only for virtual currency&#39;<br><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-deposit_method">
+<div class="card-head"><code class="op-path">deposit_method</code><span class="op-summary">Schema: <code>DepositMethodResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>category</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>wallet</code></span></td></tr>
+<tr><td><code>code</code></td><td><code>string</code></td><td>Deposit-method`s code<br><span class="meta-note">example: <code>justpayewallet</code></span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Deposit-method`s name<br><span class="meta-note">example: <code>TOT Just Pay</code></span></td></tr>
+<tr><td><code>processor_name</code></td><td><code>string</code></td><td>Deposit-method`s processor<br><span class="meta-note">example: <code>TOT Just Pay</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>actiove_in_countries</code></td><td>to-many</td><td><code>any</code></td><td>Active in countries<br><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>currencies</code></td><td>to-one</td><td><code>any</code></td><td>Parent currency. &#39;Only for virtual currency&#39;<br><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>payment_processor</code></td><td>to-many</td><td><code>any</code></td><td>Processor`s Data.<br><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>supported_psps</code></td><td>to-many</td><td><code>any</code></td><td>Supported psps<br><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-exchanger">
+<div class="card-head"><code class="op-path">exchanger</code><span class="op-summary">Schema: <code>ExchangerResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Exchanger`s name<br><span class="meta-note">example: <code>Xchange.cc</code></span></td></tr>
+<tr><td><code>rates_export_standard</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>estandard</code></span></td></tr>
+<tr><td><code>rates_export_url</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>https://xchange.cc/valuta.xml</code></span></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td>Exchanger`s status [active, blocked, deleted]<br><span class="meta-note">example: <code>active</code></span></td></tr>
+<tr><td><code>wmid</code></td><td><code>integer</code></td><td>Exchanger`s WebMoney ID<br><span class="meta-note">example: <code>612345678901</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>organization</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-merchant_industry">
+<div class="card-head"><code class="op-path">merchant_industry</code><span class="op-summary">Schema: <code>MerchantIndustryResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Merchant-industry`s name<br><span class="meta-note">example: <code>Airlines</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-organization">
+<div class="card-head"><code class="op-path">organization</code><span class="op-summary">Schema: <code>OrganizationResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>address</code></td><td><code>OrganizationAddress</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>blog</code></td><td><code>string</code></td><td>Organization`s blog<br><span class="meta-note">example: <code>none</code></span></td></tr>
+<tr><td><code>code</code></td><td><code>string</code></td><td>Organization`s code<br><span class="meta-note">example: <code>interkassa</code></span></td></tr>
+<tr><td><code>contacts</code></td><td><code>OrganizationContacts</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td>Description<br><span class="meta-note">example: <code>Payment acceptance system</code></span></td></tr>
+<tr><td><code>icon</code></td><td><code>OrganizationAttributesIcon</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>industries</code></td><td><code>array</code></td><td>Industries<br><span class="meta-note">example: <code>[JSON::Any(&quot;psp&quot;)]</code></span></td></tr>
+<tr><td><code>logo</code></td><td><code>OrganizationAttributesLogo</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Organization`s name<br><span class="meta-note">example: <code>Interkassa</code></span></td></tr>
+<tr><td><code>site</code></td><td><code>string</code></td><td>Organization`s site<br><span class="meta-note">example: <code>https://www.interkassa.com</code></span></td></tr>
+<tr><td><code>social_profiles</code></td><td><code>OrganizationSocial</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>status</code></td><td><code>string</code></td><td>Organization`s status [active, liquidated, deleted]<br><span class="meta-note">example: <code>active</code></span></td></tr>
+<tr><td><code>wiki</code></td><td><code>string</code></td><td>Organization`s wiki<br><span class="meta-note">example: <code>https://www.interkassa.com/wiki/</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>active_in_countries</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>hq_in_country</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>source_register_org</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-payment_method">
+<div class="card-head"><code class="op-path">payment_method</code><span class="op-summary">Schema: <code>PaymentMethodResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>category</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>wallet</code></span></td></tr>
+<tr><td><code>code</code></td><td><code>string</code></td><td>Payment-method`s code<br><span class="meta-note">example: <code>justpayewallet</code></span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Payment-method`s name<br><span class="meta-note">example: <code>TOT Just Pay</code></span></td></tr>
+<tr><td><code>processor_name</code></td><td><code>string</code></td><td>Payment-method`s processor<br><span class="meta-note">example: <code>TOT Just Pay</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>currencies</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>payment-processor</code></td><td>to-one</td><td><code>any</code></td><td>Payment-method issuer.<br><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-payment_provider">
+<div class="card-head"><code class="op-path">payment_provider</code><span class="op-summary">Schema: <code>PaymentProviderResource</code></span></div>
+<div class="card-body">
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>code</code></td><td><code>string</code></td><td>Payment-provider`s code<br><span class="meta-note">example: <code>Interkassa</code></span></td></tr>
+<tr><td><code>features</code></td><td><code>array</code></td><td><span class="meta-note">example: <code>[ &quot;multi_currency&quot; ]</code></span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Payment-provider`s name<br><span class="meta-note">example: <code>interkassa</code></span></td></tr>
+<tr><td><code>sales_channels</code></td><td><code>array</code></td><td><span class="meta-note">example: <code>[ &quot;e_commerce&quot; ]</code></span></td></tr>
+<tr><td><code>types</code></td><td><code>array</code></td><td><span class="meta-note">example: <code>[
+  &quot;aggregator&quot;
+]</code></span></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>organization</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>payment-methods</code></td><td>to-many</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-ActiveInCountriesRelationship"><summary><code>ActiveInCountriesRelationship</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;example&quot;: &quot;UA&quot;
+          },
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;example&quot;: &quot;countries&quot;
+          }
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;related&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;/v1/deposit-methods/dm_fyBYShF7DuOXzeiR/active_in_countries&quot;
+        }
+      }
+    }
+  },
+  &quot;description&quot;: &quot;Active in countries&quot;
+}</pre></details>
+<details class="schema-card" id="schema-BankOrganization"><summary><code>BankOrganization</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-BankOrganizationData">#/components/schemas/BankOrganizationData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-BankOrganizationLinks">#/components/schemas/BankOrganizationLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-BankOrganizationData"><summary><code>BankOrganizationData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Organization`s ID&quot;,
+      &quot;example&quot;: &quot;org_qXJX8D9I5VCQjCOH&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;organizations&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-BankOrganizationLinks"><summary><code>BankOrganizationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/banks/bnk_ROO9xUfcBUwOIsqI/organization&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-BankResponse"><summary><code>BankResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-bank">#/components/schemas/Bank</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-BanksResponse"><summary><code>BanksResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-bank">#/components/schemas/Bank</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CountriesResponse"><summary><code>CountriesResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-country">#/components/schemas/Country</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CountryResponse"><summary><code>CountryResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-country">#/components/schemas/Country</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CountryTranslations"><summary><code>CountryTranslations</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CountryTranslationsLinks">#/components/schemas/CountryTranslationsLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CountryTranslationsLinks"><summary><code>CountryTranslationsLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/countries/UA/translations&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrenciesResponse"><summary><code>CurrenciesResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-currency">#/components/schemas/Currency</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyAttributesIcon"><summary><code>CurrencyAttributesIcon</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;16&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;16x16 icon&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_16.png&quot;
+    },
+    &quot;32&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;32x32 icon&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_32.png&quot;
+    },
+    &quot;64&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;64x64 icon&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/currencies/UAH/icon_64.png&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Links to currency icons&quot;
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyCountries"><summary><code>CurrencyCountries</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrencyCountryLinks">#/components/schemas/CurrencyCountryLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyCountryLinks"><summary><code>CurrencyCountryLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/currencies/UAH/countries&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyIssuer"><summary><code>CurrencyIssuer</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrencyIssuertData">#/components/schemas/CurrencyIssuertData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrencyIssuerLinks">#/components/schemas/CurrencyIssuerLinks</a>&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Currency Issuer. &#39;Only for virtual currency&#39;&quot;
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyIssuerLinks"><summary><code>CurrencyIssuerLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/currencies/UAH/issuer&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyIssuerOrganization"><summary><code>CurrencyIssuerOrganization</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrencyIssuerOrganizationData">#/components/schemas/CurrencyIssuerOrganizationData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrencyIssuerOrganizationLinks">#/components/schemas/CurrencyIssuerOrganizationLinks</a>&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Issuer.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyIssuerOrganizationData"><summary><code>CurrencyIssuerOrganizationData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Issuer organization ID&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;currencies&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyIssuerOrganizationLinks"><summary><code>CurrencyIssuerOrganizationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/currencies/UAH/issuer_organization&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyIssuertData"><summary><code>CurrencyIssuertData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Issuer ID&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;issuer&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyParent"><summary><code>CurrencyParent</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrencyParentData">#/components/schemas/CurrencyParentData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-CurrencyParentLinks">#/components/schemas/CurrencyParentLinks</a>&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Parent currency. &#39;Only for virtual currency&#39;&quot;
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyParentData"><summary><code>CurrencyParentData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Parent currency ID&quot;,
+      &quot;example&quot;: &quot;UAH&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;currencies&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyParentLinks"><summary><code>CurrencyParentLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/currencies/UAH/parent&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-CurrencyResponse"><summary><code>CurrencyResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-currency">#/components/schemas/Currency</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-DepositMethodProcessorData"><summary><code>DepositMethodProcessorData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;description&quot;: &quot;Processor`s id.&quot;,
+            &quot;example&quot;: &quot;ppr_zkqg6xJKCIoWjBB9&quot;
+          },
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;description&quot;: &quot;Processor`s type.&quot;,
+            &quot;example&quot;: &quot;organizations&quot;
+          }
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;related&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;/v1/payment-methods/pm_QcW80uZ5XefiQYwp/payment-processor&quot;
+        }
+      }
+    }
+  },
+  &quot;description&quot;: &quot;Processor`s Data.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-DepositMethodResponse"><summary><code>DepositMethodResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-deposit_method">#/components/schemas/DepositMethod</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-DepositMethodsResponse"><summary><code>DepositMethodsResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-deposit_method">#/components/schemas/DepositMethod</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ExchangerOrganization"><summary><code>ExchangerOrganization</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ExchangerOrganizationData">#/components/schemas/ExchangerOrganizationData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ExchangerOrganizationLinks">#/components/schemas/ExchangerOrganizationLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ExchangerOrganizationData"><summary><code>ExchangerOrganizationData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Organization ID&quot;,
+      &quot;example&quot;: &quot;org_Dr5Wi728plQ0RPA5&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;organizations&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ExchangerOrganizationLinks"><summary><code>ExchangerOrganizationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/exchangers/exch_1oClKBr43J1xxxAa/organization&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ExchangerResponse"><summary><code>ExchangerResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-exchanger">#/components/schemas/Exchanger</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ExchangersResponse"><summary><code>ExchangersResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-exchanger">#/components/schemas/Exchanger</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-MerchantIndustriesResponse"><summary><code>MerchantIndustriesResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-merchant_industry">#/components/schemas/MerchantIndustry</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-MerchantIndustryResponse"><summary><code>MerchantIndustryResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-merchant_industry">#/components/schemas/MerchantIndustry</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationActive"><summary><code>OrganizationActive</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;example&quot;: &quot;none&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-OrganizationActiveLinks">#/components/schemas/OrganizationActiveLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationActiveLinks"><summary><code>OrganizationActiveLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/organizations/org_lK1mIKXO1kHOrTeJ/active_in_countries&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationAddress"><summary><code>OrganizationAddress</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;city&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;Kyiv&quot;
+    },
+    &quot;country&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;Ukraine&quot;
+    },
+    &quot;post_code&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;example&quot;: 2184
+    },
+    &quot;region&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Countryâ€™s region:&lt;br&gt;\n\n  * Africa\n  * Americas\n  * Asia\n  * Europe\n  * Oceania\n  * Polar&quot;,
+      &quot;example&quot;: &quot;Europe&quot;
+    },
+    &quot;street&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;Obolonska nab&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Organization`s address&quot;
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationAttributesIcon"><summary><code>OrganizationAttributesIcon</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;16&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;16x16 icon&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_16.png&quot;
+    },
+    &quot;32&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;32x32 icon&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_32.png&quot;
+    },
+    &quot;64&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;64x64 icon&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/icon_64.png&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Links to organization icons&quot;
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationAttributesLogo"><summary><code>OrganizationAttributesLogo</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;50&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;50x50 logo&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_50.png&quot;
+    },
+    &quot;100&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;100x100 logo&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_100.png&quot;
+    },
+    &quot;150&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;150x150 logo&quot;,
+      &quot;example&quot;: &quot;https://i.openfintech.io/organizations/Interkassa/logo_150.png&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Links to organization logos&quot;
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationContacts"><summary><code>OrganizationContacts</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;email&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;support@interkassa.com&quot;
+    },
+    &quot;fax&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: 1234
+    },
+    &quot;phone&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: 380445859331
+    },
+    &quot;skype&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;skype.ik&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Organization`s contacts&quot;
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationHq"><summary><code>OrganizationHq</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-OrganizationHqData">#/components/schemas/OrganizationHqData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-OrganizationHqLinks">#/components/schemas/OrganizationHqLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationHqData"><summary><code>OrganizationHqData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;HQ location&quot;,
+      &quot;example&quot;: &quot;UA&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;countries&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationHqLinks"><summary><code>OrganizationHqLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/organizations/org_lK1mIKXO1kHOrTeJ/hq_in_country&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationResponse"><summary><code>OrganizationResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-organization">#/components/schemas/Organization</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationSocial"><summary><code>OrganizationSocial</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;facebook&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;none&quot;
+    },
+    &quot;google_plus&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;none&quot;
+    },
+    &quot;linked_in&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;none&quot;
+    },
+    &quot;twitter&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;none&quot;
+    },
+    &quot;vkontakte&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;none&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Social profiles&quot;
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationSource"><summary><code>OrganizationSource</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-OrganizationSourceData">#/components/schemas/OrganizationSourceData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-OrganizationSourceLinks">#/components/schemas/OrganizationSourceLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationSourceData"><summary><code>OrganizationSourceData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationSourceLinks"><summary><code>OrganizationSourceLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/organizations/org_lK1mIKXO1kHOrTeJ/source_register_org&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-OrganizationsResponse"><summary><code>OrganizationsResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-organization">#/components/schemas/Organization</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentMethodCurrencies"><summary><code>PaymentMethodCurrencies</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentMethodCurrenciesLinks">#/components/schemas/PaymentMethodCurrenciesLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentMethodCurrenciesLinks"><summary><code>PaymentMethodCurrenciesLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/payment-methods/pm_QcW80uZ5XefiQYwp/payment-processor&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentMethodProcessor"><summary><code>PaymentMethodProcessor</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentMethodProcessorData">#/components/schemas/PaymentMethodProcessorData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentMethodProcessorLinks">#/components/schemas/PaymentMethodProcessorLinks</a>&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Payment-method issuer.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-PaymentMethodProcessorData"><summary><code>PaymentMethodProcessorData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Processor`s id.&quot;,
+      &quot;example&quot;: &quot;ppr_zkqg6xJKCIoWjBB9&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Processor`s type.&quot;,
+      &quot;example&quot;: &quot;payment-method-issuer&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Processor`s Data.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-PaymentMethodProcessorLinks"><summary><code>PaymentMethodProcessorLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/payment-methods/paym_8NBX4V5fAEmqr3PO/payment-processor&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentMethodResponse"><summary><code>PaymentMethodResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-payment_method">#/components/schemas/PaymentMethod</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentMethodsResponse"><summary><code>PaymentMethodsResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-payment_method">#/components/schemas/PaymentMethod</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentProviderOrganization"><summary><code>PaymentProviderOrganization</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentProviderOrganizationData">#/components/schemas/PaymentProviderOrganizationData</a>&quot;
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentProviderOrganizationLinks">#/components/schemas/PaymentProviderOrganizationLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentProviderOrganizationData"><summary><code>PaymentProviderOrganizationData</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Organization`s ID&quot;,
+      &quot;example&quot;: &quot;org_lK1mIKXO1kHOrTeJ&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;organizations&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentProviderOrganizationLinks"><summary><code>PaymentProviderOrganizationLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/payment-providers/psp_f9VUSVUhsl7Rm0JD/organization&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentProviderPaymentMethods"><summary><code>PaymentProviderPaymentMethods</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;example&quot;: []
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PaymentProviderPaymentMethodsLinks">#/components/schemas/PaymentProviderPaymentMethodsLinks</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentProviderPaymentMethodsLinks"><summary><code>PaymentProviderPaymentMethodsLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;related&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/payment-providers/psp_f9VUSVUhsl7Rm0JD/payment-methods&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentProviderResponse"><summary><code>PaymentProviderResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-payment_provider">#/components/schemas/PaymentProvider</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-PaymentProvidersResponse"><summary><code>PaymentProvidersResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-payment_provider">#/components/schemas/PaymentProvider</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseLinks">#/components/schemas/ResponseLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ResponseMeta">#/components/schemas/ResponseMeta</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ResponseLinks"><summary><code>ResponseLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;first&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;first page of query&quot;,
+      &quot;example&quot;: &quot;/v1/{path}?page[number]=1&amp;page[size]=10&quot;
+    },
+    &quot;last&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;last page of query&quot;,
+      &quot;example&quot;: &quot;/v1/{path}?page[number]=42&amp;page[size]=10&quot;
+    },
+    &quot;next&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;next page in query&quot;,
+      &quot;example&quot;: &quot;/v1/{path}?page[number]=41&amp;page[size]=10&quot;
+    },
+    &quot;prev&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;previous page in query&quot;,
+      &quot;example&quot;: &quot;/v1/{path}?page[number]=39&amp;page[size]=10&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;first&quot;,
+    &quot;last&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ResponseMeta"><summary><code>ResponseMeta</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;pages&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;description&quot;: &quot;total pages&quot;,
+      &quot;example&quot;: 42
+    },
+    &quot;total&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;description&quot;: &quot;total objects in query&quot;,
+      &quot;example&quot;: 419
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SelfLinks"><summary><code>SelfLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;self&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;/v1/{path}/{id}&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-SupportedPspsRelationship"><summary><code>SupportedPspsRelationship</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;example&quot;: &quot;psp_xhaKgsBvEUZzWGIP&quot;
+          },
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;example&quot;: &quot;payment-providers&quot;
+          }
+        }
+      }
+    },
+    &quot;links&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;related&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;example&quot;: &quot;/v1/deposit-methods/dm_fyBYShF7DuOXzeiR/supported_psps&quot;
+        }
+      }
+    }
+  },
+  &quot;description&quot;: &quot;Supported psps&quot;
+}</pre></details>
+</main>
+</div>
+</body>
+</html>

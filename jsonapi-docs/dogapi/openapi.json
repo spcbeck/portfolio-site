@@ -1152,7 +1152,7 @@
         "properties": {
           "body": {
             "type": "string",
-            "example": "Dogs have no sense of time."
+            "example": "A person standing still 300 yards away is almost invisible to a dog. But a do..."
           }
         }
       },

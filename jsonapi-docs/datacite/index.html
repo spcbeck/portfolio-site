@@ -427,6 +427,8 @@ pre {
 <div class="api-switcher">
 <a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 </div>
 <div class="api-category-label">Science &amp; Research</div>
 <div class="api-switcher">
@@ -438,6 +440,7 @@ pre {
 <div class="api-switcher">
 <a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
 </div>
 <div class="api-category-label">Developer Tools &amp; Finance</div>
@@ -445,6 +448,7 @@ pre {
 <a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
 <a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
 </div>
 </details>
@@ -545,12 +549,9 @@ pre {
       &quot;type&quot;: &quot;dois&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;doi&quot;: &quot;10.5281/zenodo.25084006&quot;,
+        &quot;doi&quot;: &quot;10.83054/furvfg&quot;,
         &quot;identifiers&quot;: [
-          {
-            &quot;identifier&quot;: &quot;oai:zenodo.org:25084006&quot;,
-            &quot;identifierType&quot;: &quot;oai&quot;
-          }
+          &quot;value&quot;
         ],
         &quot;creators&quot;: [
           {
@@ -558,77 +559,82 @@ pre {
             &quot;affiliation&quot;: [
               &quot;string&quot;
             ],
-            &quot;givenName&quot;: &quot;Yusuke&quot;,
-            &quot;familyName&quot;: &quot;Kato&quot;,
-            &quot;name&quot;: &quot;Kato, Yusuke&quot;,
+            &quot;givenName&quot;: &quot;Tetyana&quot;,
+            &quot;familyName&quot;: &quot;Yaroshenko&quot;,
+            &quot;name&quot;: &quot;Yaroshenko, Tetyana&quot;,
             &quot;nameIdentifiers&quot;: [
               {
                 &quot;nameIdentifierScheme&quot;: &quot;ORCID&quot;,
-                &quot;nameIdentifier&quot;: &quot;0000-0003-2442-0125&quot;
+                &quot;schemeUri&quot;: &quot;https://orcid.org&quot;,
+                &quot;nameIdentifier&quot;: &quot;https://orcid.org/0000-0002-2985-2333&quot;
               }
             ]
           }
         ],
         &quot;titles&quot;: [
           {
-            &quot;title&quot;: &quot;First-principles derivation of the fine-structure constant&quot;
+            &quot;title&quot;: &quot;Конкордансна таблиця відповідностей класифікації наукових галузей&quot;
           }
         ],
-        &quot;publisher&quot;: &quot;Zenodo&quot;,
+        &quot;publisher&quot;: &quot;UaRD&quot;,
         &quot;container&quot;: {},
         &quot;publicationYear&quot;: 2026,
         &quot;subjects&quot;: [
-          &quot;value&quot;
+          {
+            &quot;subject&quot;: &quot;Other&quot;
+          }
         ],
         &quot;contributors&quot;: [
-          &quot;value&quot;
+          {
+            &quot;nameType&quot;: &quot;Personal&quot;,
+            &quot;affiliation&quot;: [
+              &quot;string&quot;
+            ],
+            &quot;givenName&quot;: &quot;Tetyana&quot;,
+            &quot;familyName&quot;: &quot;Yaroshenko&quot;,
+            &quot;name&quot;: &quot;Yaroshenko, Tetyana&quot;,
+            &quot;contributorType&quot;: &quot;ContactPerson&quot;,
+            &quot;nameIdentifiers&quot;: [
+              &quot;value&quot;
+            ]
+          }
         ],
         &quot;dates&quot;: [
           {
-            &quot;date&quot;: &quot;2026-12-11&quot;,
-            &quot;dateType&quot;: &quot;Issued&quot;
+            &quot;date&quot;: &quot;2026-12-04&quot;,
+            &quot;dateType&quot;: &quot;Submitted&quot;
           }
         ],
-        &quot;language&quot;: &quot;en&quot;,
+        &quot;language&quot;: &quot;und&quot;,
         &quot;types&quot;: {
-          &quot;schemaOrg&quot;: &quot;ScholarlyArticle&quot;,
-          &quot;resourceTypeGeneral&quot;: &quot;Text&quot;,
-          &quot;citeproc&quot;: &quot;article-journal&quot;,
-          &quot;bibtex&quot;: &quot;article&quot;,
-          &quot;ris&quot;: &quot;RPRT&quot;,
-          &quot;resourceType&quot;: &quot;Presentation&quot;
+          &quot;schemaOrg&quot;: &quot;Dataset&quot;,
+          &quot;resourceTypeGeneral&quot;: &quot;Dataset&quot;,
+          &quot;citeproc&quot;: &quot;dataset&quot;,
+          &quot;bibtex&quot;: &quot;misc&quot;,
+          &quot;ris&quot;: &quot;DATA&quot;
         },
         &quot;relatedIdentifiers&quot;: [
-          {
-            &quot;relationType&quot;: &quot;IsDescribedBy&quot;,
-            &quot;resourceTypeGeneral&quot;: &quot;Preprint&quot;,
-            &quot;relatedIdentifier&quot;: &quot;10.5281/zenodo.22805497&quot;,
-            &quot;relatedIdentifierType&quot;: &quot;DOI&quot;
-          }
+          &quot;value&quot;
         ],
         &quot;relatedItems&quot;: [
           &quot;value&quot;
         ],
         &quot;sizes&quot;: [
-          &quot;value&quot;
+          &quot;string&quot;
         ],
         &quot;formats&quot;: [
-          &quot;value&quot;
+          &quot;string&quot;
         ],
-        &quot;version&quot;: null,
+        &quot;version&quot;: &quot;1.0&quot;,
         &quot;rightsList&quot;: [
           {
-            &quot;rightsIdentifierScheme&quot;: &quot;SPDX&quot;,
-            &quot;rightsUri&quot;: &quot;https://creativecommons.org/licenses/by/4.0/legalcode&quot;,
-            &quot;schemeUri&quot;: &quot;https://spdx.org/licenses/&quot;,
-            &quot;rights&quot;: &quot;Creative Commons Attribution 4.0 International&quot;,
-            &quot;rightsIdentifier&quot;: &quot;cc-by-4.0&quot;
+            &quot;rightsUri&quot;: &quot;info:eu-repo/semantics/openAccess&quot;
           }
         ],
         &quot;descriptions&quot;: [
           {
             &quot;descriptionType&quot;: &quot;Abstract&quot;,
-            &quot;description&quot;: &quot;Using intergeometric theory, I will derive the fine-structure constant from f...&quot;
+            &quot;description&quot;: &quot;конкордансна таблиця відповідностей класифікації наукових галузей та предметн...&quot;
           }
         ],
         &quot;geoLocations&quot;: [
@@ -637,11 +643,11 @@ pre {
         &quot;fundingReferences&quot;: [
           &quot;value&quot;
         ],
-        &quot;url&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25084006&quot;,
+        &quot;url&quot;: &quot;https://uard.dntb.gov.ua/citation?persistentId=doi:10.83054/FURVFG&quot;,
         &quot;contentUrl&quot;: null,
-        &quot;metadataVersion&quot;: 0,
+        &quot;metadataVersion&quot;: 1,
         &quot;schemaVersion&quot;: &quot;http://datacite.org/schema/kernel-4&quot;,
-        &quot;source&quot;: &quot;api&quot;,
+        &quot;source&quot;: &quot;mds&quot;,
         &quot;isActive&quot;: true,
         &quot;state&quot;: &quot;findable&quot;,
         &quot;reason&quot;: null,
@@ -652,11 +658,11 @@ pre {
         &quot;partCount&quot;: 0,
         &quot;partOfCount&quot;: 0,
         &quot;versionCount&quot;: 0,
-        &quot;versionOfCount&quot;: 1,
-        &quot;created&quot;: &quot;2026-12-11T09:08:28Z&quot;,
-        &quot;registered&quot;: &quot;2026-12-11T09:08:29Z&quot;,
+        &quot;versionOfCount&quot;: 0,
+        &quot;created&quot;: &quot;2026-12-04T10:09:40Z&quot;,
+        &quot;registered&quot;: &quot;2026-12-11T09:17:35Z&quot;,
         &quot;published&quot;: null,
-        &quot;updated&quot;: &quot;2026-12-11T09:08:29Z&quot;
+        &quot;updated&quot;: &quot;2026-12-11T09:17:35Z&quot;
       },
       &quot;relationships&quot;: {
         &quot;client&quot;: {
@@ -751,12 +757,9 @@ pre {
     &quot;type&quot;: &quot;dois&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;doi&quot;: &quot;10.5281/zenodo.25084006&quot;,
+      &quot;doi&quot;: &quot;10.83054/furvfg&quot;,
       &quot;identifiers&quot;: [
-        {
-          &quot;identifier&quot;: &quot;oai:zenodo.org:25084006&quot;,
-          &quot;identifierType&quot;: &quot;oai&quot;
-        }
+        &quot;value&quot;
       ],
       &quot;creators&quot;: [
         {
@@ -764,77 +767,82 @@ pre {
           &quot;affiliation&quot;: [
             &quot;string&quot;
           ],
-          &quot;givenName&quot;: &quot;Yusuke&quot;,
-          &quot;familyName&quot;: &quot;Kato&quot;,
-          &quot;name&quot;: &quot;Kato, Yusuke&quot;,
+          &quot;givenName&quot;: &quot;Tetyana&quot;,
+          &quot;familyName&quot;: &quot;Yaroshenko&quot;,
+          &quot;name&quot;: &quot;Yaroshenko, Tetyana&quot;,
           &quot;nameIdentifiers&quot;: [
             {
               &quot;nameIdentifierScheme&quot;: &quot;ORCID&quot;,
-              &quot;nameIdentifier&quot;: &quot;0000-0003-2442-0125&quot;
+              &quot;schemeUri&quot;: &quot;https://orcid.org&quot;,
+              &quot;nameIdentifier&quot;: &quot;https://orcid.org/0000-0002-2985-2333&quot;
             }
           ]
         }
       ],
       &quot;titles&quot;: [
         {
-          &quot;title&quot;: &quot;First-principles derivation of the fine-structure constant&quot;
+          &quot;title&quot;: &quot;Конкордансна таблиця відповідностей класифікації наукових галузей&quot;
         }
       ],
-      &quot;publisher&quot;: &quot;Zenodo&quot;,
+      &quot;publisher&quot;: &quot;UaRD&quot;,
       &quot;container&quot;: {},
       &quot;publicationYear&quot;: 2026,
       &quot;subjects&quot;: [
-        &quot;value&quot;
+        {
+          &quot;subject&quot;: &quot;Other&quot;
+        }
       ],
       &quot;contributors&quot;: [
-        &quot;value&quot;
+        {
+          &quot;nameType&quot;: &quot;Personal&quot;,
+          &quot;affiliation&quot;: [
+            &quot;string&quot;
+          ],
+          &quot;givenName&quot;: &quot;Tetyana&quot;,
+          &quot;familyName&quot;: &quot;Yaroshenko&quot;,
+          &quot;name&quot;: &quot;Yaroshenko, Tetyana&quot;,
+          &quot;contributorType&quot;: &quot;ContactPerson&quot;,
+          &quot;nameIdentifiers&quot;: [
+            &quot;value&quot;
+          ]
+        }
       ],
       &quot;dates&quot;: [
         {
-          &quot;date&quot;: &quot;2026-12-11&quot;,
-          &quot;dateType&quot;: &quot;Issued&quot;
+          &quot;date&quot;: &quot;2026-12-04&quot;,
+          &quot;dateType&quot;: &quot;Submitted&quot;
         }
       ],
-      &quot;language&quot;: &quot;en&quot;,
+      &quot;language&quot;: &quot;und&quot;,
       &quot;types&quot;: {
-        &quot;schemaOrg&quot;: &quot;ScholarlyArticle&quot;,
-        &quot;resourceTypeGeneral&quot;: &quot;Text&quot;,
-        &quot;citeproc&quot;: &quot;article-journal&quot;,
-        &quot;bibtex&quot;: &quot;article&quot;,
-        &quot;ris&quot;: &quot;RPRT&quot;,
-        &quot;resourceType&quot;: &quot;Presentation&quot;
+        &quot;schemaOrg&quot;: &quot;Dataset&quot;,
+        &quot;resourceTypeGeneral&quot;: &quot;Dataset&quot;,
+        &quot;citeproc&quot;: &quot;dataset&quot;,
+        &quot;bibtex&quot;: &quot;misc&quot;,
+        &quot;ris&quot;: &quot;DATA&quot;
       },
       &quot;relatedIdentifiers&quot;: [
-        {
-          &quot;relationType&quot;: &quot;IsDescribedBy&quot;,
-          &quot;resourceTypeGeneral&quot;: &quot;Preprint&quot;,
-          &quot;relatedIdentifier&quot;: &quot;10.5281/zenodo.22805497&quot;,
-          &quot;relatedIdentifierType&quot;: &quot;DOI&quot;
-        }
+        &quot;value&quot;
       ],
       &quot;relatedItems&quot;: [
         &quot;value&quot;
       ],
       &quot;sizes&quot;: [
-        &quot;value&quot;
+        &quot;string&quot;
       ],
       &quot;formats&quot;: [
-        &quot;value&quot;
+        &quot;string&quot;
       ],
-      &quot;version&quot;: null,
+      &quot;version&quot;: &quot;1.0&quot;,
       &quot;rightsList&quot;: [
         {
-          &quot;rightsIdentifierScheme&quot;: &quot;SPDX&quot;,
-          &quot;rightsUri&quot;: &quot;https://creativecommons.org/licenses/by/4.0/legalcode&quot;,
-          &quot;schemeUri&quot;: &quot;https://spdx.org/licenses/&quot;,
-          &quot;rights&quot;: &quot;Creative Commons Attribution 4.0 International&quot;,
-          &quot;rightsIdentifier&quot;: &quot;cc-by-4.0&quot;
+          &quot;rightsUri&quot;: &quot;info:eu-repo/semantics/openAccess&quot;
         }
       ],
       &quot;descriptions&quot;: [
         {
           &quot;descriptionType&quot;: &quot;Abstract&quot;,
-          &quot;description&quot;: &quot;Using intergeometric theory, I will derive the fine-structure constant from f...&quot;
+          &quot;description&quot;: &quot;конкордансна таблиця відповідностей класифікації наукових галузей та предметн...&quot;
         }
       ],
       &quot;geoLocations&quot;: [
@@ -843,11 +851,11 @@ pre {
       &quot;fundingReferences&quot;: [
         &quot;value&quot;
       ],
-      &quot;url&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25084006&quot;,
+      &quot;url&quot;: &quot;https://uard.dntb.gov.ua/citation?persistentId=doi:10.83054/FURVFG&quot;,
       &quot;contentUrl&quot;: null,
-      &quot;metadataVersion&quot;: 0,
+      &quot;metadataVersion&quot;: 1,
       &quot;schemaVersion&quot;: &quot;http://datacite.org/schema/kernel-4&quot;,
-      &quot;source&quot;: &quot;api&quot;,
+      &quot;source&quot;: &quot;mds&quot;,
       &quot;isActive&quot;: true,
       &quot;state&quot;: &quot;findable&quot;,
       &quot;reason&quot;: null,
@@ -858,11 +866,11 @@ pre {
       &quot;partCount&quot;: 0,
       &quot;partOfCount&quot;: 0,
       &quot;versionCount&quot;: 0,
-      &quot;versionOfCount&quot;: 1,
-      &quot;created&quot;: &quot;2026-12-11T09:08:28Z&quot;,
-      &quot;registered&quot;: &quot;2026-12-11T09:08:29Z&quot;,
+      &quot;versionOfCount&quot;: 0,
+      &quot;created&quot;: &quot;2026-12-04T10:09:40Z&quot;,
+      &quot;registered&quot;: &quot;2026-12-11T09:17:35Z&quot;,
       &quot;published&quot;: null,
-      &quot;updated&quot;: &quot;2026-12-11T09:08:29Z&quot;
+      &quot;updated&quot;: &quot;2026-12-11T09:17:35Z&quot;
     },
     &quot;relationships&quot;: {
       &quot;client&quot;: {
@@ -1692,32 +1700,32 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>doi</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.5281/zenodo.25084006</code></span></td></tr>
+<tr><td><code>doi</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.83054/furvfg</code></span></td></tr>
 <tr><td><code>identifiers</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>creators</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>titles</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>publisher</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Zenodo</code></span></td></tr>
+<tr><td><code>publisher</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>UaRD</code></span></td></tr>
 <tr><td><code>container</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>publicationYear</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2026</code></span></td></tr>
 <tr><td><code>subjects</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>contributors</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>dates</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>language</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
+<tr><td><code>language</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>und</code></span></td></tr>
 <tr><td><code>types</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>relatedIdentifiers</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>relatedItems</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>sizes</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>formats</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>version</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>version</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>1.0</code></span></td></tr>
 <tr><td><code>rightsList</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>descriptions</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>geoLocations</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>fundingReferences</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://zenodo.org/doi/10.5281/zenodo.25084006</code></span></td></tr>
+<tr><td><code>url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://uard.dntb.gov.ua/citation?persistentId=doi:10.83054/FURVFG</code></span></td></tr>
 <tr><td><code>contentUrl</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>metadataVersion</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>metadataVersion</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
 <tr><td><code>schemaVersion</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>http://datacite.org/schema/kernel-4</code></span></td></tr>
-<tr><td><code>source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>api</code></span></td></tr>
+<tr><td><code>source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>mds</code></span></td></tr>
 <tr><td><code>isActive</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
 <tr><td><code>state</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>findable</code></span></td></tr>
 <tr><td><code>reason</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
@@ -1728,11 +1736,11 @@ pre {
 <tr><td><code>partCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>partOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>versionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
-<tr><td><code>versionOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
-<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T09:08:28Z</code></span></td></tr>
-<tr><td><code>registered</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T09:08:29Z</code></span></td></tr>
+<tr><td><code>versionOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-04T10:09:40Z</code></span></td></tr>
+<tr><td><code>registered</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T09:17:35Z</code></span></td></tr>
 <tr><td><code>published</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T09:08:29Z</code></span></td></tr>
+<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T09:17:35Z</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>

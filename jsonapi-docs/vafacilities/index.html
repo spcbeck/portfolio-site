@@ -1,0 +1,2632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VA Facilities — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ref-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.catalog-details {
+  border: 0;
+  margin: 0 0 18px;
+  background: transparent;
+}
+.catalog-details > summary {
+  padding: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: transparent;
+}
+.catalog-details[open] > summary { border-bottom: 1px solid var(--border); }
+.api-category-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+.api-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.api-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.api-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.api-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.api-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.compliance-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.c-strict { background: var(--blue); color: #ffffff; }
+.c-quirk { background: var(--yellow); color: var(--ink); }
+.c-partial { background: var(--red); color: #ffffff; }
+.compliance-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.compliance-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.compliance-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+}
+.compliance-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.compliance-notes li { margin-bottom: 3px; }
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.tag-heading {
+  margin: 26px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+}
+.tag-desc {
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card, .schema-card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card:target, .schema-card:target {
+  border-color: var(--blue);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+.payload-split { padding: 12px; background: #fafafa; }
+.payload-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+  border: 1px solid var(--grid);
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>VA Facilities</h1>
+<div class="meta-line">v0.0.1 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<details class="catalog-details" open>
+<summary>Public JSON:API Catalog</summary>
+<div class="api-category-label">Reference Demo</div>
+<div class="api-switcher">
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+</div>
+<div class="api-category-label">Civic &amp; Transit</div>
+<div class="api-switcher">
+<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link is-active" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+</div>
+<div class="api-category-label">Science &amp; Research</div>
+<div class="api-switcher">
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Entertainment &amp; Culture</div>
+<div class="api-switcher">
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
+</div>
+<div class="api-category-label">Developer Tools &amp; Finance</div>
+<div class="api-switcher">
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
+</div>
+</details>
+<div class="nav-group">
+<div class="nav-title"><a href="#tag-facilities">facilities</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/facilities</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/facilities/all</span></a></li>
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/facilities/{id}</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/ids</span></a></li>
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/nearby</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#resources">Resources</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-va_facilities"><code>va_facilities</code></a></li>
+<li><a class="nav-item" href="#res-NearbyFacility"><code>NearbyFacility</code></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title"><a href="#schemas">Component Schemas</a></div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#schema-Address"><code>Address</code></a></li>
+<li><a class="nav-item" href="#schema-Addresses"><code>Addresses</code></a></li>
+<li><a class="nav-item" href="#schema-ApiError"><code>ApiError</code></a></li>
+<li><a class="nav-item" href="#schema-AppointmentPhoneNumber"><code>AppointmentPhoneNumber</code></a></li>
+<li><a class="nav-item" href="#schema-DetailedService"><code>DetailedService</code></a></li>
+<li><a class="nav-item" href="#schema-DetailedServiceAddress"><code>DetailedServiceAddress</code></a></li>
+<li><a class="nav-item" href="#schema-DetailedServiceEmailContact"><code>DetailedServiceEmailContact</code></a></li>
+<li><a class="nav-item" href="#schema-DetailedServiceHours"><code>DetailedServiceHours</code></a></li>
+<li><a class="nav-item" href="#schema-DetailedServiceLocation"><code>DetailedServiceLocation</code></a></li>
+<li><a class="nav-item" href="#schema-Distance"><code>Distance</code></a></li>
+<li><a class="nav-item" href="#schema-ErrorMessage"><code>ErrorMessage</code></a></li>
+<li><a class="nav-item" href="#schema-FacilitiesIdsResponse"><code>FacilitiesIdsResponse</code></a></li>
+<li><a class="nav-item" href="#schema-FacilitiesMetadata"><code>FacilitiesMetadata</code></a></li>
+<li><a class="nav-item" href="#schema-FacilitiesResponse"><code>FacilitiesResponse</code></a></li>
+<li><a class="nav-item" href="#schema-FacilityReadResponse"><code>FacilityReadResponse</code></a></li>
+<li><a class="nav-item" href="#schema-GenericError"><code>GenericError</code></a></li>
+<li><a class="nav-item" href="#schema-GeoFacilitiesResponse"><code>GeoFacilitiesResponse</code></a></li>
+<li><a class="nav-item" href="#schema-GeoFacility"><code>GeoFacility</code></a></li>
+<li><a class="nav-item" href="#schema-GeoFacilityReadResponse"><code>GeoFacilityReadResponse</code></a></li>
+<li><a class="nav-item" href="#schema-Geometry"><code>Geometry</code></a></li>
+<li><a class="nav-item" href="#schema-Hours"><code>Hours</code></a></li>
+<li><a class="nav-item" href="#schema-Meta"><code>Meta</code></a></li>
+<li><a class="nav-item" href="#schema-NearbyResponse"><code>NearbyResponse</code></a></li>
+<li><a class="nav-item" href="#schema-OperatingStatus"><code>OperatingStatus</code></a></li>
+<li><a class="nav-item" href="#schema-PageLinks"><code>PageLinks</code></a></li>
+<li><a class="nav-item" href="#schema-Pagination"><code>Pagination</code></a></li>
+<li><a class="nav-item" href="#schema-PatientSatisfaction"><code>PatientSatisfaction</code></a></li>
+<li><a class="nav-item" href="#schema-PatientWaitTime"><code>PatientWaitTime</code></a></li>
+<li><a class="nav-item" href="#schema-Phone"><code>Phone</code></a></li>
+<li><a class="nav-item" href="#schema-Properties"><code>Properties</code></a></li>
+<li><a class="nav-item" href="#schema-Satisfaction"><code>Satisfaction</code></a></li>
+<li><a class="nav-item" href="#schema-Services"><code>Services</code></a></li>
+<li><a class="nav-item" href="#schema-WaitTimes"><code>WaitTimes</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>VA Facilities</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v0.0.1</span>
+</div>
+<p>## Background
+
+This RESTful API provides information about physical VA facilities. Information available includes
+geographic location, address, phone, hours of operation, and available services.
+
+VA operates several different types of facilities, the types represented in this API include:
+- Health Facilities (vha)
+- Benefits Facilities (vba)
+- Cemeteries (nca)
+- Vet Centers (vc)
+
+To read an FAQ on how wait times are calculated, click the &quot;For more information&quot; link on [this page](https://www.accesstocare.va.gov/PWT/SearchWaitTimes).
+
+## Getting Started
+
+### Base URLs
+
+The base URLs for the VA Facilities API in the various environments are:
+- Sandbox: <code>https://sandbox-api.va.gov/services/va_facilities/v0</code>
+- Production: <code>https://api.va.gov/services/va_facilities/v0</code>
+
+### Authorization
+
+API requests are authorized through a symmetric API token, provided in an HTTP header with name <code>apikey</code>.
+
+### Response Formats
+
+Clients may request several response formats by setting the <code>Accept</code> header.
+- <code>application/json</code> - The default JSON response format complies with JSON API. This media type is *not* available for bulk requests using the <code>/facilities/all</code> endpoint. It will return <code>406 Not Acceptable</code>.
+- <code>application/geo+json</code> - GeoJSON-compliant format, representing each facility as a feature with a point geometry.
+- <code>application/vnd.geo+json</code> - Deprecated. Prefer application/geo+json.
+- <code>text/csv</code> - Available for the bulk download operation only. Some structured fields are omitted from the CSV response.
+
+### Response Elements
+
+Some data elements within the response are only present for facilities of a given type:
+- The patient satisfaction scores contained in the <code>satisfaction</code> element are only applicable
+  to VA health facilities.
+- The patient wait time values contained in the <code>wait_times</code> element are only applicable to
+  VA health facilities.
+- The list of available services in the <code>services</code> element is only applicable to VA health and
+  benefits facilities.
+- The operational hours special instructions contained in the <code>operational_hours_special_instructions</code> element is only applicable to VA health and Vet Center facilities.
+
+### Facility ID Formats and Constraints
+
+A facility ID has the format <code>prefix_stationNumber</code>. The prefix is one of nca, vc, vba, or vha. Cemeteries may be national (VA) or non-national; non-national cemeteries have the station number prefixed with an <code>s</code>. There are no other constraints on the format. Examples:
+- Health: <code>vha_402GA</code>
+- Benefits: <code>vba_539GB</code>
+- National cemetery: <code>nca_063</code>
+- Non-national cemetery: <code>nca_s1082</code>
+- Vet center: <code>vc_0872MVC</code>
+
+
+### Mobile Facilities
+
+The mobile health facilities move regularly within a region. If a facility comes back from this API with <code>&quot;mobile&quot;: &quot;true&quot;</code>, the latitude/longitude and address could be inaccurate. To get the exact current location, please call the number listed.
+
+## Deprecations
+
+- <code>active_status</code> field is deprecated and replaced with <code>operating_status</code>.
+- <code>application/vnd.geo+json</code> media type is deprecated and replaced by <code>application/geo+json</code>
+
+
+## Reference
+
+- [Raw VA Facilities Open API Spec](https://api.va.gov/services/va_facilities/docs/v0/api)
+- [GeoJSON Format](https://tools.ietf.org/html/rfc7946)
+- [JSON API Format](https://jsonapi.org/format/)</p>
+<div class="servers">
+<div class="server-chip"><code>https://sandbox-api.va.gov/services/va_facilities/{version}</code> &mdash; Sandbox</div>
+<div class="server-chip"><code>https://api.va.gov/services/va_facilities/{version}</code> &mdash; Production</div>
+</div>
+<div class="compliance-box">
+<div class="compliance-head"><span class="compliance-badge c-partial">Spec Compliance: Partial</span></div>
+<ul class="compliance-notes">
+<li>OpenAPI spec declares <code>application/json</code> instead of <code>application/vnd.api+json</code> (§6.2).</li>
+</ul>
+</div>
+</section>
+<h3 class="section-heading" id="endpoints">Endpoints</h3>
+<h4 class="tag-heading" id="tag-facilities">facilities</h4>
+<p class="tag-desc">VA Facilities API</p>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/facilities</code>
+<span class="op-summary">Query facilities by location or IDs, with optional filters</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Query facilities by bounding box, latitude and longitude, state, visn, or zip code. Bounding box is specified as four <code>bbox[]</code> parameters, long1, lat1, long2, lat2. (Relative order is unimportant.)
+
+A query by latitude and longitude returns all facilities in the system, sorted by distance from that location.
+
+All location queries support filtering by facility type, available services, and mobile status.
+
+One can also retrieve facilities by ID using a comma-separated list like <code>?ids=id1,id2</code>. When requesting multiple facilities by ID, the API will return as many results as it can find matches for, omitting IDs where there is no match. It will not return an HTTP error code if it is unable to match a requested ID. Clients may supply IDs up to the limit their HTTP client enforces for URI path lengths. (Usually 2048 characters.)
+
+Results are paginated. JSON responses include pagination information in the standard JSON API &quot;links&quot; and &quot;meta&quot; elements. 
+
+### Parameter combinations
+You may optionally specify <code>page</code> and <code>per_page</code> with any query. You must specify one of the following parameter combinations: 
+
+- <code>bbox[]</code>, with the option of any combination of <code>type</code>, <code>services[]</code>, or <code>mobile</code>
+
+- <code>ids</code>
+
+- <code>lat</code> and <code>long</code>, with the option of any combination of <code>ids</code>, <code>type</code>, <code>services[]</code>, or <code>mobile</code>
+
+- <code>state</code>, with the option of any combination of <code>type</code>, <code>services[]</code>, or <code>mobile</code>
+
+- <code>visn</code>
+
+- <code>zip</code>, with the option of any combination of <code>type</code>, <code>services[]</code>, or <code>mobile</code>
+
+ Invalid combinations will return <code>400 Bad Request</code>.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>ids</code></td><td>query</td><td><code>array</code></td><td>List of comma-separated facility IDs to retrieve in a single request. Can be combined with lat and long parameters to retrieve facilities sorted by distance from a location.</td></tr>
+<tr><td><code>zip</code></td><td>query</td><td><code>string</code></td><td>Zip code to search for facilities. More detailed zip codes can be passed in, but only the first five digits are used to determine facilities to return.</td></tr>
+<tr><td><code>state</code></td><td>query</td><td><code>string</code></td><td>State in which to search for facilities. Except in rare cases, this is two characters.</td></tr>
+<tr><td><code>lat</code></td><td>query</td><td><code>number</code></td><td>Latitude of point to search for facilities, in WGS84 coordinate reference system.</td></tr>
+<tr><td><code>long</code></td><td>query</td><td><code>number</code></td><td>Longitude of point to search for facilities, in WGS84 coordinate reference system.</td></tr>
+<tr><td><code>bbox[]</code></td><td>query</td><td><code>array</code></td><td>Bounding box (longitude, latitude, longitude, latitude) within which facilities will be returned. (WGS84 coordinate reference system)</td></tr>
+<tr><td><code>visn</code></td><td>query</td><td><code>number</code></td><td>VISN search of matching facilities.</td></tr>
+<tr><td><code>type</code></td><td>query</td><td><code>string</code></td><td>Optional facility type search filter</td></tr>
+<tr><td><code>services[]</code></td><td>query</td><td><code>array</code></td><td>Optional facility service search filter</td></tr>
+<tr><td><code>mobile</code></td><td>query</td><td><code>boolean</code></td><td>Optional facility mobile search filter</td></tr>
+<tr><td><code>page</code></td><td>query</td><td><code>integer</code></td><td>Page of results to return per paginated response.</td></tr>
+<tr><td><code>per_page</code></td><td>query</td><td><code>integer</code></td><td>Number of results to return per paginated response.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Success</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;active_status&quot;: &quot;A&quot;,
+        &quot;address&quot;: {
+          &quot;mailing&quot;: {},
+          &quot;physical&quot;: {}
+        },
+        &quot;classification&quot;: &quot;VA Medical Center (VAMC)&quot;,
+        &quot;detailed_services&quot;: [
+          {
+            &quot;appointment_leadin&quot;: &quot;Your VA health care team will contact you if you???re eligible to get a vaccine during this time. As the supply of vaccine increases, we&#39;ll work with our care teams to let Veterans know their options.&quot;,
+            &quot;appointment_phones&quot;: {},
+            &quot;description_facility&quot;: &quot;null&quot;,
+            &quot;name&quot;: &quot;COVID-19 vaccines&quot;,
+            &quot;online_scheduling_available&quot;: &quot;True&quot;,
+            &quot;path&quot;: &quot;https://www.boston.va.gov/services/covid-19-vaccines.asp&quot;,
+            &quot;referral_required&quot;: &quot;False&quot;,
+            &quot;service_locations&quot;: {},
+            &quot;walk_ins_accepted&quot;: &quot;True&quot;
+          }
+        ],
+        &quot;facility_type&quot;: &quot;va_health_facility&quot;,
+        &quot;hours&quot;: {
+          &quot;friday&quot;: &quot;9AM-5PM&quot;,
+          &quot;monday&quot;: &quot;9AM-5PM&quot;,
+          &quot;saturday&quot;: &quot;Closed&quot;,
+          &quot;sunday&quot;: &quot;Closed&quot;,
+          &quot;thursday&quot;: &quot;9AM-5PM&quot;,
+          &quot;tuesday&quot;: &quot;9AM-5PM&quot;,
+          &quot;wednesday&quot;: &quot;9AM-5PM&quot;
+        },
+        &quot;lat&quot;: 38.9311137,
+        &quot;long&quot;: -77.0109110499999,
+        &quot;mobile&quot;: false,
+        &quot;name&quot;: &quot;Washington VA Medical Center&quot;,
+        &quot;operating_status&quot;: &quot;NORMAL&quot;,
+        &quot;operational_hours_special_instructions&quot;: &quot;Normal business hours are Monday through Friday, 8:00 a.m. to 4:30 p.m.&quot;,
+        &quot;phone&quot;: {
+          &quot;after_hours&quot;: &quot;202-555-1212&quot;,
+          &quot;enrollment_coordinator&quot;: &quot;202-555-1212&quot;,
+          &quot;fax&quot;: &quot;202-555-1212&quot;,
+          &quot;main&quot;: &quot;202-555-1212&quot;,
+          &quot;mental_health_clinic&quot;: &quot;202-555-1212&quot;,
+          &quot;patient_advocate&quot;: &quot;202-555-1212&quot;,
+          &quot;pharmacy&quot;: &quot;202-555-1212&quot;
+        },
+        &quot;satisfaction&quot;: {
+          &quot;effective_date&quot;: &quot;2018-01-01&quot;,
+          &quot;health&quot;: {}
+        },
+        &quot;services&quot;: {
+          &quot;benefits&quot;: [
+            &quot;ApplyingForBenefits&quot;
+          ],
+          &quot;health&quot;: [
+            &quot;Audiology&quot;
+          ],
+          &quot;last_updated&quot;: &quot;2018-01-01&quot;,
+          &quot;other&quot;: [
+            &quot;OnlineScheduling&quot;
+          ]
+        },
+        &quot;time_zone&quot;: &quot;America/New_York&quot;,
+        &quot;visn&quot;: &quot;20&quot;,
+        &quot;wait_times&quot;: 10,
+        &quot;website&quot;: &quot;http://www.washingtondc.va.gov&quot;
+      },
+      &quot;id&quot;: &quot;vha_688&quot;,
+      &quot;type&quot;: &quot;va_facilities&quot;
+    }
+  ],
+  &quot;links&quot;: {
+    &quot;first&quot;: &quot;string&quot;,
+    &quot;last&quot;: &quot;string&quot;,
+    &quot;next&quot;: &quot;string&quot;,
+    &quot;prev&quot;: &quot;string&quot;,
+    &quot;related&quot;: &quot;string&quot;,
+    &quot;self&quot;: &quot;string&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-FacilitiesResponse">#/components/schemas/FacilitiesResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Missing API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">403</span>Invalid API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Requested format unacceptable</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">429</span>API rate limit exceeded</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/facilities/all</code>
+<span class="op-summary">Bulk download information for all facilities</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Retrieve all available facilities in a single operation, formatted as either a GeoJSON FeatureCollection or as a CSV. Due to the complexity of the facility resource type, the CSV response contains a subset of available facility data - specifically it omits the available services, patient satisfaction, and patient wait time data.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><code>Accept</code> <span class="req-flag">*</span></td><td>header</td><td><code>string</code></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Success</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;features&quot;: [
+    {
+      &quot;geometry&quot;: {
+        &quot;coordinates&quot;: [
+          -77.0367761,
+          38.9004181
+        ],
+        &quot;type&quot;: &quot;Point&quot;
+      },
+      &quot;properties&quot;: {
+        &quot;active_status&quot;: &quot;A&quot;,
+        &quot;address&quot;: {
+          &quot;mailing&quot;: {},
+          &quot;physical&quot;: {}
+        },
+        &quot;classification&quot;: &quot;VA Medical Center (VAMC)&quot;,
+        &quot;detailed_services&quot;: [
+          {
+            &quot;appointment_leadin&quot;: &quot;Your VA health care team will contact you if you???re eligible to get a vaccine during this time. As the supply of vaccine increases, we&#39;ll work with our care teams to let Veterans know their options.&quot;,
+            &quot;appointment_phones&quot;: {},
+            &quot;description_facility&quot;: &quot;null&quot;,
+            &quot;name&quot;: &quot;COVID-19 vaccines&quot;,
+            &quot;online_scheduling_available&quot;: &quot;True&quot;,
+            &quot;path&quot;: &quot;https://www.boston.va.gov/services/covid-19-vaccines.asp&quot;,
+            &quot;referral_required&quot;: &quot;False&quot;,
+            &quot;service_locations&quot;: {},
+            &quot;walk_ins_accepted&quot;: &quot;True&quot;
+          }
+        ],
+        &quot;facility_type&quot;: &quot;va_benefits_facility&quot;,
+        &quot;hours&quot;: {
+          &quot;friday&quot;: &quot;9AM-5PM&quot;,
+          &quot;monday&quot;: &quot;9AM-5PM&quot;,
+          &quot;saturday&quot;: &quot;Closed&quot;,
+          &quot;sunday&quot;: &quot;Closed&quot;,
+          &quot;thursday&quot;: &quot;9AM-5PM&quot;,
+          &quot;tuesday&quot;: &quot;9AM-5PM&quot;,
+          &quot;wednesday&quot;: &quot;9AM-5PM&quot;
+        },
+        &quot;id&quot;: &quot;vha_688&quot;,
+        &quot;mobile&quot;: false,
+        &quot;name&quot;: &quot;Washington VA Medical Center&quot;,
+        &quot;operating_status&quot;: &quot;NORMAL&quot;,
+        &quot;operational_hours_special_instructions&quot;: &quot;Administrative hours are Monday-Friday 8:00 a.m. to 4:30 p.m.&quot;,
+        &quot;phone&quot;: {
+          &quot;after_hours&quot;: &quot;202-555-1212&quot;,
+          &quot;enrollment_coordinator&quot;: &quot;202-555-1212&quot;,
+          &quot;fax&quot;: &quot;202-555-1212&quot;,
+          &quot;main&quot;: &quot;202-555-1212&quot;,
+          &quot;mental_health_clinic&quot;: &quot;202-555-1212&quot;,
+          &quot;patient_advocate&quot;: &quot;202-555-1212&quot;,
+          &quot;pharmacy&quot;: &quot;202-555-1212&quot;
+        },
+        &quot;satisfaction&quot;: {
+          &quot;effective_date&quot;: &quot;2018-01-01&quot;,
+          &quot;health&quot;: {}
+        },
+        &quot;services&quot;: {
+          &quot;benefits&quot;: [
+            &quot;ApplyingForBenefits&quot;
+          ],
+          &quot;health&quot;: [
+            &quot;Audiology&quot;
+          ],
+          &quot;last_updated&quot;: &quot;2018-01-01&quot;,
+          &quot;other&quot;: [
+            &quot;OnlineScheduling&quot;
+          ]
+        },
+        &quot;time_zone&quot;: &quot;America/New_York&quot;,
+        &quot;visn&quot;: &quot;20&quot;,
+        &quot;wait_times&quot;: 10,
+        &quot;website&quot;: &quot;http://www.washingtondc.va.gov&quot;
+      },
+      &quot;type&quot;: &quot;Feature&quot;
+    }
+  ],
+  &quot;type&quot;: &quot;FeatureCollection&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GeoFacilitiesResponse">#/components/schemas/GeoFacilitiesResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Missing API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">403</span>Invalid API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Requested format unacceptable</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">429</span>API rate limit exceeded</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/facilities/{id}</code>
+<span class="op-summary">Retrieve a specific facility by ID</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Facility ID, in the form <code>&lt;prefix&gt;_&lt;station&gt;</code>, where prefix is one of &quot;vha&quot;, &quot;vba&quot;, &quot;nca&quot;, or &quot;vc&quot;, for health facility, benefits, cemetery, or vet center, respectively.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Success</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: {
+    &quot;attributes&quot;: {
+      &quot;active_status&quot;: &quot;A&quot;,
+      &quot;address&quot;: {
+        &quot;mailing&quot;: {
+          &quot;address_1&quot;: &quot;50 Irving Street, Northwest&quot;,
+          &quot;address_2&quot;: &quot;Bldg 2&quot;,
+          &quot;address_3&quot;: &quot;Suite 7&quot;,
+          &quot;city&quot;: &quot;Washington&quot;,
+          &quot;state&quot;: &quot;DC&quot;,
+          &quot;zip&quot;: &quot;20422-0001&quot;
+        },
+        &quot;physical&quot;: {
+          &quot;address_1&quot;: &quot;50 Irving Street, Northwest&quot;,
+          &quot;address_2&quot;: &quot;Bldg 2&quot;,
+          &quot;address_3&quot;: &quot;Suite 7&quot;,
+          &quot;city&quot;: &quot;Washington&quot;,
+          &quot;state&quot;: &quot;DC&quot;,
+          &quot;zip&quot;: &quot;20422-0001&quot;
+        }
+      },
+      &quot;classification&quot;: &quot;VA Medical Center (VAMC)&quot;,
+      &quot;detailed_services&quot;: [
+        {
+          &quot;appointment_leadin&quot;: &quot;Your VA health care team will contact you if you???re eligible to get a vaccine during this time. As the supply of vaccine increases, we&#39;ll work with our care teams to let Veterans know their options.&quot;,
+          &quot;appointment_phones&quot;: [
+            {}
+          ],
+          &quot;description_facility&quot;: &quot;null&quot;,
+          &quot;name&quot;: &quot;COVID-19 vaccines&quot;,
+          &quot;online_scheduling_available&quot;: &quot;True&quot;,
+          &quot;path&quot;: &quot;https://www.boston.va.gov/services/covid-19-vaccines.asp&quot;,
+          &quot;referral_required&quot;: &quot;False&quot;,
+          &quot;service_locations&quot;: [
+            {}
+          ],
+          &quot;walk_ins_accepted&quot;: &quot;True&quot;
+        }
+      ],
+      &quot;facility_type&quot;: &quot;va_health_facility&quot;,
+      &quot;hours&quot;: {
+        &quot;friday&quot;: &quot;9AM-5PM&quot;,
+        &quot;monday&quot;: &quot;9AM-5PM&quot;,
+        &quot;saturday&quot;: &quot;Closed&quot;,
+        &quot;sunday&quot;: &quot;Closed&quot;,
+        &quot;thursday&quot;: &quot;9AM-5PM&quot;,
+        &quot;tuesday&quot;: &quot;9AM-5PM&quot;,
+        &quot;wednesday&quot;: &quot;9AM-5PM&quot;
+      },
+      &quot;lat&quot;: 38.9311137,
+      &quot;long&quot;: -77.0109110499999,
+      &quot;mobile&quot;: false,
+      &quot;name&quot;: &quot;Washington VA Medical Center&quot;,
+      &quot;operating_status&quot;: &quot;NORMAL&quot;,
+      &quot;operational_hours_special_instructions&quot;: &quot;Normal business hours are Monday through Friday, 8:00 a.m. to 4:30 p.m.&quot;,
+      &quot;phone&quot;: {
+        &quot;after_hours&quot;: &quot;202-555-1212&quot;,
+        &quot;enrollment_coordinator&quot;: &quot;202-555-1212&quot;,
+        &quot;fax&quot;: &quot;202-555-1212&quot;,
+        &quot;main&quot;: &quot;202-555-1212&quot;,
+        &quot;mental_health_clinic&quot;: &quot;202-555-1212&quot;,
+        &quot;patient_advocate&quot;: &quot;202-555-1212&quot;,
+        &quot;pharmacy&quot;: &quot;202-555-1212&quot;
+      },
+      &quot;satisfaction&quot;: {
+        &quot;effective_date&quot;: &quot;2018-01-01&quot;,
+        &quot;health&quot;: {
+          &quot;primary_care_routine&quot;: 0.85,
+          &quot;primary_care_urgent&quot;: 0.85,
+          &quot;specialty_care_routine&quot;: 0.85,
+          &quot;specialty_care_urgent&quot;: 0.85
+        }
+      },
+      &quot;services&quot;: {
+        &quot;benefits&quot;: [
+          &quot;ApplyingForBenefits&quot;
+        ],
+        &quot;health&quot;: [
+          &quot;Audiology&quot;
+        ],
+        &quot;last_updated&quot;: &quot;2018-01-01&quot;,
+        &quot;other&quot;: [
+          &quot;OnlineScheduling&quot;
+        ]
+      },
+      &quot;time_zone&quot;: &quot;America/New_York&quot;,
+      &quot;visn&quot;: &quot;20&quot;,
+      &quot;wait_times&quot;: 10,
+      &quot;website&quot;: &quot;http://www.washingtondc.va.gov&quot;
+    },
+    &quot;id&quot;: &quot;vha_688&quot;,
+    &quot;type&quot;: &quot;va_facilities&quot;
+  }
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-FacilityReadResponse">#/components/schemas/FacilityReadResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Bad request - invalid or missing query parameters</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Missing API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">403</span>Invalid API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">404</span>Facility not found</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Requested format unacceptable</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">429</span>API rate limit exceeded</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/ids</code>
+<span class="op-summary">Bulk download of all facility IDs</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Retrieves all available facility IDs only</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>type</code></td><td>query</td><td><code>string</code></td><td>Optional facility type search filter</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Success</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    &quot;vha_688&quot;
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-FacilitiesIdsResponse">#/components/schemas/FacilitiesIdsResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Missing API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">403</span>Invalid API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Requested format unacceptable</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">429</span>API rate limit exceeded</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/nearby</code>
+<span class="op-summary">Retrieve all VA health facilities reachable by driving within the specified time period</span>
+</div>
+<div class="card-body">
+<p class="card-desc">Retrieve all VA health facilities that are located within a specified drive time from a specified location based on address (<code>street_address</code>, <code>city</code>, <code>state</code>, and <code>zip</code>) or coordinates (<code>lat</code> and <code>lng</code>). Optional filter parameters include <code>drive_time</code> and <code>services[]</code>. 
+
+Results of this operation are paginated. Responses include pagination information in the standard JSON API &quot;links&quot; and &quot;meta&quot; elements. 
+
+The &quot;attributes&quot; element has information about the drive-time band that contains the requested location for each facility in the response. The values of <code>min_time</code> and <code>max_time</code> are in minutes. For example, a facility returned with a matched <code>min_time</code> of 10 and <code>max_time</code> of 20 is a 10 to 20 minute drive from the requested location.
+
+To retrieve full details for nearby facilities, see the documentation for <code>/facilities?ids</code>.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>street_address</code></td><td>query</td><td><code>string</code></td><td>Street address of the location from which drive time will be calculated.</td></tr>
+<tr><td><code>city</code></td><td>query</td><td><code>string</code></td><td>City of the location from which drive time will be calculated.</td></tr>
+<tr><td><code>state</code></td><td>query</td><td><code>string</code></td><td>Two character state code of the location from which drive time will be calculated.</td></tr>
+<tr><td><code>zip</code></td><td>query</td><td><code>string</code></td><td>Zip code of the location from which drive time will be calculated.</td></tr>
+<tr><td><code>lat</code></td><td>query</td><td><code>number</code></td><td>Latitude of the location from which drive time will be calculated.</td></tr>
+<tr><td><code>lng</code></td><td>query</td><td><code>number</code></td><td>Longitude of the location from which drive time will be calculated.</td></tr>
+<tr><td><code>drive_time</code></td><td>query</td><td><code>integer</code></td><td>Filter to only include facilities that are within the specified number of drive time minutes from the requested location.</td></tr>
+<tr><td><code>services[]</code></td><td>query</td><td><code>array</code></td><td>Optional facility service search filter</td></tr>
+<tr><td><code>page</code></td><td>query</td><td><code>integer</code></td><td>Page of results to return per paginated response.</td></tr>
+<tr><td><code>per_page</code></td><td>query</td><td><code>integer</code></td><td>Number of results to return per paginated response.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>Success</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;data&quot;: [
+    {
+      &quot;attributes&quot;: {
+        &quot;max_time&quot;: 20,
+        &quot;min_time&quot;: 10
+      },
+      &quot;id&quot;: &quot;vha_688&quot;,
+      &quot;type&quot;: &quot;va_health_facility&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-NearbyResponse">#/components/schemas/NearbyResponse</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">400</span>Missing Required Or Ambiguous Parameters</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">401</span>Missing API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">403</span>Invalid API token</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;message&quot;: &quot;Detailed Error Message&quot;
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GenericError">#/components/schemas/GenericError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">406</span>Requested format unacceptable</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+<details><summary><span class="status-tag">429</span>API rate limit exceeded</summary><div class="payload-split">
+<div class="payload-label">Example Payload</div>
+<pre>{
+  &quot;errors&quot;: [
+    {
+      &quot;code&quot;: &quot;103&quot;,
+      &quot;detail&quot;: &quot;Detailed error message&quot;,
+      &quot;status&quot;: &quot;400&quot;,
+      &quot;title&quot;: &quot;Error title&quot;
+    }
+  ]
+}</pre>
+<details><summary>JSON Schema</summary><pre>{
+  &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ApiError">#/components/schemas/ApiError</a>&quot;
+}</pre></details>
+</div>
+</details>
+</div>
+</article>
+<h3 class="section-heading" id="resources">Resources</h3>
+<article class="card" id="res-va_facilities">
+<div class="card-head"><code class="op-path">va_facilities</code><span class="op-summary">Schema: <code>FacilityResource</code></span></div>
+<div class="card-body">
+<p class="card-desc">JSON API-compliant object describing a VA facility</p>
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>active_status</code></td><td><code>string | null</code></td><td>This field is deprecated and replaced with &quot;operating_status&quot;.<br><span class="meta-note">enum: <code>A</code>, <code>T</code></span></td></tr>
+<tr><td><code>address</code></td><td><code>Addresses</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>classification</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>VA Medical Center (VAMC)</code></span></td></tr>
+<tr><td><code>detailed_services</code></td><td><code>array | null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>facility_type</code></td><td><code>string</code></td><td><span class="meta-note">enum: <code>va_benefits_facility</code>, <code>va_cemetery</code>, <code>va_health_facility</code>, <code>vet_center</code> &middot; example: <code>va_health_facility</code></span></td></tr>
+<tr><td><code>hours</code></td><td><code>Hours</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>lat</code></td><td><code>number</code></td><td>Facility latitude<br><span class="meta-note">format: <code>float</code> &middot; example: <code>38.9311137</code></span></td></tr>
+<tr><td><code>long</code></td><td><code>number</code></td><td>Facility longitude<br><span class="meta-note">format: <code>float</code> &middot; example: <code>-77.0109110499999</code></span></td></tr>
+<tr><td><code>mobile</code></td><td><code>boolean | null</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Washington VA Medical Center</code></span></td></tr>
+<tr><td><code>operating_status</code></td><td><code>OperatingStatus</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>operational_hours_special_instructions</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Normal business hours are Monday through Friday, 8:00 a.m. to 4:30 p.m.</code></span></td></tr>
+<tr><td><code>phone</code></td><td><code>Phone</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>satisfaction</code></td><td><code>Satisfaction</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>services</code></td><td><code>Services</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>time_zone</code></td><td><code>string</code></td><td>Facility time zone<br><span class="meta-note">format: <code>String</code> &middot; example: <code>America/New_York</code></span></td></tr>
+<tr><td><code>visn</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>20</code></span></td></tr>
+<tr><td><code>wait_times</code></td><td><code>WaitTimes</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>website</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>http://www.washingtondc.va.gov</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-NearbyFacility">
+<div class="card-head"><code class="op-path">NearbyFacility</code><span class="op-summary">Schema: <code>NearbyResource</code></span></div>
+<div class="card-body">
+<p class="card-desc">JSON API-compliant object describing a nearby VA facility</p>
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>max_time</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int32</code> &middot; example: <code>20</code></span></td></tr>
+<tr><td><code>min_time</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int32</code> &middot; example: <code>10</code></span></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<h3 class="section-heading" id="schemas">Component Schemas</h3>
+<details class="schema-card" id="schema-Address"><summary><code>Address</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;address_1&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;50 Irving Street, Northwest&quot;
+    },
+    &quot;address_2&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Bldg 2&quot;
+    },
+    &quot;address_3&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Suite 7&quot;
+    },
+    &quot;city&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Washington&quot;
+    },
+    &quot;state&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;DC&quot;
+    },
+    &quot;zip&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;20422-0001&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-Addresses"><summary><code>Addresses</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;mailing&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Address">#/components/schemas/Address</a>&quot;
+    },
+    &quot;physical&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Address">#/components/schemas/Address</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-ApiError"><summary><code>ApiError</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;errors&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-ErrorMessage">#/components/schemas/ErrorMessage</a>&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;errors&quot;
+  ],
+  &quot;description&quot;: &quot;API invocation or processing error&quot;
+}</pre></details>
+<details class="schema-card" id="schema-AppointmentPhoneNumber"><summary><code>AppointmentPhoneNumber</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;extension&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;71234&quot;
+    },
+    &quot;label&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Main phone&quot;
+    },
+    &quot;number&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;937-268-6511&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;tel&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Phone number information for scheduling an appointment.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-DetailedService"><summary><code>DetailedService</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;appointment_leadin&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Additional appointment information. May contain html / string formatting characters.&quot;,
+      &quot;example&quot;: &quot;Your VA health care team will contact you if you???re eligible to get a vaccine during this time. As the supply of vaccine increases, we&#39;ll work with our care teams to let Veterans know their options.&quot;
+    },
+    &quot;appointment_phones&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AppointmentPhoneNumber">#/components/schemas/AppointmentPhoneNumber</a>&quot;
+      },
+      &quot;description&quot;: &quot;List of phone numbers related to scheduling appointments for this service.&quot;
+    },
+    &quot;description_facility&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Deprecated until further notice.&quot;,
+      &quot;example&quot;: &quot;null&quot;
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Service name.&quot;,
+      &quot;example&quot;: &quot;COVID-19 vaccines&quot;
+    },
+    &quot;online_scheduling_available&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;String detailing online scheduling availability.&quot;,
+      &quot;example&quot;: &quot;True&quot;
+    },
+    &quot;path&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;URL to a page with additional details for this service within the associated facility&#39;s health care system.&quot;,
+      &quot;example&quot;: &quot;https://www.boston.va.gov/services/covid-19-vaccines.asp&quot;
+    },
+    &quot;referral_required&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;String detailing if referrals are required for the service.&quot;,
+      &quot;example&quot;: &quot;False&quot;
+    },
+    &quot;service_locations&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-DetailedServiceLocation">#/components/schemas/DetailedServiceLocation</a>&quot;
+      },
+      &quot;description&quot;: &quot;List of service locations.&quot;
+    },
+    &quot;walk_ins_accepted&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;String detailing if walk-ins are accepted for the service.&quot;,
+      &quot;example&quot;: &quot;True&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Detailed information of a facility service.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-DetailedServiceAddress"><summary><code>DetailedServiceAddress</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;address_line1&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;50 Irving Street, Northwest&quot;
+    },
+    &quot;address_line2&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;building_name_number&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Building name and/or number of service.&quot;,
+      &quot;example&quot;: &quot;Baxter Building&quot;
+    },
+    &quot;city&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Washington&quot;
+    },
+    &quot;clinic_name&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Clinic name for service.&quot;,
+      &quot;example&quot;: &quot;Baxter Clinic&quot;
+    },
+    &quot;country_code&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;US&quot;
+    },
+    &quot;state&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;DC&quot;
+    },
+    &quot;wing_floor_or_room_number&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Wing, floor, or room number of service.&quot;,
+      &quot;example&quot;: &quot;Wing East&quot;
+    },
+    &quot;zip_code&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;20422-0001&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Service location address.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-DetailedServiceEmailContact"><summary><code>DetailedServiceEmailContact</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;email_address&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;georgea@va.gov&quot;
+    },
+    &quot;email_label&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;George Anderson&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Email contact information.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-DetailedServiceHours"><summary><code>DetailedServiceHours</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;Friday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    },
+    &quot;Monday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    },
+    &quot;Saturday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Closed&quot;
+    },
+    &quot;Sunday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Closed&quot;
+    },
+    &quot;Thursday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    },
+    &quot;Tuesday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    },
+    &quot;Wednesday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Standard hours of operation. Currently formatted as descriptive text suitable for display, with no guarantee of a standard parseable format. Hours of operation may vary due to holidays or other events.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-DetailedServiceLocation"><summary><code>DetailedServiceLocation</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;additional_hours_info&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Additional information related to service location hours.&quot;,
+      &quot;example&quot;: &quot;Location hours times may vary depending on staff availability&quot;
+    },
+    &quot;appointment_phones&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-AppointmentPhoneNumber">#/components/schemas/AppointmentPhoneNumber</a>&quot;
+      },
+      &quot;description&quot;: &quot;List of appointment phone information.&quot;
+    },
+    &quot;email_contacts&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-DetailedServiceEmailContact">#/components/schemas/DetailedServiceEmailContact</a>&quot;
+      },
+      &quot;description&quot;: &quot;List of email contact information.&quot;
+    },
+    &quot;facility_service_hours&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-DetailedServiceHours">#/components/schemas/DetailedServiceHours</a>&quot;
+    },
+    &quot;service_location_address&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-DetailedServiceAddress">#/components/schemas/DetailedServiceAddress</a>&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Details for a location offering a service.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-Distance"><summary><code>Distance</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;distance&quot;: {
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;distance&quot;,
+    &quot;id&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-ErrorMessage"><summary><code>ErrorMessage</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;103&quot;
+    },
+    &quot;detail&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;Detailed error message&quot;
+    },
+    &quot;status&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;400&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;Error title&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-FacilitiesIdsResponse"><summary><code>FacilitiesIdsResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;example&quot;: &quot;[\&quot;vha_688\&quot;]&quot;
+      },
+      &quot;example&quot;: [
+        &quot;vha_688&quot;
+      ]
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-FacilitiesMetadata"><summary><code>FacilitiesMetadata</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;distances&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Distance">#/components/schemas/Distance</a>&quot;
+      }
+    },
+    &quot;pagination&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Pagination">#/components/schemas/Pagination</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;distances&quot;,
+    &quot;pagination&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-FacilitiesResponse"><summary><code>FacilitiesResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-va_facilities">#/components/schemas/Facility</a>&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PageLinks">#/components/schemas/PageLinks</a>&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-FacilitiesMetadata">#/components/schemas/FacilitiesMetadata</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;links&quot;,
+    &quot;meta&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-FacilityReadResponse"><summary><code>FacilityReadResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-va_facilities">#/components/schemas/Facility</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-GenericError"><summary><code>GenericError</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;message&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;Detailed Error Message&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;message&quot;
+  ],
+  &quot;description&quot;: &quot;A general error json response for things like Authorization Errors or Bad Requests (ex. invalid parameter values).&quot;
+}</pre></details>
+<details class="schema-card" id="schema-GeoFacilitiesResponse"><summary><code>GeoFacilitiesResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;features&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-GeoFacility">#/components/schemas/GeoFacility</a>&quot;
+      }
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;FeatureCollection&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-GeoFacility"><summary><code>GeoFacility</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;geometry&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Geometry">#/components/schemas/Geometry</a>&quot;
+    },
+    &quot;properties&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Properties">#/components/schemas/Properties</a>&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;Feature&quot;
+      ],
+      &quot;example&quot;: &quot;Feature&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;geometry&quot;,
+    &quot;properties&quot;,
+    &quot;type&quot;
+  ],
+  &quot;description&quot;: &quot;GeoJSON-complaint Feature object describing a VA Facility&quot;
+}</pre></details>
+<details class="schema-card" id="schema-GeoFacilityReadResponse"><summary><code>GeoFacilityReadResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;geometry&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Geometry">#/components/schemas/Geometry</a>&quot;
+    },
+    &quot;properties&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Properties">#/components/schemas/Properties</a>&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;Feature&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;geometry&quot;,
+    &quot;properties&quot;,
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Geometry"><summary><code>Geometry</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;coordinates&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;number&quot;,
+          &quot;null&quot;
+        ]
+      },
+      &quot;example&quot;: [
+        -77.0367761,
+        38.9004181
+      ]
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;Point&quot;
+      ],
+      &quot;example&quot;: &quot;Point&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;type&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Hours"><summary><code>Hours</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;friday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    },
+    &quot;monday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    },
+    &quot;saturday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Closed&quot;
+    },
+    &quot;sunday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Closed&quot;
+    },
+    &quot;thursday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    },
+    &quot;tuesday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    },
+    &quot;wednesday&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;9AM-5PM&quot;
+    }
+  },
+  &quot;description&quot;: &quot;Standard hours of operation. Currently formatted as descriptive text suitable for display, with no guarantee of a standard parseable format. Hours of operation may vary due to holidays or other events.&quot;
+}</pre></details>
+<details class="schema-card" id="schema-Meta"><summary><code>Meta</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;band_version&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;APR2021&quot;
+    }
+  },
+  &quot;description&quot;: &quot;JSON API-compliant object containing metadata about this response&quot;
+}</pre></details>
+<details class="schema-card" id="schema-NearbyResponse"><summary><code>NearbyResponse</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#res-NearbyFacility">#/components/schemas/Nearby</a>&quot;
+      }
+    },
+    &quot;meta&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Meta">#/components/schemas/Meta</a>&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-OperatingStatus"><summary><code>OperatingStatus</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;additional_info&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;minLength&quot;: 0,
+      &quot;maxLength&quot;: 300,
+      &quot;description&quot;: &quot;Details of facility notices for visitors, such as messages about parking lot closures or floor visitation information.&quot;
+    },
+    &quot;code&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;enum&quot;: [
+        &quot;NORMAL&quot;,
+        &quot;NOTICE&quot;,
+        &quot;LIMITED&quot;,
+        &quot;CLOSED&quot;
+      ],
+      &quot;description&quot;: &quot;Status codes indicate normal hours/services, limited hours/services, closed operations, or published facility notices for visitors.&quot;,
+      &quot;example&quot;: &quot;NORMAL&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;code&quot;
+  ],
+  &quot;description&quot;: &quot;Current status of facility operations. The overall status of the facility, which can be: Normal Hours and Services, Facility Notice, Limited Hours and/or Services, or Closed. This field replaces active_status.&quot;,
+  &quot;example&quot;: &quot;NORMAL&quot;
+}</pre></details>
+<details class="schema-card" id="schema-PageLinks"><summary><code>PageLinks</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;first&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;last&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;next&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;prev&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;related&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;/services/va_facilities/v0/facilities?id=vha_688&quot;
+    },
+    &quot;self&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;self&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Pagination"><summary><code>Pagination</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;current_page&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int32&quot;,
+      &quot;example&quot;: 1
+    },
+    &quot;per_page&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int32&quot;,
+      &quot;example&quot;: 10
+    },
+    &quot;total_entries&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int32&quot;,
+      &quot;example&quot;: 2162
+    },
+    &quot;total_pages&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int32&quot;,
+      &quot;example&quot;: 217
+    }
+  },
+  &quot;required&quot;: [
+    &quot;current_page&quot;,
+    &quot;per_page&quot;,
+    &quot;total_entries&quot;,
+    &quot;total_pages&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-PatientSatisfaction"><summary><code>PatientSatisfaction</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;primary_care_routine&quot;: {
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;float&quot;,
+      &quot;description&quot;: &quot;% of Veterans who say they usually or always get an appointment when they need it at a primary care location.&quot;,
+      &quot;example&quot;: 0.85
+    },
+    &quot;primary_care_urgent&quot;: {
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;float&quot;,
+      &quot;description&quot;: &quot;% of Veterans who say they usually or always get an appointment when they need care right away at a primary care location.&quot;,
+      &quot;example&quot;: 0.85
+    },
+    &quot;specialty_care_routine&quot;: {
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;float&quot;,
+      &quot;description&quot;: &quot;% of Veterans who say they usually or always get an appointment when they need it at a specialty location.&quot;,
+      &quot;example&quot;: 0.85
+    },
+    &quot;specialty_care_urgent&quot;: {
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;float&quot;,
+      &quot;description&quot;: &quot;% of Veterans who say they usually or always get an appointment when they need care right away at a specialty location.&quot;,
+      &quot;example&quot;: 0.85
+    }
+  },
+  &quot;description&quot;: &quot;Veteran-reported satisfaction scores for health care services&quot;
+}</pre></details>
+<details class="schema-card" id="schema-PatientWaitTime"><summary><code>PatientWaitTime</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;established&quot;: {
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Average number of days a patient who has already been to this location has to wait for a non-urgent appointment.&quot;,
+      &quot;example&quot;: 5
+    },
+    &quot;new&quot;: {
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ],
+      &quot;description&quot;: &quot;Average number of days a Veteran who hasn&#39;t been to this location has to wait for a non-urgent appointment.&quot;,
+      &quot;example&quot;: 10
+    },
+    &quot;service&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;Audiology&quot;,
+        &quot;Cardiology&quot;,
+        &quot;CaregiverSupport&quot;,
+        &quot;Covid19Vaccine&quot;,
+        &quot;DentalServices&quot;,
+        &quot;Dermatology&quot;,
+        &quot;EmergencyCare&quot;,
+        &quot;Gastroenterology&quot;,
+        &quot;Gynecology&quot;,
+        &quot;MentalHealthCare&quot;,
+        &quot;Ophthalmology&quot;,
+        &quot;Optometry&quot;,
+        &quot;Orthopedics&quot;,
+        &quot;Nutrition&quot;,
+        &quot;Podiatry&quot;,
+        &quot;PrimaryCare&quot;,
+        &quot;SpecialtyCare&quot;,
+        &quot;UrgentCare&quot;,
+        &quot;Urology&quot;,
+        &quot;WomensHealth&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;service&quot;
+  ],
+  &quot;description&quot;: &quot;Expected wait times for new and established patients for a given health care service&quot;
+}</pre></details>
+<details class="schema-card" id="schema-Phone"><summary><code>Phone</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;after_hours&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;202-555-1212&quot;
+    },
+    &quot;enrollment_coordinator&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;202-555-1212&quot;
+    },
+    &quot;fax&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;202-555-1212&quot;
+    },
+    &quot;main&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;202-555-1212&quot;
+    },
+    &quot;mental_health_clinic&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;202-555-1212&quot;
+    },
+    &quot;patient_advocate&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;202-555-1212&quot;
+    },
+    &quot;pharmacy&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;202-555-1212&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-Properties"><summary><code>Properties</code></summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;active_status&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;enum&quot;: [
+        &quot;A&quot;,
+        &quot;T&quot;
+      ]
+    },
+    &quot;address&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Addresses">#/components/schemas/Addresses</a>&quot;
+    },
+    &quot;classification&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;VA Medical Center (VAMC)&quot;
+    },
+    &quot;detailed_services&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-DetailedService">#/components/schemas/DetailedService</a>&quot;
+      }
+    },
+    &quot;facility_type&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;va_benefits_facility&quot;,
+        &quot;va_cemetery&quot;,
+        &quot;va_health_facility&quot;,
+        &quot;vet_center&quot;
+      ]
+    },
+    &quot;hours&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Hours">#/components/schemas/Hours</a>&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;vha_688&quot;
+    },
+    &quot;mobile&quot;: {
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: false
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Washington VA Medical Center&quot;
+    },
+    &quot;operating_status&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-OperatingStatus">#/components/schemas/OperatingStatus</a>&quot;
+    },
+    &quot;operational_hours_special_instructions&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;Administrative hours are Monday-Friday 8:00 a.m. to 4:30 p.m.&quot;
+    },
+    &quot;phone&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Phone">#/components/schemas/Phone</a>&quot;
+    },
+    &quot;satisfaction&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Satisfaction">#/components/schemas/Satisfaction</a>&quot;
+    },
+    &quot;services&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-Services">#/components/schemas/Services</a>&quot;
+    },
+    &quot;time_zone&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;String&quot;,
+      &quot;description&quot;: &quot;Facility time zone&quot;,
+      &quot;example&quot;: &quot;America/New_York&quot;
+    },
+    &quot;visn&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;20&quot;
+    },
+    &quot;wait_times&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-WaitTimes">#/components/schemas/WaitTimes</a>&quot;
+    },
+    &quot;website&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;http://www.washingtondc.va.gov&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;facility_type&quot;,
+    &quot;id&quot;,
+    &quot;operating_status&quot;
+  ]
+}</pre></details>
+<details class="schema-card" id="schema-Satisfaction"><summary><code>Satisfaction</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;effective_date&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;date&quot;,
+      &quot;example&quot;: &quot;2018-01-01&quot;
+    },
+    &quot;health&quot;: {
+      &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PatientSatisfaction">#/components/schemas/PatientSatisfaction</a>&quot;
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-Services"><summary><code>Services</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;benefits&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;string&quot;,
+          &quot;null&quot;
+        ],
+        &quot;enum&quot;: [
+          &quot;ApplyingForBenefits&quot;,
+          &quot;BurialClaimAssistance&quot;,
+          &quot;DisabilityClaimAssistance&quot;,
+          &quot;eBenefitsRegistrationAssistance&quot;,
+          &quot;EducationAndCareerCounseling&quot;,
+          &quot;EducationClaimAssistance&quot;,
+          &quot;FamilyMemberClaimAssistance&quot;,
+          &quot;HomelessAssistance&quot;,
+          &quot;InsuranceClaimAssistanceAndFinancialCounseling&quot;,
+          &quot;IntegratedDisabilityEvaluationSystemAssistance&quot;,
+          &quot;Pensions&quot;,
+          &quot;PreDischargeClaimAssistance&quot;,
+          &quot;TransitionAssistance&quot;,
+          &quot;UpdatingDirectDepositInformation&quot;,
+          &quot;VAHomeLoanAssistance&quot;,
+          &quot;VocationalRehabilitationAndEmploymentAssistance&quot;
+        ]
+      }
+    },
+    &quot;health&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;string&quot;,
+          &quot;null&quot;
+        ],
+        &quot;enum&quot;: [
+          &quot;Audiology&quot;,
+          &quot;Cardiology&quot;,
+          &quot;CaregiverSupport&quot;,
+          &quot;Covid19Vaccine&quot;,
+          &quot;DentalServices&quot;,
+          &quot;Dermatology&quot;,
+          &quot;EmergencyCare&quot;,
+          &quot;Gastroenterology&quot;,
+          &quot;Gynecology&quot;,
+          &quot;MentalHealthCare&quot;,
+          &quot;Ophthalmology&quot;,
+          &quot;Optometry&quot;,
+          &quot;Orthopedics&quot;,
+          &quot;Nutrition&quot;,
+          &quot;Podiatry&quot;,
+          &quot;PrimaryCare&quot;,
+          &quot;SpecialtyCare&quot;,
+          &quot;UrgentCare&quot;,
+          &quot;Urology&quot;,
+          &quot;WomensHealth&quot;
+        ]
+      }
+    },
+    &quot;last_updated&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;date&quot;,
+      &quot;example&quot;: &quot;2018-01-01&quot;
+    },
+    &quot;other&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;string&quot;,
+          &quot;null&quot;
+        ],
+        &quot;enum&quot;: [
+          &quot;OnlineScheduling&quot;
+        ]
+      }
+    }
+  }
+}</pre></details>
+<details class="schema-card" id="schema-WaitTimes"><summary><code>WaitTimes</code></summary><pre>{
+  &quot;type&quot;: [
+    &quot;object&quot;,
+    &quot;null&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;effective_date&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;date&quot;,
+      &quot;example&quot;: &quot;2018-01-01&quot;
+    },
+    &quot;health&quot;: {
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ],
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;<a class="ref-link" href="#schema-PatientWaitTime">#/components/schemas/PatientWaitTime</a>&quot;
+      }
+    }
+  },
+  &quot;example&quot;: 10
+}</pre></details>
+</main>
+</div>
+</body>
+</html>

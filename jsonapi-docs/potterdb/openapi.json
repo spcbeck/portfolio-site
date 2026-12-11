@@ -50,6 +50,65 @@
         "summary": "Retrieves a list of books",
         "description": "Retrieves a list of books; paginated, sorted and filtered by attributes.",
         "operationId": "getBooks",
+        "parameters": [
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "The number of returned results per page (between 1 and 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "The page number of the returned results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort books by the given field. If prefixed with \"-\" sort is descending.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "author",
+                  "-author",
+                  "dedication",
+                  "-dedication",
+                  "pages",
+                  "-pages",
+                  "release_date",
+                  "-release_date",
+                  "summary",
+                  "-summary",
+                  "title",
+                  "-title"
+                ]
+              }
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Filter books by the given field. Use ransack matchers to filter. \\\n              See [Ransack Search Matchers] \\\n              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \\\n              Example: `{ \"filter[title_cont]\": \"Azkaban\" }`",
+            "schema": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A list of books",
@@ -132,6 +191,57 @@
                 {
                   "$ref": "#/components/schemas/slug_path"
                 }
+              ]
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "The number of returned results per page (between 1 and 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "The page number of the returned results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort books by the given field. If prefixed with \"-\" sort is descending.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "order",
+                  "-order",
+                  "summary",
+                  "-summary",
+                  "title",
+                  "-title"
+                ]
+              }
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Filter chapters by the given field. Use ransack matchers to filter. \\\n              See [Ransack Search Matchers] \\\n              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \\\n              Example: `{ \"filter[title_cont]\": \"Glass\" }`",
+            "schema": {
+              "type": [
+                "object",
+                "null"
               ]
             }
           }
@@ -230,6 +340,99 @@
         "summary": "Retrieves a list of characters",
         "description": "Retrieves a list of characters; paginated, sorted and filtered by attributes.",
         "operationId": "getCharacters",
+        "parameters": [
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "The number of returned results per page (between 1 and 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "The page number of the returned results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort characters by the given field. If prefixed with \"-\" sort is descending.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "alias_names",
+                  "-alias_names",
+                  "animagus",
+                  "-animagus",
+                  "blood_status",
+                  "-blood_status",
+                  "boggart",
+                  "-boggart",
+                  "born",
+                  "-born",
+                  "died",
+                  "-died",
+                  "eye_color",
+                  "-eye_color",
+                  "family_members",
+                  "-family_members",
+                  "gender",
+                  "-gender",
+                  "hair_color",
+                  "-hair_color",
+                  "height",
+                  "-height",
+                  "house",
+                  "-house",
+                  "jobs",
+                  "-jobs",
+                  "marital_status",
+                  "-marital_status",
+                  "name",
+                  "-name",
+                  "nationality",
+                  "-nationality",
+                  "patronus",
+                  "-patronus",
+                  "romances",
+                  "-romances",
+                  "skin_color",
+                  "-skin_color",
+                  "species",
+                  "-species",
+                  "titles",
+                  "-titles",
+                  "wands",
+                  "-wands",
+                  "weight",
+                  "-weight"
+                ]
+              }
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Filter characters by the given field. Use ransack matchers to filter. \\\n              See [Ransack Search Matchers] \\\n              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \\\n              Example: `{ \"filter[name_cont]\": \"Weasley\" }`",
+            "schema": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A list of characters",
@@ -298,6 +501,81 @@
         "summary": "Retrieves a list of movies",
         "description": "Retrieves a list of movies; paginated, sorted and filtered by attributes.",
         "operationId": "getMovies",
+        "parameters": [
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "The number of returned results per page (between 1 and 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "The page number of the returned results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort movies by the given field. If prefixed with \"-\" sort is descending.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "box_office",
+                  "-box_office",
+                  "budget",
+                  "-budget",
+                  "cinematographers",
+                  "-cinematographers",
+                  "directors",
+                  "-directors",
+                  "distributors",
+                  "-distributors",
+                  "editors",
+                  "-editors",
+                  "music_composers",
+                  "-music_composers",
+                  "producers",
+                  "-producers",
+                  "rating",
+                  "-rating",
+                  "release_date",
+                  "-release_date",
+                  "running_time",
+                  "-running_time",
+                  "screenwriters",
+                  "-screenwriters",
+                  "summary",
+                  "-summary",
+                  "title",
+                  "-title"
+                ]
+              }
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Filter movies by the given field. Use ransack matchers to filter. \\\n              See [Ransack Search Matchers] \\\n              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \\\n              Example: `{ \"filter[title_cont]\": \"Fantastic\" }`",
+            "schema": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A list of movies",
@@ -366,6 +644,71 @@
         "summary": "Retrieves a list of potions",
         "description": "Retrieves a list of potions; paginated, sorted and filtered by attributes.",
         "operationId": "getPotions",
+        "parameters": [
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "The number of returned results per page (between 1 and 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "The page number of the returned results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort potions by the given field. If prefixed with \"-\" sort is descending.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "characteristics",
+                  "-characteristics",
+                  "difficulty",
+                  "-difficulty",
+                  "effect",
+                  "-effect",
+                  "ingredients",
+                  "-ingredients",
+                  "inventors",
+                  "-inventors",
+                  "manufacturers",
+                  "-manufacturers",
+                  "name",
+                  "-name",
+                  "side_effects",
+                  "-side_effects",
+                  "time",
+                  "-time"
+                ]
+              }
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Filter potions by the given field. Use ransack matchers to filter. \\\n              See [Ransack Search Matchers] \\\n              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \\\n              Example: `{ \"filter[name_cont]\": \"Age\" }`",
+            "schema": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A list of potions",
@@ -434,6 +777,67 @@
         "summary": "Retrieves a list of spells",
         "description": "Retrieves a list of spells; paginated, sorted and filtered by attributes.",
         "operationId": "getSpells",
+        "parameters": [
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "The number of returned results per page (between 1 and 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "page[number]",
+            "in": "query",
+            "description": "The page number of the returned results.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort spells by the given field. If prefixed with \"-\" sort is descending.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "category",
+                  "-category",
+                  "creator",
+                  "-creator",
+                  "effect",
+                  "-effect",
+                  "hand",
+                  "-hand",
+                  "incantation",
+                  "-incantation",
+                  "light",
+                  "-light",
+                  "name",
+                  "-name"
+                ]
+              }
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Filter spells by the given field. Use ransack matchers to filter. \\\n              See [Ransack Search Matchers] \\\n              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \\\n              Example: `{ \"filter[name_cont]\": \"Age\" }`",
+            "schema": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A list of spells",

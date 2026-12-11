@@ -1303,21 +1303,6 @@
       "BiomesRelationships": {
         "type": "object",
         "properties": {
-          "samples": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/ResourceIdentifier"
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
           "studies": {
             "type": "object",
             "properties": {
@@ -1349,6 +1334,21 @@
             }
           },
           "genomes": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "samples": {
             "type": "object",
             "properties": {
               "data": {

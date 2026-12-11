@@ -803,23 +803,11 @@
         "properties": {
           "doi": {
             "type": "string",
-            "example": "10.5281/zenodo.25084006"
+            "example": "10.83054/furvfg"
           },
           "identifiers": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "identifier": {
-                  "type": "string",
-                  "example": "oai:zenodo.org:25084006"
-                },
-                "identifierType": {
-                  "type": "string",
-                  "example": "oai"
-                }
-              }
-            }
+            "items": {}
           },
           "creators": {
             "type": "array",
@@ -838,15 +826,15 @@
                 },
                 "givenName": {
                   "type": "string",
-                  "example": "Yusuke"
+                  "example": "Tetyana"
                 },
                 "familyName": {
                   "type": "string",
-                  "example": "Kato"
+                  "example": "Yaroshenko"
                 },
                 "name": {
                   "type": "string",
-                  "example": "Kato, Yusuke"
+                  "example": "Yaroshenko, Tetyana"
                 },
                 "nameIdentifiers": {
                   "type": "array",
@@ -857,9 +845,15 @@
                         "type": "string",
                         "example": "ORCID"
                       },
+                      "schemeUri": {
+                        "type": "string",
+                        "format": "uri",
+                        "example": "https://orcid.org"
+                      },
                       "nameIdentifier": {
                         "type": "string",
-                        "example": "0000-0003-2442-0125"
+                        "format": "uri",
+                        "example": "https://orcid.org/0000-0002-2985-2333"
                       }
                     }
                   }
@@ -874,14 +868,14 @@
               "properties": {
                 "title": {
                   "type": "string",
-                  "example": "First-principles derivation of the fine-structure constant"
+                  "example": "Конкордансна таблиця відповідностей класифікації наукових галузей"
                 }
               }
             }
           },
           "publisher": {
             "type": "string",
-            "example": "Zenodo"
+            "example": "UaRD"
           },
           "container": {
             "type": "object",
@@ -894,11 +888,53 @@
           },
           "subjects": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "example": "Other"
+                }
+              }
+            }
           },
           "contributors": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "object",
+              "properties": {
+                "nameType": {
+                  "type": "string",
+                  "example": "Personal"
+                },
+                "affiliation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "givenName": {
+                  "type": "string",
+                  "example": "Tetyana"
+                },
+                "familyName": {
+                  "type": "string",
+                  "example": "Yaroshenko"
+                },
+                "name": {
+                  "type": "string",
+                  "example": "Yaroshenko, Tetyana"
+                },
+                "contributorType": {
+                  "type": "string",
+                  "example": "ContactPerson"
+                },
+                "nameIdentifiers": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
           },
           "dates": {
             "type": "array",
@@ -907,71 +943,50 @@
               "properties": {
                 "date": {
                   "type": "string",
-                  "example": "2026-12-11"
+                  "example": "2026-12-04"
                 },
                 "dateType": {
                   "type": "string",
-                  "example": "Issued"
+                  "example": "Submitted"
                 }
               }
             }
           },
           "language": {
-            "type": "string",
-            "example": "en"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "und"
           },
           "types": {
             "type": "object",
             "properties": {
               "schemaOrg": {
                 "type": "string",
-                "example": "ScholarlyArticle"
+                "example": "Dataset"
               },
               "resourceTypeGeneral": {
                 "type": "string",
-                "example": "Text"
+                "example": "Dataset"
               },
               "citeproc": {
                 "type": "string",
-                "example": "article-journal"
+                "example": "dataset"
               },
               "bibtex": {
                 "type": "string",
-                "example": "article"
+                "example": "misc"
               },
               "ris": {
                 "type": "string",
-                "example": "RPRT"
-              },
-              "resourceType": {
-                "type": "string",
-                "example": "Presentation"
+                "example": "DATA"
               }
             }
           },
           "relatedIdentifiers": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "relationType": {
-                  "type": "string",
-                  "example": "IsDescribedBy"
-                },
-                "resourceTypeGeneral": {
-                  "type": "string",
-                  "example": "Preprint"
-                },
-                "relatedIdentifier": {
-                  "type": "string",
-                  "example": "10.5281/zenodo.22805497"
-                },
-                "relatedIdentifierType": {
-                  "type": "string",
-                  "example": "DOI"
-                }
-              }
-            }
+            "items": {}
           },
           "relatedItems": {
             "type": "array",
@@ -979,41 +994,31 @@
           },
           "sizes": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "string"
+            }
           },
           "formats": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "string"
+            }
           },
           "version": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "1.0"
           },
           "rightsList": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "rightsIdentifierScheme": {
-                  "type": "string",
-                  "example": "SPDX"
-                },
                 "rightsUri": {
                   "type": "string",
-                  "format": "uri",
-                  "example": "https://creativecommons.org/licenses/by/4.0/legalcode"
-                },
-                "schemeUri": {
-                  "type": "string",
-                  "format": "uri",
-                  "example": "https://spdx.org/licenses/"
-                },
-                "rights": {
-                  "type": "string",
-                  "example": "Creative Commons Attribution 4.0 International"
-                },
-                "rightsIdentifier": {
-                  "type": "string",
-                  "example": "cc-by-4.0"
+                  "example": "info:eu-repo/semantics/openAccess"
                 }
               }
             }
@@ -1029,7 +1034,7 @@
                 },
                 "description": {
                   "type": "string",
-                  "example": "Using intergeometric theory, I will derive the fine-structure constant from f..."
+                  "example": "конкордансна таблиця відповідностей класифікації наукових галузей та предметн..."
                 }
               }
             }
@@ -1045,7 +1050,7 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "example": "https://zenodo.org/doi/10.5281/zenodo.25084006"
+            "example": "https://uard.dntb.gov.ua/citation?persistentId=doi:10.83054/FURVFG"
           },
           "contentUrl": {
             "type": "null"
@@ -1053,7 +1058,7 @@
           "metadataVersion": {
             "type": "integer",
             "format": "int64",
-            "example": 0
+            "example": 1
           },
           "schemaVersion": {
             "type": "string",
@@ -1062,7 +1067,7 @@
           },
           "source": {
             "type": "string",
-            "example": "api"
+            "example": "mds"
           },
           "isActive": {
             "type": "boolean",
@@ -1113,17 +1118,17 @@
           "versionOfCount": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 0
           },
           "created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:08:28Z"
+            "example": "2026-12-04T10:09:40Z"
           },
           "registered": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:08:29Z"
+            "example": "2026-12-11T09:17:35Z"
           },
           "published": {
             "type": "null"
@@ -1131,7 +1136,7 @@
           "updated": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:08:29Z"
+            "example": "2026-12-11T09:17:35Z"
           }
         }
       },

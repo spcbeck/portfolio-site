@@ -803,11 +803,11 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "Structure of PID-5 Traits in a Clinical Sample: A Comparison Among Methods"
+            "example": "Processing compounds in English as L2"
           },
           "description": {
             "type": "string",
-            "example": "This study aims to examine the lower-order structure of the PID-5 in a large,..."
+            "example": "Project created on 30 April 2026, when the protocol was finalised. Holds the ..."
           },
           "category": {
             "type": "string",
@@ -819,12 +819,12 @@
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-02-17T15:41:50.116865"
+            "example": "2025-08-25T15:30:55.307160"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:02:37.370905"
+            "example": "2026-12-11T09:15:09.567443"
           },
           "registration": {
             "type": "boolean",
@@ -844,28 +844,14 @@
           },
           "tags": {
             "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "items": {}
           },
           "access_requests_enabled": {
             "type": "boolean",
             "example": true
           },
           "node_license": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "copyright_holders": {
-                "type": "array",
-                "items": {}
-              },
-              "year": {
-                "type": "null"
-              }
-            }
+            "type": "null"
           },
           "analytics_key": {
             "type": "string"
@@ -898,56 +884,13 @@
           },
           "subjects": {
             "type": "array",
-            "items": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "example": "584240da54be81056cecaaaa"
-                  },
-                  "text": {
-                    "type": "string",
-                    "example": "Medicine and Health Sciences"
-                  }
-                }
-              }
-            }
+            "items": {}
           }
         }
       },
       "NodesRelationships": {
         "type": "object",
         "properties": {
-          "license": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "const": "licenses"
-                  },
-                  "id": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "id"
-                ]
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
           "children": {
             "type": "object",
             "properties": {
@@ -1522,17 +1465,17 @@
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-10T18:48:15.703021"
+            "example": "2026-12-11T02:57:28.885034"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-10T18:56:16.317970"
+            "example": "2026-12-11T09:17:09.211977"
           },
           "date_published": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-10T18:56:16.286243"
+            "example": "2026-12-11T09:17:09.180331"
           },
           "original_publication_date": {
             "type": [
@@ -1554,11 +1497,11 @@
           },
           "title": {
             "type": "string",
-            "example": "Local Authority Employees’ Experience of the Digitally Transformed Workplace:..."
+            "example": "“Do you eat avocados?”: A multimodal analysis of dominance in conversation on..."
           },
           "description": {
             "type": "string",
-            "example": "This article reports findings from an investigation into how local authority ..."
+            "example": "This study examines how Piers Morgan establishes conversational dominance in ..."
           },
           "is_published": {
             "type": "boolean",
@@ -1582,9 +1525,7 @@
           },
           "tags": {
             "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "items": {}
           },
           "preprint_doi_created": {
             "type": "null"
@@ -1607,7 +1548,7 @@
           "date_last_transitioned": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-10T18:56:16.286243"
+            "example": "2026-12-11T09:17:09.180331"
           },
           "version": {
             "type": "integer",
@@ -1631,14 +1572,17 @@
           },
           "has_data_links": {
             "type": "string",
-            "example": "not_applicable"
+            "example": "available"
           },
           "why_no_data": {
             "type": "null"
           },
           "data_links": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
           },
           "has_prereg_links": {
             "type": "string",

@@ -427,6 +427,8 @@ pre {
 <div class="api-switcher">
 <a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 </div>
 <div class="api-category-label">Science &amp; Research</div>
 <div class="api-switcher">
@@ -438,6 +440,7 @@ pre {
 <div class="api-switcher">
 <a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
 <a class="api-link is-active" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
 </div>
 <div class="api-category-label">Developer Tools &amp; Finance</div>
@@ -445,6 +448,7 @@ pre {
 <a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
 <a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
 <a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
 </div>
 </details>
@@ -544,6 +548,19 @@ Further links:
 </div>
 <div class="card-body">
 <p class="card-desc">Retrieves a list of books; paginated, sorted and filtered by attributes.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>The number of returned results per page (between 1 and 100).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>The page number of the returned results.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort books by the given field. If prefixed with &quot;-&quot; sort is descending.</td></tr>
+<tr><td><code>filter</code></td><td>query</td><td><code>object | null</code></td><td>Filter books by the given field. Use ransack matchers to filter. \
+              See [Ransack Search Matchers] \
+              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \
+              Example: <code>{ &quot;filter[title_cont]&quot;: &quot;Azkaban&quot; }</code></td></tr>
+</tbody>
+</table>
 <div class="sublabel">Responses</div>
 <details><summary><span class="status-tag">200</span>A list of books</summary><div class="payload-split">
 <div class="payload-label">Example Payload</div>
@@ -605,6 +622,13 @@ Further links:
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>oneOf</code></td><td>The identifier of the book. Must be a valid UUID v4 or slug.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>The number of returned results per page (between 1 and 100).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>The page number of the returned results.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort books by the given field. If prefixed with &quot;-&quot; sort is descending.</td></tr>
+<tr><td><code>filter</code></td><td>query</td><td><code>object | null</code></td><td>Filter chapters by the given field. Use ransack matchers to filter. \
+              See [Ransack Search Matchers] \
+              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \
+              Example: <code>{ &quot;filter[title_cont]&quot;: &quot;Glass&quot; }</code></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
@@ -681,6 +705,19 @@ Further links:
 </div>
 <div class="card-body">
 <p class="card-desc">Retrieves a list of characters; paginated, sorted and filtered by attributes.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>The number of returned results per page (between 1 and 100).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>The page number of the returned results.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort characters by the given field. If prefixed with &quot;-&quot; sort is descending.</td></tr>
+<tr><td><code>filter</code></td><td>query</td><td><code>object | null</code></td><td>Filter characters by the given field. Use ransack matchers to filter. \
+              See [Ransack Search Matchers] \
+              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \
+              Example: <code>{ &quot;filter[name_cont]&quot;: &quot;Weasley&quot; }</code></td></tr>
+</tbody>
+</table>
 <div class="sublabel">Responses</div>
 <details><summary><span class="status-tag">200</span>A list of characters</summary><div class="payload-split">
 <div class="payload-label">Example Payload</div>
@@ -739,6 +776,19 @@ Further links:
 </div>
 <div class="card-body">
 <p class="card-desc">Retrieves a list of movies; paginated, sorted and filtered by attributes.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>The number of returned results per page (between 1 and 100).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>The page number of the returned results.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort movies by the given field. If prefixed with &quot;-&quot; sort is descending.</td></tr>
+<tr><td><code>filter</code></td><td>query</td><td><code>object | null</code></td><td>Filter movies by the given field. Use ransack matchers to filter. \
+              See [Ransack Search Matchers] \
+              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \
+              Example: <code>{ &quot;filter[title_cont]&quot;: &quot;Fantastic&quot; }</code></td></tr>
+</tbody>
+</table>
 <div class="sublabel">Responses</div>
 <details><summary><span class="status-tag">200</span>A list of movies</summary><div class="payload-split">
 <div class="payload-label">Example Payload</div>
@@ -797,6 +847,19 @@ Further links:
 </div>
 <div class="card-body">
 <p class="card-desc">Retrieves a list of potions; paginated, sorted and filtered by attributes.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>The number of returned results per page (between 1 and 100).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>The page number of the returned results.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort potions by the given field. If prefixed with &quot;-&quot; sort is descending.</td></tr>
+<tr><td><code>filter</code></td><td>query</td><td><code>object | null</code></td><td>Filter potions by the given field. Use ransack matchers to filter. \
+              See [Ransack Search Matchers] \
+              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \
+              Example: <code>{ &quot;filter[name_cont]&quot;: &quot;Age&quot; }</code></td></tr>
+</tbody>
+</table>
 <div class="sublabel">Responses</div>
 <details><summary><span class="status-tag">200</span>A list of potions</summary><div class="payload-split">
 <div class="payload-label">Example Payload</div>
@@ -855,6 +918,19 @@ Further links:
 </div>
 <div class="card-body">
 <p class="card-desc">Retrieves a list of spells; paginated, sorted and filtered by attributes.</p>
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>The number of returned results per page (between 1 and 100).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>The page number of the returned results.</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>array</code></td><td>Sort spells by the given field. If prefixed with &quot;-&quot; sort is descending.</td></tr>
+<tr><td><code>filter</code></td><td>query</td><td><code>object | null</code></td><td>Filter spells by the given field. Use ransack matchers to filter. \
+              See [Ransack Search Matchers] \
+              (https://activerecord-hackery.github.io/ransack/getting-started/search-matches/). \
+              Example: <code>{ &quot;filter[name_cont]&quot;: &quot;Age&quot; }</code></td></tr>
+</tbody>
+</table>
 <div class="sublabel">Responses</div>
 <details><summary><span class="status-tag">200</span>A list of spells</summary><div class="payload-split">
 <div class="payload-label">Example Payload</div>
