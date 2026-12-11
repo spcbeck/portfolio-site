@@ -258,6 +258,7 @@ pre {
   background: var(--bg);
 }
 .req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.meta-note { color: var(--muted); font-size: 12px; }
 .deprecated-tag {
   border: 1px solid var(--red);
   color: var(--red);
@@ -342,9 +343,9 @@ pre {
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (albums).</td></tr>
-<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, id, -id).</td></tr>
-<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name, albums).</td></tr>
-<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with <code>-</code> for descending (name, -name, id, -id).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>artists</code> (name, albums).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>albums</code> (title, artist).</td></tr>
 <tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against artist name (case-insensitive)</td></tr>
 <tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
 <tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
@@ -400,7 +401,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (albums).</td></tr>
 </tbody>
 </table>
@@ -462,10 +463,10 @@ pre {
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (artist, tracks).</td></tr>
-<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (title, -title, id, -id).</td></tr>
-<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist, tracks).</td></tr>
-<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name).</td></tr>
-<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `tracks` (name, milliseconds, unit_price).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with <code>-</code> for descending (title, -title, id, -id).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>albums</code> (title, artist, tracks).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>artists</code> (name).</td></tr>
+<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>tracks</code> (name, milliseconds, unit_price).</td></tr>
 <tr><td><code>filter[title]</code></td><td>query</td><td><code>string</code></td><td>Substring match against album title</td></tr>
 <tr><td><code>filter[artist_id]</code></td><td>query</td><td><code>string</code></td><td>Filter albums by ArtistId</td></tr>
 <tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
@@ -529,7 +530,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (artist, tracks).</td></tr>
 </tbody>
 </table>
@@ -598,12 +599,12 @@ pre {
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (album, album.artist, genre, media-type).</td></tr>
-<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, milliseconds, -milliseconds, unit_price, -unit_price, id, -id).</td></tr>
-<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `tracks` (name, composer, milliseconds, bytes, unit_price, album, genre, media-type).</td></tr>
-<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist).</td></tr>
-<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name).</td></tr>
-<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `genres` (name).</td></tr>
-<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `media-types` (name).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with <code>-</code> for descending (name, -name, milliseconds, -milliseconds, unit_price, -unit_price, id, -id).</td></tr>
+<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>tracks</code> (name, composer, milliseconds, bytes, unit_price, album, genre, media-type).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>albums</code> (title, artist).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>artists</code> (name).</td></tr>
+<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>genres</code> (name).</td></tr>
+<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>media-types</code> (name).</td></tr>
 <tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against track name</td></tr>
 <tr><td><code>filter[genre_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by GenreId</td></tr>
 <tr><td><code>filter[album_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by AlbumId</td></tr>
@@ -675,7 +676,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (album, album.artist, genre, media-type).</td></tr>
 </tbody>
 </table>
@@ -749,8 +750,8 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, id, -id).</td></tr>
-<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `genres` (name).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with <code>-</code> for descending (name, -name, id, -id).</td></tr>
+<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>genres</code> (name).</td></tr>
 <tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against genre name</td></tr>
 <tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
 <tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
@@ -800,7 +801,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
@@ -826,8 +827,8 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, id, -id).</td></tr>
-<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `media-types` (name).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with <code>-</code> for descending (name, -name, id, -id).</td></tr>
+<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>media-types</code> (name).</td></tr>
 <tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
 <tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
 </tbody>
@@ -876,7 +877,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
@@ -903,12 +904,12 @@ pre {
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (tracks, tracks.album, tracks.album.artist, tracks.genre).</td></tr>
-<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, id, -id).</td></tr>
-<tr><td><code>fields[playlists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `playlists` (name, tracks).</td></tr>
-<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `tracks` (name, milliseconds, unit_price, album, genre).</td></tr>
-<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist).</td></tr>
-<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name).</td></tr>
-<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `genres` (name).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with <code>-</code> for descending (name, -name, id, -id).</td></tr>
+<tr><td><code>fields[playlists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>playlists</code> (name, tracks).</td></tr>
+<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>tracks</code> (name, milliseconds, unit_price, album, genre).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>albums</code> (title, artist).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>artists</code> (name).</td></tr>
+<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>genres</code> (name).</td></tr>
 <tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against playlist name</td></tr>
 <tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
 <tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
@@ -977,7 +978,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (tracks, tracks.album, tracks.album.artist, tracks.genre).</td></tr>
 </tbody>
 </table>
@@ -1101,7 +1102,8 @@ pre {
                   &quot;type&quot;: &quot;object&quot;,
                   &quot;additionalProperties&quot;: true
                 }
-              }
+              },
+              &quot;description&quot;: &quot;Tracks curated in this playlist.&quot;
             }
           }
         }
@@ -1142,7 +1144,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 </tbody>
 </table>
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
@@ -1202,7 +1204,8 @@ pre {
                   &quot;type&quot;: &quot;object&quot;,
                   &quot;additionalProperties&quot;: true
                 }
-              }
+              },
+              &quot;description&quot;: &quot;Tracks curated in this playlist.&quot;
             }
           }
         }
@@ -1246,7 +1249,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
@@ -1270,14 +1273,14 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 <tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (album, album.artist, genre, media-type).</td></tr>
-<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, milliseconds, -milliseconds, unit_price, -unit_price, id, -id).</td></tr>
-<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `tracks` (name, composer, milliseconds, bytes, unit_price, album, genre, media-type).</td></tr>
-<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist).</td></tr>
-<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name).</td></tr>
-<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `genres` (name).</td></tr>
-<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `media-types` (name).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with <code>-</code> for descending (name, -name, milliseconds, -milliseconds, unit_price, -unit_price, id, -id).</td></tr>
+<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>tracks</code> (name, composer, milliseconds, bytes, unit_price, album, genre, media-type).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>albums</code> (title, artist).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>artists</code> (name).</td></tr>
+<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>genres</code> (name).</td></tr>
+<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>media-types</code> (name).</td></tr>
 <tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against track name</td></tr>
 <tr><td><code>filter[genre_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by GenreId</td></tr>
 <tr><td><code>filter[album_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by AlbumId</td></tr>
@@ -1352,7 +1355,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 </tbody>
 </table>
 <div class="sublabel">Responses</div>
@@ -1412,7 +1415,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 </tbody>
 </table>
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
@@ -1516,7 +1519,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 </tbody>
 </table>
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
@@ -1620,7 +1623,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier <code>id</code>.</td></tr>
 </tbody>
 </table>
 <div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
@@ -1719,14 +1722,14 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td><code>string | null</code></td><td></td></tr>
+<tr><td><code>name</code></td><td><code>string | null</code></td><td>Display name of the recording artist or band.<br><span class="meta-note">example: <code>AC/DC</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>albums</code></td><td>to-many</td><td><code>albums</code></td><td></td></tr>
+<tr><td><code>albums</code></td><td>to-many</td><td><code>albums</code></td><td>Albums released by this artist.</td></tr>
 </tbody>
 </table>
 </div>
@@ -1739,15 +1742,15 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td><code>string</code></td><td></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td>Album title.<br><span class="meta-note">example: <code>For Those About To Rock We Salute You</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>artist</code></td><td>to-one</td><td><code>artists</code></td><td></td></tr>
-<tr><td><code>tracks</code></td><td>to-many</td><td><code>tracks</code></td><td></td></tr>
+<tr><td><code>artist</code></td><td>to-one</td><td><code>artists</code></td><td>Primary artist who released the album.</td></tr>
+<tr><td><code>tracks</code></td><td>to-many</td><td><code>tracks</code></td><td>Tracks included on this album.</td></tr>
 </tbody>
 </table>
 </div>
@@ -1760,7 +1763,7 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td><code>string | null</code></td><td></td></tr>
+<tr><td><code>name</code></td><td><code>string | null</code></td><td>Genre label.<br><span class="meta-note">example: <code>Rock</code></span></td></tr>
 </tbody>
 </table>
 </div>
@@ -1773,7 +1776,7 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td><code>string | null</code></td><td></td></tr>
+<tr><td><code>name</code></td><td><code>string | null</code></td><td>Media encoding format name.<br><span class="meta-note">example: <code>MPEG audio file</code></span></td></tr>
 </tbody>
 </table>
 </div>
@@ -1786,20 +1789,20 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td><code>string</code></td><td></td></tr>
-<tr><td><code>composer</code></td><td><code>string | null</code></td><td></td></tr>
-<tr><td><code>milliseconds</code></td><td><code>integer</code></td><td>Track duration in milliseconds.</td></tr>
-<tr><td><code>bytes</code></td><td><code>integer | null</code></td><td></td></tr>
-<tr><td><code>unit_price</code></td><td><code>number</code></td><td>Unit price in USD.</td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td>Track title.<br><span class="meta-note">example: <code>For Those About To Rock (We Salute You)</code></span></td></tr>
+<tr><td><code>composer</code></td><td><code>string | null</code></td><td>Songwriter or composer credit.<br><span class="meta-note">example: <code>Angus Young, Malcolm Young, Brian Johnson</code></span></td></tr>
+<tr><td><code>milliseconds</code></td><td><code>integer</code></td><td>Track duration in milliseconds.<br><span class="meta-note">format: <code>int64</code> &middot; example: <code>343719</code></span></td></tr>
+<tr><td><code>bytes</code></td><td><code>integer | null</code></td><td>Audio file size in bytes.<br><span class="meta-note">format: <code>int64</code> &middot; example: <code>11170334</code></span></td></tr>
+<tr><td><code>unit_price</code></td><td><code>number</code></td><td>Track purchase price in USD.<br><span class="meta-note">format: <code>double</code> &middot; example: <code>0.99</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>album</code></td><td>to-one</td><td><code>albums</code></td><td></td></tr>
-<tr><td><code>genre</code></td><td>to-one</td><td><code>genres</code></td><td></td></tr>
-<tr><td><code>media-type</code></td><td>to-one</td><td><code>media-types</code></td><td></td></tr>
+<tr><td><code>album</code></td><td>to-one</td><td><code>albums</code></td><td>Album containing this track.<br><span class="meta-note">nullable</span></td></tr>
+<tr><td><code>genre</code></td><td>to-one</td><td><code>genres</code></td><td>Musical genre assigned to this track.<br><span class="meta-note">nullable</span></td></tr>
+<tr><td><code>media-type</code></td><td>to-one</td><td><code>media-types</code></td><td>Encoding format of this audio file.</td></tr>
 </tbody>
 </table>
 </div>
@@ -1812,14 +1815,14 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td><code>string | null</code></td><td></td></tr>
+<tr><td><code>name</code></td><td><code>string | null</code></td><td>Playlist name.<br><span class="meta-note">example: <code>Music</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>tracks</code></td><td>to-many</td><td><code>tracks</code></td><td></td></tr>
+<tr><td><code>tracks</code></td><td>to-many</td><td><code>tracks</code></td><td>Tracks curated in this playlist.<br><span class="meta-note">includes links</span></td></tr>
 </tbody>
 </table>
 </div>

@@ -1379,7 +1379,8 @@
                                 "type": "object",
                                 "additionalProperties": true
                               }
-                            }
+                            },
+                            "description": "Tracks curated in this playlist."
                           }
                         }
                       }
@@ -1630,7 +1631,8 @@
                                 "type": "object",
                                 "additionalProperties": true
                               }
-                            }
+                            },
+                            "description": "Tracks curated in this playlist."
                           }
                         }
                       }
@@ -2691,7 +2693,9 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Display name of the recording artist or band.",
+            "example": "AC/DC"
           }
         }
       },
@@ -2724,7 +2728,8 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            }
+            },
+            "description": "Albums released by this artist."
           }
         }
       },
@@ -2814,7 +2819,9 @@
         "type": "object",
         "properties": {
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "Album title.",
+            "example": "For Those About To Rock We Salute You"
           }
         }
       },
@@ -2844,7 +2851,8 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            }
+            },
+            "description": "Primary artist who released the album."
           },
           "tracks": {
             "type": "object",
@@ -2872,7 +2880,8 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            }
+            },
+            "description": "Tracks included on this album."
           }
         }
       },
@@ -2965,7 +2974,9 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Genre label.",
+            "example": "Rock"
           }
         }
       },
@@ -3055,7 +3066,9 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Media encoding format name.",
+            "example": "MPEG audio file"
           }
         }
       },
@@ -3142,30 +3155,38 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Track title.",
+            "example": "For Those About To Rock (We Salute You)"
           },
           "composer": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Songwriter or composer credit.",
+            "example": "Angus Young, Malcolm Young, Brian Johnson"
           },
           "milliseconds": {
             "type": "integer",
             "format": "int64",
-            "description": "Track duration in milliseconds."
+            "description": "Track duration in milliseconds.",
+            "example": 343719
           },
           "bytes": {
             "type": [
               "integer",
               "null"
             ],
-            "format": "int64"
+            "format": "int64",
+            "description": "Audio file size in bytes.",
+            "example": 11170334
           },
           "unit_price": {
             "type": "number",
             "format": "double",
-            "description": "Unit price in USD."
+            "description": "Track purchase price in USD.",
+            "example": 0.99
           }
         }
       },
@@ -3198,7 +3219,8 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            }
+            },
+            "description": "Album containing this track."
           },
           "genre": {
             "type": "object",
@@ -3226,7 +3248,8 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            }
+            },
+            "description": "Musical genre assigned to this track."
           },
           "media-type": {
             "type": "object",
@@ -3251,7 +3274,8 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            }
+            },
+            "description": "Encoding format of this audio file."
           }
         }
       },
@@ -3344,7 +3368,9 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Playlist name.",
+            "example": "Music"
           }
         }
       },
@@ -3380,7 +3406,8 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            }
+            },
+            "description": "Tracks curated in this playlist."
           }
         }
       },
