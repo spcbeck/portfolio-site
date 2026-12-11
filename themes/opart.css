@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Op Art Theme (1960s Bridget Riley / Victor Vasarely Optical Monochrome)
+   ========================================================================== */
+
+.opart-canvas-container {
+  display: none;
+}
+
+html[data-theme="opart"] {
+  --op-black: #0a0a0a;
+  --op-white: #ffffff;
+  --op-muted: #525252;
+  counter-reset: op-section;
+}
+
+html[data-theme="opart"] body {
+  background-color: var(--op-white);
+  color: var(--op-black);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+html[data-theme="opart"] .opart-canvas-container {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+html[data-theme="opart"] .opart-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html[data-theme="opart"] main-container {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: auto;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+/* Crisp Opaque Monochrome Islands */
+html[data-theme="opart"] header {
+  background: var(--op-white);
+  border: 4px solid var(--op-black);
+  box-shadow:
+    0 0 0 5px var(--op-white),
+    0 0 0 9px var(--op-black);
+  padding: 3.5rem 2.5rem 2.75rem;
+  margin: 2rem 0 3.5rem;
+  text-align: center;
+}
+
+html[data-theme="opart"] h1 {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.85rem, 7.5vw, 5.25rem);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: var(--op-black);
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+html[data-theme="opart"] .profession {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--op-black);
+  color: var(--op-white);
+  padding: 0.5rem 1.4rem;
+  margin: 0 0 0.85rem;
+}
+
+html[data-theme="opart"] address {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--op-muted);
+}
+
+html[data-theme="opart"] section {
+  max-width: none;
+  background: var(--op-white);
+  border: 4px solid var(--op-black);
+  box-shadow:
+    0 0 0 5px var(--op-white),
+    0 0 0 9px var(--op-black);
+  padding: 2.75rem 2.5rem;
+  margin: 0 0 3.5rem;
+}
+
+html[data-theme="opart"] section.about {
+  padding-top: 2.75rem;
+}
+
+html[data-theme="opart"] section h2 {
+  counter-increment: op-section;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  background: var(--op-black);
+  color: var(--op-white);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1.15rem;
+  margin: 0 0 2rem;
+}
+
+html[data-theme="opart"] section h2::before {
+  content: "0" counter(op-section);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--op-white);
+  color: var(--op-black);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  padding: 0.3rem 0.55rem;
+  flex-shrink: 0;
+}
+
+html[data-theme="opart"] section.about > p {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  margin: 0 0 2.25rem;
+}
+
+html[data-theme="opart"] .three-col-grid {
+  gap: 20px;
+}
+
+html[data-theme="opart"] .three-col-grid > div {
+  border: 2px solid var(--op-black);
+  padding: 1.35rem;
+  background: var(--op-white);
+}
+
+html[data-theme="opart"] .three-col-grid > div > p {
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--op-black);
+}
+
+html[data-theme="opart"] .three-col-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+html[data-theme="opart"] .three-col-grid li {
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 0.28rem 0;
+}
+
+html[data-theme="opart"] .three-col-grid li:not(:has(i))::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--op-black);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+html[data-theme="opart"] .three-col-grid li i {
+  color: var(--op-black);
+  margin-right: 0.35rem;
+}
+
+/* Work Experience */
+html[data-theme="opart"] hr {
+  border: none;
+  height: 10px;
+  margin: 2.5rem 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--op-black) 0 10px,
+    var(--op-white) 10px 20px
+  );
+  border-top: 2px solid var(--op-black);
+  border-bottom: 2px solid var(--op-black);
+}
+
+html[data-theme="opart"] h3 {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 1.55rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.45rem;
+}
+
+html[data-theme="opart"] section:nth-of-type(2) > div > p {
+  font-size: 0.98rem;
+  line-height: 1.62;
+}
+
+html[data-theme="opart"] section:nth-of-type(2) > div > h3 + p {
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.25rem;
+}
+
+html[data-theme="opart"] section:nth-of-type(2) > div > h3 + p + p {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--op-muted);
+  margin: 0 0 1.15rem;
+}
+
+html[data-theme="opart"] section:nth-of-type(2) i {
+  margin-right: 0.35rem;
+}
+
+/* Other Activities & Contact */
+html[data-theme="opart"] section:nth-of-type(3) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+html[data-theme="opart"] section:nth-of-type(3) ul a {
+  display: inline-block;
+  background: var(--op-black);
+  color: var(--op-white);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.7rem 1.5rem;
+  text-decoration: none;
+  border: 2px solid var(--op-black);
+}
+
+html[data-theme="opart"] section:nth-of-type(3) ul a:hover,
+html[data-theme="opart"] section:nth-of-type(3) ul a:focus-visible {
+  background: var(--op-white);
+  color: var(--op-black);
+}
+
+html[data-theme="opart"] section:nth-of-type(4) p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Links */
+html[data-theme="opart"] a {
+  color: var(--op-black);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme="opart"] a:hover,
+html[data-theme="opart"] a:focus-visible {
+  background: var(--op-black);
+  color: var(--op-white);
+  text-decoration: none;
+  outline: none;
+  padding: 1px 5px;
+}
+
+/* Theme Selector */
+html[data-theme="opart"] .theme-selector {
+  background: var(--op-white);
+  border: 3px solid var(--op-black);
+  box-shadow: 0 0 0 3px var(--op-white), 0 0 0 5px var(--op-black);
+  padding: 0.4rem 0.75rem;
+}
+
+html[data-theme="opart"] .theme-stripe-indicator {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background-image: conic-gradient(
+    var(--op-black) 90deg,
+    var(--op-white) 90deg 180deg,
+    var(--op-black) 180deg 270deg,
+    var(--op-white) 270deg
+  );
+  border: 1px solid var(--op-black);
+  flex-shrink: 0;
+}
+
+html[data-theme="opart"] .theme-selector label {
+  font-weight: 800;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--op-black);
+}
+
+html[data-theme="opart"] select {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: var(--op-white);
+  color: var(--op-black);
+  border: 2px solid var(--op-black);
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="opart"] main-container {
+    padding: 4.5rem 1.25rem 3.5rem;
+  }
+
+  html[data-theme="opart"] header {
+    padding: 2.25rem 1.25rem;
+    margin: 1rem 0 2.25rem;
+  }
+
+  html[data-theme="opart"] section {
+    padding: 1.75rem 1.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  html[data-theme="opart"] .theme-selector {
+    right: 1rem;
+    top: 0.75rem;
+  }
+}

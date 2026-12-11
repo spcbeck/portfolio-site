@@ -5,6 +5,7 @@
  */
 
 import { initSupergraphicsCanvas } from './supergraphics-canvas.js';
+import { initOpArtCanvas } from './opart-canvas.js';
 import { initSuprematistCanvas } from './suprematism-canvas.js';
 import { initSkeuomorphicVuMeter, pulseVuMeter } from './skeuomorphic-vu-meter.js';
 import { initBrushedMetalCanvas } from './brushed-metal-canvas.js';
@@ -12,7 +13,19 @@ import { initAquaLiquidCanvas } from './aqua-liquid-canvas.js';
 import { logger } from './logger.js';
 
 // Valid themes and fallback resolution
-export const VALID_THEMES = ['brutalist', 'supergraphics', 'suprematism', 'skeuomorphic', 'functionalist', 'swiss'];
+export const VALID_THEMES = [
+  'brutalist',
+  'supergraphics',
+  'suprematism',
+  'skeuomorphic',
+  'functionalist',
+  'swiss',
+  'constructivism',
+  'destijl',
+  'midcentury',
+  'opart',
+  'memphis',
+];
 
 export function resolveTheme(themeKey) {
   if (themeKey === 'rams') return 'functionalist';
@@ -45,6 +58,7 @@ export function initTheme() {
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
       initSupergraphicsCanvas();
+      initOpArtCanvas();
       initSuprematistCanvas();
       initSkeuomorphicVuMeter();
       initBrushedMetalCanvas();
@@ -57,7 +71,7 @@ export function initTheme() {
  * Malevich Kinetic Parallax Engine (HTML5 Canvas Engine)
  */
 export const initParallax = initSuprematistCanvas;
-export { initSupergraphicsCanvas, initSuprematistCanvas };
+export { initSupergraphicsCanvas, initOpArtCanvas, initSuprematistCanvas };
 
 /**
  * Skeuomorphic Web Audio Plink FX
@@ -171,6 +185,7 @@ export function initFunctionalistSwitch() {
 function bootstrap() {
   initTheme();
   initSupergraphicsCanvas();
+  initOpArtCanvas();
   initParallax();
   initSkeuomorphicVuMeter();
   initBrushedMetalCanvas();

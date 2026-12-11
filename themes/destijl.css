@@ -1,0 +1,433 @@
+/* ==========================================================================
+   De Stijl Theme (1917 Piet Mondrian / Theo van Doesburg Neoplasticism)
+   ========================================================================== */
+
+html[data-theme="destijl"] {
+  --ds-white: #ffffff;
+  --ds-black: #000000;
+  --ds-red: #d40920;
+  --ds-blue: #1356a2;
+  --ds-yellow: #f7d842;
+  counter-reset: ds-section;
+}
+
+html[data-theme="destijl"] body {
+  background-color: var(--ds-white);
+  color: var(--ds-black);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 2rem 1.25rem 4rem;
+  overflow-x: hidden;
+}
+
+html[data-theme="destijl"] main-container {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: auto;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0;
+  border: 8px solid var(--ds-black);
+  background: var(--ds-white);
+}
+
+/* Orthogonal Masthead Cells */
+html[data-theme="destijl"] header {
+  text-align: left;
+  padding: 0;
+  margin: 0;
+}
+
+html[data-theme="destijl"] h1 {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 7.5vw, 5.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--ds-black);
+  background: var(--ds-white);
+  padding: 3.5rem 2.25rem;
+  margin: 0;
+}
+
+html[data-theme="destijl"] .profession {
+  background: var(--ds-red);
+  color: var(--ds-white);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 1.35rem 1.75rem;
+  margin: 0;
+  border-top: 8px solid var(--ds-black);
+}
+
+html[data-theme="destijl"] address {
+  background: var(--ds-yellow);
+  color: var(--ds-black);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.25rem 1.75rem;
+  margin: 0;
+  border-top: 8px solid var(--ds-black);
+}
+
+/* Section Grid Cells */
+html[data-theme="destijl"] section {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  border-top: 8px solid var(--ds-black);
+}
+
+html[data-theme="destijl"] section h2 {
+  counter-increment: ds-section;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  padding: 2rem 1.5rem;
+  margin: 0;
+  border-bottom: 8px solid var(--ds-black);
+}
+
+html[data-theme="destijl"] section h2::before {
+  content: "0" counter(ds-section);
+  display: block;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 0.9;
+  margin-bottom: 0.5rem;
+}
+
+html[data-theme="destijl"] section:nth-of-type(1) h2 {
+  background: var(--ds-blue);
+  color: var(--ds-white);
+}
+
+html[data-theme="destijl"] section:nth-of-type(2) h2 {
+  background: var(--ds-red);
+  color: var(--ds-white);
+}
+
+html[data-theme="destijl"] section:nth-of-type(3) h2 {
+  background: var(--ds-yellow);
+  color: var(--ds-black);
+}
+
+html[data-theme="destijl"] section:nth-of-type(4) h2 {
+  background: var(--ds-black);
+  color: var(--ds-white);
+}
+
+/* Content Inside Right Mondrian Plane */
+html[data-theme="destijl"] section.about > p {
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.6;
+  padding: 2rem 2.25rem;
+  margin: 0;
+  border-bottom: 6px solid var(--ds-black);
+}
+
+html[data-theme="destijl"] .three-col-grid {
+  gap: 0;
+}
+
+html[data-theme="destijl"] .three-col-grid > div {
+  padding: 1.75rem;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 6px solid var(--ds-black);
+}
+
+html[data-theme="destijl"] .three-col-grid > div:nth-child(1) {
+  border-top: 10px solid var(--ds-yellow);
+}
+
+html[data-theme="destijl"] .three-col-grid > div:nth-child(2) {
+  border-top: 10px solid var(--ds-red);
+}
+
+html[data-theme="destijl"] .three-col-grid > div:nth-child(3) {
+  border-top: 10px solid var(--ds-blue);
+}
+
+html[data-theme="destijl"] .three-col-grid > div > p {
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 3px solid var(--ds-black);
+}
+
+html[data-theme="destijl"] .three-col-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+html[data-theme="destijl"] .three-col-grid li {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 0.3rem 0;
+}
+
+html[data-theme="destijl"] .three-col-grid li:not(:has(i))::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--ds-black);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+html[data-theme="destijl"] .three-col-grid li i {
+  color: var(--ds-blue);
+  margin-right: 0.35rem;
+}
+
+/* Work Experience Cells */
+html[data-theme="destijl"] hr {
+  border: none;
+  height: 6px;
+  background: var(--ds-black);
+  margin: 0;
+}
+
+html[data-theme="destijl"] section:nth-of-type(2) > div {
+  padding: 2rem 2.25rem;
+}
+
+html[data-theme="destijl"] h3 {
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+}
+
+html[data-theme="destijl"] section:nth-of-type(2) > div > p {
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+html[data-theme="destijl"] section:nth-of-type(2) > div > h3 + p {
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ds-red);
+  margin: 0 0 0.25rem;
+}
+
+html[data-theme="destijl"] section:nth-of-type(2) > div > h3 + p + p {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ds-blue);
+  margin: 0 0 1.15rem;
+}
+
+html[data-theme="destijl"] section:nth-of-type(2) i {
+  color: var(--ds-black);
+  margin-right: 0.35rem;
+}
+
+/* Other Activities & Contact Cells */
+html[data-theme="destijl"] section:nth-of-type(3) h3 {
+  padding: 1.5rem 2.25rem 0;
+  margin-bottom: 1rem;
+}
+
+html[data-theme="destijl"] section:nth-of-type(3) ul {
+  list-style: none;
+  padding: 0 2.25rem 2rem;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+html[data-theme="destijl"] section:nth-of-type(3) ul a {
+  display: inline-block;
+  background: var(--ds-black);
+  color: var(--ds-white);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+}
+
+html[data-theme="destijl"] section:nth-of-type(3) ul a:hover,
+html[data-theme="destijl"] section:nth-of-type(3) ul a:focus-visible {
+  background: var(--ds-blue);
+  color: var(--ds-white);
+}
+
+html[data-theme="destijl"] section:nth-of-type(4) p {
+  padding: 2.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Links */
+html[data-theme="destijl"] a {
+  color: var(--ds-blue);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme="destijl"] a:hover,
+html[data-theme="destijl"] a:focus-visible {
+  background: var(--ds-yellow);
+  color: var(--ds-black);
+  text-decoration: none;
+  outline: none;
+}
+
+/* Theme Selector */
+html[data-theme="destijl"] .theme-selector {
+  background: var(--ds-white);
+  border: 4px solid var(--ds-black);
+  border-radius: 0;
+  padding: 0.4rem 0.75rem;
+}
+
+html[data-theme="destijl"] .theme-stripe-indicator {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(
+    to right,
+    var(--ds-red) 0% 33%,
+    var(--ds-blue) 33% 66%,
+    var(--ds-yellow) 66% 100%
+  );
+  border: 2px solid var(--ds-black);
+  flex-shrink: 0;
+}
+
+html[data-theme="destijl"] .theme-selector label {
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ds-black);
+}
+
+html[data-theme="destijl"] select {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: var(--ds-white);
+  color: var(--ds-black);
+  border: 2px solid var(--ds-black);
+  border-radius: 0;
+  padding: 0.28rem 0.5rem;
+  cursor: pointer;
+  outline: none;
+}
+
+@media (min-width: 900px) {
+  html[data-theme="destijl"] header {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    grid-template-rows: 1fr auto;
+  }
+
+  html[data-theme="destijl"] h1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    border-right: 8px solid var(--ds-black);
+    display: flex;
+    align-items: center;
+  }
+
+  html[data-theme="destijl"] .profession {
+    grid-column: 2;
+    grid-row: 1;
+    border-top: none;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  html[data-theme="destijl"] address {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  html[data-theme="destijl"] section {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    row-gap: 0;
+    align-items: stretch;
+  }
+
+  html[data-theme="destijl"] section > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    border-right: 8px solid var(--ds-black);
+    border-bottom: none;
+  }
+
+  html[data-theme="destijl"] section > :not(h2) {
+    grid-column: 2;
+  }
+
+  html[data-theme="destijl"] .three-col-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  html[data-theme="destijl"] .three-col-grid > div {
+    border-bottom: none;
+    border-right: 6px solid var(--ds-black);
+  }
+
+  html[data-theme="destijl"] .three-col-grid > div:last-child {
+    border-right: none;
+  }
+}
+
+@media (max-width: 767px) {
+  html[data-theme="destijl"] body {
+    padding: 4.5rem 0.75rem 2.5rem;
+  }
+
+  html[data-theme="destijl"] h1 {
+    padding: 2rem 1.25rem;
+  }
+
+  html[data-theme="destijl"] section.about > p,
+  html[data-theme="destijl"] section:nth-of-type(2) > div,
+  html[data-theme="destijl"] section:nth-of-type(4) p {
+    padding: 1.5rem 1.25rem;
+  }
+
+  html[data-theme="destijl"] section:nth-of-type(3) h3 {
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  html[data-theme="destijl"] section:nth-of-type(3) ul {
+    padding: 0 1.25rem 1.5rem;
+  }
+
+  html[data-theme="destijl"] .theme-selector {
+    right: 0.75rem;
+    top: 0.75rem;
+  }
+}

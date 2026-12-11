@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Mid-Century Modern Theme (1950s Atomic Age / Saul Bass / Palm Springs)
+   ========================================================================== */
+
+html[data-theme="midcentury"] {
+  --mcm-bg: #f6efe2;
+  --mcm-card: #fffaf0;
+  --mcm-walnut: #26211d;
+  --mcm-muted: #685b50;
+  --mcm-teal: #1d8a8a;
+  --mcm-orange: #df5a28;
+  --mcm-olive: #7b8f36;
+  --mcm-mustard: #e6aa2c;
+  counter-reset: mcm-section;
+}
+
+html[data-theme="midcentury"] body {
+  background-color: var(--mcm-bg);
+  background-image: radial-gradient(rgba(29, 138, 138, 0.08) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  color: var(--mcm-walnut);
+  font-family: "Josefin Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+html[data-theme="midcentury"] main-container {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: auto;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* Atomic Boomerang Hero */
+html[data-theme="midcentury"] header {
+  position: relative;
+  text-align: center;
+  background: var(--mcm-teal);
+  color: var(--mcm-card);
+  border-radius: 36px 12px 36px 12px;
+  padding: 3.75rem 2.25rem 3.25rem;
+  margin: 2rem 0 3.5rem;
+  box-shadow: 10px 10px 0 var(--mcm-mustard);
+}
+
+html[data-theme="midcentury"] header::before {
+  content: "✦  ✦  ✦";
+  display: block;
+  font-size: 1rem;
+  letter-spacing: 0.7em;
+  color: var(--mcm-mustard);
+  margin-bottom: 1.25rem;
+}
+
+html[data-theme="midcentury"] h1 {
+  font-family: "Righteous", "Space Grotesk", sans-serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--mcm-card);
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+html[data-theme="midcentury"] .profession {
+  display: inline-block;
+  font-family: "Righteous", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--mcm-mustard);
+  color: var(--mcm-walnut);
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  transform: rotate(-1.5deg);
+  margin: 0 0 1rem;
+}
+
+html[data-theme="midcentury"] address {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 250, 240, 0.9);
+}
+
+/* Sections & Circular Medallion Numerals */
+html[data-theme="midcentury"] section {
+  max-width: none;
+  padding: 2.25rem 0;
+  margin: 0;
+}
+
+html[data-theme="midcentury"] section h2 {
+  counter-increment: mcm-section;
+  font-family: "Righteous", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+  color: var(--mcm-walnut);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.75rem;
+}
+
+html[data-theme="midcentury"] section h2::before {
+  content: counter(mcm-section);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  color: var(--mcm-card);
+  flex-shrink: 0;
+}
+
+html[data-theme="midcentury"] section:nth-of-type(1) h2::before {
+  background: var(--mcm-orange);
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) h2::before {
+  background: var(--mcm-teal);
+}
+
+html[data-theme="midcentury"] section:nth-of-type(3) h2::before {
+  background: var(--mcm-olive);
+}
+
+html[data-theme="midcentury"] section:nth-of-type(4) h2::before {
+  background: var(--mcm-mustard);
+  color: var(--mcm-walnut);
+}
+
+/* About Cards */
+html[data-theme="midcentury"] section.about > p {
+  background: var(--mcm-card);
+  border-radius: 28px 10px 28px 10px;
+  border: 2px solid rgba(38, 33, 29, 0.14);
+  border-left: 10px solid var(--mcm-orange);
+  padding: 1.75rem 2rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  margin: 0 0 2rem;
+}
+
+html[data-theme="midcentury"] .three-col-grid {
+  gap: 20px;
+}
+
+html[data-theme="midcentury"] .three-col-grid > div {
+  background: var(--mcm-card);
+  border-radius: 24px 8px 24px 8px;
+  border: 2px solid rgba(38, 33, 29, 0.14);
+  padding: 1.5rem 1.35rem;
+}
+
+html[data-theme="midcentury"] .three-col-grid > div:nth-child(1) {
+  border-top: 8px solid var(--mcm-teal);
+}
+
+html[data-theme="midcentury"] .three-col-grid > div:nth-child(2) {
+  border-top: 8px solid var(--mcm-orange);
+}
+
+html[data-theme="midcentury"] .three-col-grid > div:nth-child(3) {
+  border-top: 8px solid var(--mcm-olive);
+}
+
+html[data-theme="midcentury"] .three-col-grid > div > p {
+  font-family: "Righteous", sans-serif;
+  font-size: 1.02rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px dashed rgba(38, 33, 29, 0.18);
+  color: var(--mcm-walnut);
+}
+
+html[data-theme="midcentury"] .three-col-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+html[data-theme="midcentury"] .three-col-grid li {
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 0.45rem;
+}
+
+html[data-theme="midcentury"] .three-col-grid li:not(:has(i))::before {
+  content: "✦";
+  color: var(--mcm-orange);
+  font-size: 0.75em;
+  margin-right: 0.5rem;
+}
+
+html[data-theme="midcentury"] .three-col-grid li i {
+  color: var(--mcm-teal);
+  margin-right: 0.35rem;
+}
+
+/* Work Experience */
+html[data-theme="midcentury"] hr {
+  border: none;
+  height: 2px;
+  background: rgba(38, 33, 29, 0.18);
+  margin: 2.25rem auto;
+  width: 65%;
+  position: relative;
+  overflow: visible;
+}
+
+html[data-theme="midcentury"] hr::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--mcm-bg);
+  color: var(--mcm-orange);
+  padding: 0 0.75rem;
+  font-size: 1rem;
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) > div {
+  background: var(--mcm-card);
+  border-radius: 28px 10px 28px 10px;
+  border: 2px solid rgba(38, 33, 29, 0.14);
+  border-top: 8px solid var(--mcm-teal);
+  padding: 1.85rem 2rem;
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) > div:nth-of-type(2) {
+  border-top-color: var(--mcm-orange);
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) > div:nth-of-type(3) {
+  border-top-color: var(--mcm-mustard);
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) > div:nth-of-type(4) {
+  border-top-color: var(--mcm-olive);
+}
+
+html[data-theme="midcentury"] h3 {
+  font-family: "Righteous", sans-serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--mcm-walnut);
+  margin: 0 0 0.45rem;
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) > div > p {
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) > div > h3 + p {
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mcm-orange);
+  margin: 0 0 0.25rem;
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) > div > h3 + p + p {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--mcm-muted);
+  margin: 0 0 1.15rem;
+}
+
+html[data-theme="midcentury"] section:nth-of-type(2) i {
+  color: var(--mcm-teal);
+  margin-right: 0.35rem;
+}
+
+/* Other Activities & Contact */
+html[data-theme="midcentury"] section:nth-of-type(3) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+html[data-theme="midcentury"] section:nth-of-type(3) ul a {
+  display: inline-block;
+  font-family: "Righteous", sans-serif;
+  background: var(--mcm-teal);
+  color: var(--mcm-card);
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--mcm-mustard);
+}
+
+html[data-theme="midcentury"] section:nth-of-type(3) ul a:hover,
+html[data-theme="midcentury"] section:nth-of-type(3) ul a:focus-visible {
+  background: var(--mcm-orange);
+  color: var(--mcm-card);
+}
+
+html[data-theme="midcentury"] section:nth-of-type(4) p {
+  background: var(--mcm-card);
+  border-radius: 28px 10px 28px 10px;
+  border: 2px solid rgba(38, 33, 29, 0.14);
+  border-left: 10px solid var(--mcm-mustard);
+  padding: 1.5rem 2rem;
+  font-size: 1.12rem;
+  margin: 0;
+}
+
+/* Links */
+html[data-theme="midcentury"] a {
+  color: var(--mcm-orange);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--mcm-teal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme="midcentury"] a:hover,
+html[data-theme="midcentury"] a:focus-visible {
+  background: var(--mcm-teal);
+  color: var(--mcm-card);
+  text-decoration: none;
+  outline: none;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* Theme Selector */
+html[data-theme="midcentury"] .theme-selector {
+  background: var(--mcm-card);
+  border: 2px solid var(--mcm-teal);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  box-shadow: 4px 4px 0 var(--mcm-mustard);
+}
+
+html[data-theme="midcentury"] .theme-stripe-indicator {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--mcm-teal) 0% 50%,
+    var(--mcm-orange) 50% 100%
+  );
+  flex-shrink: 0;
+}
+
+html[data-theme="midcentury"] .theme-selector label {
+  font-family: "Righteous", sans-serif;
+  font-size: 0.8rem;
+  color: var(--mcm-walnut);
+}
+
+html[data-theme="midcentury"] select {
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  background: var(--mcm-bg);
+  color: var(--mcm-walnut);
+  border: 1.5px solid var(--mcm-teal);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  cursor: pointer;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="midcentury"] main-container {
+    padding: 4rem 1rem 3.5rem;
+  }
+
+  html[data-theme="midcentury"] header {
+    padding: 2.75rem 1.25rem 2.25rem;
+    margin-top: 1.25rem;
+  }
+
+  html[data-theme="midcentury"] section:nth-of-type(2) > div {
+    padding: 1.5rem 1.25rem;
+  }
+
+  html[data-theme="midcentury"] .theme-selector {
+    right: 1rem;
+    top: 0.75rem;
+  }
+}

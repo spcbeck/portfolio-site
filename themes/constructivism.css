@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Constructivism Theme (1920s Rodchenko / El Lissitzky Agitprop Poster)
+   ========================================================================== */
+
+html[data-theme="constructivism"] {
+  --con-bg: #efe6d5;
+  --con-card: #f7f0e2;
+  --con-ink: #141210;
+  --con-red: #cc1f1a;
+  --con-muted: #524b42;
+  counter-reset: con-section;
+}
+
+html[data-theme="constructivism"] body {
+  background-color: var(--con-bg);
+  background-image:
+    linear-gradient(
+      148deg,
+      rgba(204, 31, 26, 0.14) 0% 24%,
+      transparent 24% 100%
+    ),
+    linear-gradient(
+      -26deg,
+      rgba(20, 18, 16, 0.07) 0% 18%,
+      transparent 18% 100%
+    );
+  color: var(--con-ink);
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+html[data-theme="constructivism"] main-container {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: auto;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* Diagonal Poster Masthead */
+html[data-theme="constructivism"] header {
+  position: relative;
+  text-align: left;
+  padding: 4rem 0 3rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 8px solid var(--con-ink);
+}
+
+html[data-theme="constructivism"] header::before {
+  content: "";
+  position: absolute;
+  top: 2.25rem;
+  right: 0;
+  width: min(260px, 42vw);
+  height: 18px;
+  background: var(--con-red);
+  transform: skewX(-28deg);
+}
+
+html[data-theme="constructivism"] h1 {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.25rem, 9.5vw, 7rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  background: var(--con-ink);
+  color: var(--con-bg);
+  padding: 0.9rem 1.75rem;
+  margin: 0 0 1.5rem;
+  box-shadow: 12px 12px 0 var(--con-red);
+  transform: rotate(-1.4deg);
+}
+
+html[data-theme="constructivism"] .profession {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--con-red);
+  color: #ffffff;
+  padding: 0.45rem 1.25rem;
+  margin: 0 0 0.85rem;
+  border: 3px solid var(--con-ink);
+}
+
+html[data-theme="constructivism"] address {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--con-ink);
+}
+
+/* Sections & Agitprop Bars */
+html[data-theme="constructivism"] section {
+  max-width: none;
+  padding: 3rem 0;
+  margin: 0;
+}
+
+html[data-theme="constructivism"] section h2 {
+  counter-increment: con-section;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  background: var(--con-ink);
+  color: var(--con-bg);
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  margin: 0 0 2rem;
+  border: 4px solid var(--con-ink);
+  box-shadow: 7px 7px 0 var(--con-red);
+}
+
+html[data-theme="constructivism"] section h2::before {
+  content: "0" counter(con-section);
+  background: var(--con-red);
+  color: #ffffff;
+  padding: 0.55rem 0.95rem;
+  display: flex;
+  align-items: center;
+  border-right: 4px solid var(--con-ink);
+}
+
+html[data-theme="constructivism"] section h2 {
+  padding-right: 1.4rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* About Statement & Three-Column Grid */
+html[data-theme="constructivism"] section.about > p {
+  background: var(--con-card);
+  border: 4px solid var(--con-ink);
+  border-left: 14px solid var(--con-red);
+  padding: 1.5rem 1.75rem;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+
+html[data-theme="constructivism"] .three-col-grid {
+  gap: 20px;
+}
+
+html[data-theme="constructivism"] .three-col-grid > div {
+  background: var(--con-card);
+  border: 4px solid var(--con-ink);
+  padding: 1.25rem 1.35rem;
+  box-shadow: 6px 6px 0 var(--con-ink);
+}
+
+html[data-theme="constructivism"] .three-col-grid > div > p {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--con-red);
+}
+
+html[data-theme="constructivism"] .three-col-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+html[data-theme="constructivism"] .three-col-grid li {
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 0.45rem;
+}
+
+html[data-theme="constructivism"] .three-col-grid li:not(:has(i))::before {
+  content: "▸";
+  color: var(--con-red);
+  font-weight: 900;
+  margin-right: 0.45rem;
+}
+
+html[data-theme="constructivism"] .three-col-grid li i {
+  color: var(--con-red);
+  margin-right: 0.35rem;
+}
+
+/* Work Experience */
+html[data-theme="constructivism"] hr {
+  border: none;
+  height: 12px;
+  margin: 2.5rem 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--con-ink) 0 12px,
+    var(--con-red) 12px 24px
+  );
+  border: 2px solid var(--con-ink);
+}
+
+html[data-theme="constructivism"] section:nth-of-type(2) > div {
+  background: var(--con-card);
+  border: 4px solid var(--con-ink);
+  padding: 1.75rem;
+  box-shadow: 7px 7px 0 var(--con-ink);
+}
+
+html[data-theme="constructivism"] h3 {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 1.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--con-ink);
+  color: var(--con-bg);
+  padding: 0.35rem 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+html[data-theme="constructivism"] section:nth-of-type(2) > div > p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+html[data-theme="constructivism"] section:nth-of-type(2) > div > h3 + p {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--con-red);
+  margin: 0 0 0.25rem;
+}
+
+html[data-theme="constructivism"] section:nth-of-type(2) > div > h3 + p + p {
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--con-muted);
+  margin: 0 0 1.15rem;
+}
+
+html[data-theme="constructivism"] section:nth-of-type(2) i {
+  color: var(--con-ink);
+  margin-right: 0.35rem;
+}
+
+/* Other Activities & Contact */
+html[data-theme="constructivism"] section:nth-of-type(3) h3 {
+  margin-bottom: 1.25rem;
+}
+
+html[data-theme="constructivism"] section:nth-of-type(3) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+html[data-theme="constructivism"] section:nth-of-type(3) ul a {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--con-red);
+  color: #ffffff;
+  border: 3px solid var(--con-ink);
+  padding: 0.7rem 1.5rem;
+  text-decoration: none;
+  box-shadow: 5px 5px 0 var(--con-ink);
+}
+
+html[data-theme="constructivism"] section:nth-of-type(3) ul a:hover,
+html[data-theme="constructivism"] section:nth-of-type(3) ul a:focus-visible {
+  background: var(--con-ink);
+  color: var(--con-bg);
+}
+
+html[data-theme="constructivism"] section:nth-of-type(4) p {
+  background: var(--con-card);
+  border: 4px solid var(--con-ink);
+  border-left: 14px solid var(--con-red);
+  padding: 1.5rem 1.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Links */
+html[data-theme="constructivism"] a {
+  color: var(--con-red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+html[data-theme="constructivism"] a:hover,
+html[data-theme="constructivism"] a:focus-visible {
+  background: var(--con-ink);
+  color: var(--con-bg);
+  text-decoration: none;
+  outline: none;
+  padding: 1px 4px;
+}
+
+/* Theme Selector */
+html[data-theme="constructivism"] .theme-selector {
+  background: var(--con-ink);
+  border: 3px solid var(--con-ink);
+  box-shadow: 4px 4px 0 var(--con-red);
+  padding: 0.4rem 0.75rem;
+}
+
+html[data-theme="constructivism"] .theme-stripe-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--con-red);
+  flex-shrink: 0;
+}
+
+html[data-theme="constructivism"] .theme-selector label {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--con-bg);
+}
+
+html[data-theme="constructivism"] select {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--con-bg);
+  color: var(--con-ink);
+  border: 2px solid var(--con-red);
+  padding: 0.28rem 0.5rem;
+  cursor: pointer;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="constructivism"] main-container {
+    padding: 4rem 1rem 3.5rem;
+  }
+
+  html[data-theme="constructivism"] header {
+    padding-top: 2.5rem;
+  }
+
+  html[data-theme="constructivism"] h1 {
+    transform: none;
+    box-shadow: 7px 7px 0 var(--con-red);
+  }
+
+  html[data-theme="constructivism"] .theme-selector {
+    right: 1rem;
+    top: 0.75rem;
+  }
+}

@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Memphis Group Theme (1981 Ettore Sottsass Milan Postmodernism)
+   ========================================================================== */
+
+html[data-theme="memphis"] {
+  --mem-bg: #fdf4e7;
+  --mem-card: #ffffff;
+  --mem-ink: #111111;
+  --mem-cyan: #00c4d4;
+  --mem-pink: #ff4f87;
+  --mem-yellow: #ffd93d;
+  --mem-violet: #6c3ce9;
+  --mem-muted: #4b4640;
+  counter-reset: mem-section;
+}
+
+html[data-theme="memphis"] body {
+  background-color: var(--mem-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M12 22 q8 -8 16 0 t16 0' fill='none' stroke='%2300c4d4' stroke-width='2.5' stroke-opacity='0.35'/%3E%3Ccircle cx='90' cy='24' r='4.5' fill='%23ff4f87' fill-opacity='0.3'/%3E%3Cpolygon points='26,88 34,74 42,88' fill='none' stroke='%236c3ce9' stroke-width='2.5' stroke-opacity='0.3'/%3E%3Crect x='82' y='78' width='11' height='11' transform='rotate(24 87 83)' fill='%23ffd93d' fill-opacity='0.45'/%3E%3C/svg%3E");
+  color: var(--mem-ink);
+  font-family: "Space Grotesk", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+html[data-theme="memphis"] main-container {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: auto;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem 5rem;
+}
+
+/* Playful Postmodern Masthead */
+html[data-theme="memphis"] header {
+  position: relative;
+  text-align: center;
+  background: var(--mem-card);
+  border: 4px solid var(--mem-ink);
+  box-shadow: 10px 10px 0 var(--mem-cyan);
+  padding: 3.5rem 2rem 3rem;
+  margin: 2rem 0 3.5rem;
+}
+
+html[data-theme="memphis"] header::before {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 14px;
+  margin: 0 auto 1.5rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--mem-ink) 0 6px,
+    var(--mem-card) 6px 12px
+  );
+  border: 2px solid var(--mem-ink);
+}
+
+html[data-theme="memphis"] h1 {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 5.75rem);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  color: var(--mem-ink);
+  text-shadow:
+    4px 4px 0 var(--mem-cyan),
+    8px 8px 0 var(--mem-pink);
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+html[data-theme="memphis"] .profession {
+  display: inline-block;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--mem-violet);
+  color: #ffffff;
+  border: 3px solid var(--mem-ink);
+  box-shadow: 5px 5px 0 var(--mem-yellow);
+  padding: 0.5rem 1.4rem;
+  margin: 0 0 1rem;
+}
+
+html[data-theme="memphis"] address {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mem-muted);
+}
+
+/* Sections */
+html[data-theme="memphis"] section {
+  max-width: none;
+  padding: 2.25rem 0;
+  margin: 0;
+}
+
+html[data-theme="memphis"] section h2 {
+  counter-increment: mem-section;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--mem-yellow);
+  border: 3px solid var(--mem-ink);
+  box-shadow: 6px 6px 0 var(--mem-ink);
+  padding: 0.45rem 1.25rem;
+  margin: 0 0 2rem;
+}
+
+html[data-theme="memphis"] section h2::before {
+  content: "0" counter(mem-section);
+  background: var(--mem-pink);
+  color: #ffffff;
+  border: 2px solid var(--mem-ink);
+  padding: 0.15rem 0.5rem;
+  font-size: 1.15rem;
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) h2::before {
+  background: var(--mem-cyan);
+  color: var(--mem-ink);
+}
+
+html[data-theme="memphis"] section:nth-of-type(3) h2::before {
+  background: var(--mem-violet);
+  color: #ffffff;
+}
+
+html[data-theme="memphis"] section:nth-of-type(4) h2::before {
+  background: var(--mem-ink);
+  color: var(--mem-yellow);
+}
+
+/* About Cards */
+html[data-theme="memphis"] section.about > p {
+  background: var(--mem-card);
+  border: 3px solid var(--mem-ink);
+  box-shadow: 7px 7px 0 var(--mem-pink);
+  padding: 1.65rem 1.85rem;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  margin: 0 0 2.25rem;
+}
+
+html[data-theme="memphis"] .three-col-grid {
+  gap: 22px;
+}
+
+html[data-theme="memphis"] .three-col-grid > div {
+  background: var(--mem-card);
+  border: 3px solid var(--mem-ink);
+  padding: 1.5rem 1.35rem;
+}
+
+html[data-theme="memphis"] .three-col-grid > div:nth-child(1) {
+  box-shadow: 7px 7px 0 var(--mem-cyan);
+}
+
+html[data-theme="memphis"] .three-col-grid > div:nth-child(2) {
+  box-shadow: 7px 7px 0 var(--mem-yellow);
+}
+
+html[data-theme="memphis"] .three-col-grid > div:nth-child(3) {
+  box-shadow: 7px 7px 0 var(--mem-violet);
+}
+
+html[data-theme="memphis"] .three-col-grid > div > p {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 3px solid var(--mem-ink);
+}
+
+html[data-theme="memphis"] .three-col-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+html[data-theme="memphis"] .three-col-grid li {
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 0.45rem;
+}
+
+html[data-theme="memphis"] .three-col-grid li:not(:has(i))::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--mem-pink);
+  border: 1.5px solid var(--mem-ink);
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+html[data-theme="memphis"] .three-col-grid li i {
+  color: var(--mem-violet);
+  margin-right: 0.35rem;
+}
+
+/* Work Experience with Zebra Stripe Bars */
+html[data-theme="memphis"] hr {
+  border: none;
+  height: 12px;
+  margin: 2.5rem 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--mem-ink) 0 6px,
+    var(--mem-card) 6px 12px
+  );
+  border: 2px solid var(--mem-ink);
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) > div {
+  background: var(--mem-card);
+  border: 3px solid var(--mem-ink);
+  border-left: 14px solid var(--mem-cyan);
+  box-shadow: 8px 8px 0 var(--mem-pink);
+  padding: 1.85rem;
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) > div:nth-of-type(2) {
+  border-left-color: var(--mem-yellow);
+  box-shadow: 8px 8px 0 var(--mem-violet);
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) > div:nth-of-type(3) {
+  border-left-color: var(--mem-pink);
+  box-shadow: 8px 8px 0 var(--mem-cyan);
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) > div:nth-of-type(4) {
+  border-left-color: var(--mem-violet);
+  box-shadow: 8px 8px 0 var(--mem-yellow);
+}
+
+html[data-theme="memphis"] h3 {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 1.55rem;
+  text-transform: uppercase;
+  margin: 0 0 0.45rem;
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) > div > p {
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) > div > h3 + p {
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  color: var(--mem-violet);
+  margin: 0 0 0.25rem;
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) > div > h3 + p + p {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mem-muted);
+  margin: 0 0 1.15rem;
+}
+
+html[data-theme="memphis"] section:nth-of-type(2) i {
+  color: var(--mem-pink);
+  margin-right: 0.35rem;
+}
+
+/* Other Activities & Contact */
+html[data-theme="memphis"] section:nth-of-type(3) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+html[data-theme="memphis"] section:nth-of-type(3) ul a {
+  display: inline-block;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--mem-cyan);
+  color: var(--mem-ink);
+  border: 3px solid var(--mem-ink);
+  box-shadow: 5px 5px 0 var(--mem-ink);
+  padding: 0.7rem 1.5rem;
+  text-decoration: none;
+}
+
+html[data-theme="memphis"] section:nth-of-type(3) ul a:hover,
+html[data-theme="memphis"] section:nth-of-type(3) ul a:focus-visible {
+  background: var(--mem-pink);
+  color: #ffffff;
+}
+
+html[data-theme="memphis"] section:nth-of-type(4) p {
+  background: var(--mem-card);
+  border: 3px solid var(--mem-ink);
+  box-shadow: 7px 7px 0 var(--mem-cyan);
+  padding: 1.5rem 1.85rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Links */
+html[data-theme="memphis"] a {
+  color: var(--mem-violet);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--mem-pink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme="memphis"] a:hover,
+html[data-theme="memphis"] a:focus-visible {
+  background: var(--mem-yellow);
+  color: var(--mem-ink);
+  text-decoration: none;
+  outline: none;
+  padding: 1px 5px;
+}
+
+/* Theme Selector */
+html[data-theme="memphis"] .theme-selector {
+  background: var(--mem-card);
+  border: 3px solid var(--mem-ink);
+  box-shadow: 4px 4px 0 var(--mem-pink);
+  padding: 0.4rem 0.75rem;
+}
+
+html[data-theme="memphis"] .theme-stripe-indicator {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(
+    90deg,
+    var(--mem-cyan) 0% 33%,
+    var(--mem-pink) 33% 66%,
+    var(--mem-yellow) 66% 100%
+  );
+  border: 2px solid var(--mem-ink);
+  flex-shrink: 0;
+}
+
+html[data-theme="memphis"] .theme-selector label {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--mem-ink);
+}
+
+html[data-theme="memphis"] select {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: var(--mem-yellow);
+  color: var(--mem-ink);
+  border: 2px solid var(--mem-ink);
+  padding: 0.25rem 0.45rem;
+  cursor: pointer;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="memphis"] main-container {
+    padding: 4.5rem 1rem 3.5rem;
+  }
+
+  html[data-theme="memphis"] header {
+    padding: 2.5rem 1.25rem 2rem;
+    margin-top: 1rem;
+  }
+
+  html[data-theme="memphis"] section:nth-of-type(2) > div {
+    padding: 1.5rem 1.25rem;
+  }
+
+  html[data-theme="memphis"] .theme-selector {
+    right: 1rem;
+    top: 0.75rem;
+  }
+}
