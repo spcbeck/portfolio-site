@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinook Music Store API — API Reference</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f3ee;
+  --ink: #000000;
+  --muted: #525252;
+  --border: #000000;
+  --grid: #d4d4d4;
+  --blue: #0047ab;
+  --red: #d62828;
+  --yellow: #eab308;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand-mark {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.brand-mark span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+.mark-red { background: var(--red); }
+.mark-yellow { background: var(--yellow); }
+.mark-blue { background: var(--blue); }
+.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.meta-line {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.spec-link {
+  display: inline-block;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.spec-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.nav-group { margin-bottom: 18px; }
+.nav-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin-bottom: 6px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.nav-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.main {
+  padding: 36px 44px 64px;
+  max-width: 1060px;
+}
+.hero {
+  border: 2px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: var(--bg);
+}
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.version-pill {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+}
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+  margin: 36px 0 18px;
+}
+.servers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.server-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.badge {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: #ffffff;
+}
+.badge-sm { min-width: 46px; font-size: 10px; padding: 1px 5px; }
+.m-get { background: var(--blue); }
+.m-post { background: var(--red); }
+.m-patch, .m-put { background: var(--yellow); color: var(--ink); }
+.m-delete { background: var(--ink); color: #ffffff; }
+.card {
+  border: 2px solid var(--border);
+  margin-bottom: 20px;
+  background: var(--bg);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.op-path { font-weight: 700; font-size: 14px; }
+.op-summary { color: var(--muted); font-size: 14px; margin-left: auto; }
+.card-body { padding: 16px; }
+.card-desc { margin: 0 0 14px; color: var(--ink); }
+.sublabel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 14px 0 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--grid);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-color: var(--border);
+}
+details {
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  background: var(--bg);
+}
+summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] summary { border-bottom: 1px solid var(--border); }
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: #fafafa;
+  line-height: 1.45;
+}
+.status-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg);
+}
+.req-flag { color: var(--red); font-weight: 800; font-size: 11px; }
+.deprecated-tag {
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--border); }
+  .main { padding: 24px 18px 48px; }
+  .op-summary { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand-mark"><span class="mark-red"></span><span class="mark-yellow"></span><span class="mark-blue"></span></div>
+<h1>Chinook Music Store API</h1>
+<div class="meta-line">v0.1.0 &middot; JSON:API v1.1</div>
+<a class="spec-link" href="openapi.json">OpenAPI 3.1 JSON</a>
+<div class="nav-group">
+<div class="nav-title">Endpoints</div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#op-0"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/artists</span></a></li>
+<li><a class="nav-item" href="#op-1"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/artists/{id}</span></a></li>
+<li><a class="nav-item" href="#op-2"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/albums</span></a></li>
+<li><a class="nav-item" href="#op-3"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/albums/{id}</span></a></li>
+<li><a class="nav-item" href="#op-4"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/tracks</span></a></li>
+<li><a class="nav-item" href="#op-5"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/tracks/{id}</span></a></li>
+<li><a class="nav-item" href="#op-6"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/genres</span></a></li>
+<li><a class="nav-item" href="#op-7"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/genres/{id}</span></a></li>
+<li><a class="nav-item" href="#op-8"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/media-types</span></a></li>
+<li><a class="nav-item" href="#op-9"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/media-types/{id}</span></a></li>
+<li><a class="nav-item" href="#op-10"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/playlists</span></a></li>
+<li><a class="nav-item" href="#op-11"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/playlists/{id}</span></a></li>
+<li><a class="nav-item" href="#op-12"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/api/playlists</span></a></li>
+<li><a class="nav-item" href="#op-13"><span class="badge badge-sm m-patch">PATCH</span><span class="nav-path">/api/playlists/{id}</span></a></li>
+<li><a class="nav-item" href="#op-14"><span class="badge badge-sm m-delete">DELETE</span><span class="nav-path">/api/playlists/{id}</span></a></li>
+<li><a class="nav-item" href="#op-15"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/playlists/{id}/tracks</span></a></li>
+<li><a class="nav-item" href="#op-16"><span class="badge badge-sm m-get">GET</span><span class="nav-path">/api/playlists/{id}/relationships/tracks</span></a></li>
+<li><a class="nav-item" href="#op-17"><span class="badge badge-sm m-post">POST</span><span class="nav-path">/api/playlists/{id}/relationships/tracks</span></a></li>
+<li><a class="nav-item" href="#op-18"><span class="badge badge-sm m-patch">PATCH</span><span class="nav-path">/api/playlists/{id}/relationships/tracks</span></a></li>
+<li><a class="nav-item" href="#op-19"><span class="badge badge-sm m-delete">DELETE</span><span class="nav-path">/api/playlists/{id}/relationships/tracks</span></a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-title">Resources</div>
+<ul class="nav-list">
+<li><a class="nav-item" href="#res-artists"><code>artists</code></a></li>
+<li><a class="nav-item" href="#res-albums"><code>albums</code></a></li>
+<li><a class="nav-item" href="#res-genres"><code>genres</code></a></li>
+<li><a class="nav-item" href="#res-media-types"><code>media-types</code></a></li>
+<li><a class="nav-item" href="#res-tracks"><code>tracks</code></a></li>
+<li><a class="nav-item" href="#res-playlists"><code>playlists</code></a></li>
+</ul>
+</div>
+</aside>
+<main class="main">
+<section class="hero">
+<div class="hero-header">
+<h2>Chinook Music Store API</h2>
+<span class="version-pill">OpenAPI 3.1.0 &middot; v0.1.0</span>
+</div>
+<p>JSON:API v1.1 + OpenAPI 3.1 demo API backed by the Chinook SQLite database.</p>
+<div class="servers">
+<div class="server-chip"><code>http://localhost:3000</code></div>
+</div>
+</section>
+<h3 class="section-heading">Endpoints</h3>
+<article class="card" id="op-0">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/artists</code>
+<span class="op-summary">List artists</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (albums).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, id, -id).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name, albums).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist).</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against artist name (case-insensitive)</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+      }
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-1">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/artists/{id}</code>
+<span class="op-summary">Get artist</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (albums).</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-2">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/albums</code>
+<span class="op-summary">List albums</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (artist, tracks).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (title, -title, id, -id).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist, tracks).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name).</td></tr>
+<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `tracks` (name, milliseconds, unit_price).</td></tr>
+<tr><td><code>filter[title]</code></td><td>query</td><td><code>string</code></td><td>Substring match against album title</td></tr>
+<tr><td><code>filter[artist_id]</code></td><td>query</td><td><code>string</code></td><td>Filter albums by ArtistId</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+      }
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;oneOf&quot;: [
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-3">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/albums/{id}</code>
+<span class="op-summary">Get album</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (artist, tracks).</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;oneOf&quot;: [
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-4">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/tracks</code>
+<span class="op-summary">List tracks</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (album, album.artist, genre, media-type).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, milliseconds, -milliseconds, unit_price, -unit_price, id, -id).</td></tr>
+<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `tracks` (name, composer, milliseconds, bytes, unit_price, album, genre, media-type).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name).</td></tr>
+<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `genres` (name).</td></tr>
+<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `media-types` (name).</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against track name</td></tr>
+<tr><td><code>filter[genre_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by GenreId</td></tr>
+<tr><td><code>filter[album_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by AlbumId</td></tr>
+<tr><td><code>filter[media_type_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by MediaTypeId</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+      }
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;oneOf&quot;: [
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeResource&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-5">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/tracks/{id}</code>
+<span class="op-summary">Get track</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (album, album.artist, genre, media-type).</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;oneOf&quot;: [
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeResource&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-6">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/genres</code>
+<span class="op-summary">List genres</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, id, -id).</td></tr>
+<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `genres` (name).</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against genre name</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-7">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/genres/{id}</code>
+<span class="op-summary">Get genre</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/GenreDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-8">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/media-types</code>
+<span class="op-summary">List media types</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, id, -id).</td></tr>
+<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `media-types` (name).</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeResource&quot;
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-9">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/media-types/{id}</code>
+<span class="op-summary">Get media type</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-10">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/playlists</code>
+<span class="op-summary">List playlists</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (tracks, tracks.album, tracks.album.artist, tracks.genre).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, id, -id).</td></tr>
+<tr><td><code>fields[playlists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `playlists` (name, tracks).</td></tr>
+<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `tracks` (name, milliseconds, unit_price, album, genre).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name).</td></tr>
+<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `genres` (name).</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against playlist name</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/PlaylistResource&quot;
+      }
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;oneOf&quot;: [
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-11">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/playlists/{id}</code>
+<span class="op-summary">Get playlist</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (tracks, tracks.album, tracks.album.artist, tracks.genre).</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/PlaylistResource&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;oneOf&quot;: [
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-12">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/api/playlists</code>
+<span class="op-summary">Create playlist</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;const&quot;: &quot;playlists&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;name&quot;
+          ]
+        },
+        &quot;relationships&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;tracks&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;data&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                      &quot;type&quot;: {
+                        &quot;type&quot;: &quot;string&quot;,
+                        &quot;const&quot;: &quot;tracks&quot;
+                      },
+                      &quot;id&quot;: {
+                        &quot;type&quot;: &quot;string&quot;
+                      }
+                    },
+                    &quot;required&quot;: [
+                      &quot;type&quot;,
+                      &quot;id&quot;
+                    ]
+                  }
+                },
+                &quot;links&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+                },
+                &quot;meta&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;additionalProperties&quot;: true
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;,
+        &quot;attributes&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">201</span>Created</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/PlaylistDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-13">
+<div class="card-head">
+<span class="badge m-patch">PATCH</span>
+<code class="op-path">/api/playlists/{id}</code>
+<span class="op-summary">Rename playlist</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;const&quot;: &quot;playlists&quot;
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;attributes&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;name&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            }
+          }
+        },
+        &quot;relationships&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;tracks&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;data&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                      &quot;type&quot;: {
+                        &quot;type&quot;: &quot;string&quot;,
+                        &quot;const&quot;: &quot;tracks&quot;
+                      },
+                      &quot;id&quot;: {
+                        &quot;type&quot;: &quot;string&quot;
+                      }
+                    },
+                    &quot;required&quot;: [
+                      &quot;type&quot;,
+                      &quot;id&quot;
+                    ]
+                  }
+                },
+                &quot;links&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+                },
+                &quot;meta&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;additionalProperties&quot;: true
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;,
+        &quot;id&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/PlaylistDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-14">
+<div class="card-head">
+<span class="badge m-delete">DELETE</span>
+<code class="op-path">/api/playlists/{id}</code>
+<span class="op-summary">Delete playlist</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<div style="padding:6px 0"><span class="status-tag">204</span>No Content</div>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-15">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/playlists/{id}/tracks</code>
+<span class="op-summary">List tracks in playlist</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+<tr><td><code>include</code></td><td>query</td><td><code>string</code></td><td>Comma-separated relationship paths to include (album, album.artist, genre, media-type).</td></tr>
+<tr><td><code>sort</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sort fields; prefix with `-` for descending (name, -name, milliseconds, -milliseconds, unit_price, -unit_price, id, -id).</td></tr>
+<tr><td><code>fields[tracks]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `tracks` (name, composer, milliseconds, bytes, unit_price, album, genre, media-type).</td></tr>
+<tr><td><code>fields[albums]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `albums` (title, artist).</td></tr>
+<tr><td><code>fields[artists]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `artists` (name).</td></tr>
+<tr><td><code>fields[genres]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `genres` (name).</td></tr>
+<tr><td><code>fields[media-types]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for `media-types` (name).</td></tr>
+<tr><td><code>filter[name]</code></td><td>query</td><td><code>string</code></td><td>Substring match against track name</td></tr>
+<tr><td><code>filter[genre_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by GenreId</td></tr>
+<tr><td><code>filter[album_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by AlbumId</td></tr>
+<tr><td><code>filter[media_type_id]</code></td><td>query</td><td><code>string</code></td><td>Filter tracks by MediaTypeId</td></tr>
+<tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
+<tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/TrackResource&quot;
+      }
+    },
+    &quot;included&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;oneOf&quot;: [
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/AlbumResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/ArtistResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/GenreResource&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/components/schemas/MediaTypeResource&quot;
+          }
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/PaginationLinks&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-16">
+<div class="card-head">
+<span class="badge m-get">GET</span>
+<code class="op-path">/api/playlists/{id}/relationships/tracks</code>
+<span class="op-summary">Get playlist track linkage</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;tracks&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;id&quot;
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">406</span>Not Acceptable — Accept header rejects application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-17">
+<div class="card-head">
+<span class="badge m-post">POST</span>
+<code class="op-path">/api/playlists/{id}/relationships/tracks</code>
+<span class="op-summary">Add tracks to playlist</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;tracks&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;id&quot;
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;tracks&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;id&quot;
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-18">
+<div class="card-head">
+<span class="badge m-patch">PATCH</span>
+<code class="op-path">/api/playlists/{id}/relationships/tracks</code>
+<span class="op-summary">Replace playlist tracks</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;tracks&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;id&quot;
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;tracks&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;id&quot;
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">422</span>Unprocessable Entity — validation failed</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<article class="card" id="op-19">
+<div class="card-head">
+<span class="badge m-delete">DELETE</span>
+<code class="op-path">/api/playlists/{id}/relationships/tracks</code>
+<span class="op-summary">Remove tracks from playlist</span>
+</div>
+<div class="card-body">
+<div class="sublabel">Parameters</div>
+<table>
+<thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="req-flag">*</span></td><td>path</td><td><code>string</code></td><td>Resource identifier `id`.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Request Body (<code>application/vnd.api+json</code>)</div>
+<details><summary>Payload Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;tracks&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;id&quot;
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<div class="sublabel">Responses</div>
+<details><summary><span class="status-tag">200</span>OK</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;jsonapi&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/JsonApiObject&quot;
+    },
+    &quot;data&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;tracks&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;id&quot;
+        ]
+      }
+    },
+    &quot;links&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/Links&quot;
+    },
+    &quot;meta&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: true
+    }
+  },
+  &quot;required&quot;: [
+    &quot;data&quot;
+  ]
+}</pre></details>
+<details><summary><span class="status-tag">400</span>Bad Request — invalid query parameters or malformed JSON:API payload</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">404</span>Not Found</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+<details><summary><span class="status-tag">415</span>Unsupported Media Type — Content-Type must be application/vnd.api+json</summary><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ErrorDocument&quot;
+}</pre></details>
+</div>
+</article>
+<h3 class="section-heading">Resources</h3>
+<article class="card" id="res-artists">
+<div class="card-head"><code class="op-path">artists</code><span class="op-summary">Schema: <code>ArtistResource</code></span></div>
+<div class="card-body">
+<p class="card-desc">Recording artist or band.</p>
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string | null</code></td><td></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>albums</code></td><td>to-many</td><td><code>albums</code></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-albums">
+<div class="card-head"><code class="op-path">albums</code><span class="op-summary">Schema: <code>AlbumResource</code></span></div>
+<div class="card-body">
+<p class="card-desc">Studio or live album by an artist.</p>
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td><code>string</code></td><td></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>artist</code></td><td>to-one</td><td><code>artists</code></td><td></td></tr>
+<tr><td><code>tracks</code></td><td>to-many</td><td><code>tracks</code></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-genres">
+<div class="card-head"><code class="op-path">genres</code><span class="op-summary">Schema: <code>GenreResource</code></span></div>
+<div class="card-body">
+<p class="card-desc">Musical genre taxonomy.</p>
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string | null</code></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-media-types">
+<div class="card-head"><code class="op-path">media-types</code><span class="op-summary">Schema: <code>MediaTypeResource</code></span></div>
+<div class="card-body">
+<p class="card-desc">Audio encoding / distribution format.</p>
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string | null</code></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-tracks">
+<div class="card-head"><code class="op-path">tracks</code><span class="op-summary">Schema: <code>TrackResource</code></span></div>
+<div class="card-body">
+<p class="card-desc">Individual audio track.</p>
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string</code></td><td></td></tr>
+<tr><td><code>composer</code></td><td><code>string | null</code></td><td></td></tr>
+<tr><td><code>milliseconds</code></td><td><code>integer</code></td><td>Track duration in milliseconds.</td></tr>
+<tr><td><code>bytes</code></td><td><code>integer | null</code></td><td></td></tr>
+<tr><td><code>unit_price</code></td><td><code>number</code></td><td>Unit price in USD.</td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>album</code></td><td>to-one</td><td><code>albums</code></td><td></td></tr>
+<tr><td><code>genre</code></td><td>to-one</td><td><code>genres</code></td><td></td></tr>
+<tr><td><code>media-type</code></td><td>to-one</td><td><code>media-types</code></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<article class="card" id="res-playlists">
+<div class="card-head"><code class="op-path">playlists</code><span class="op-summary">Schema: <code>PlaylistResource</code></span></div>
+<div class="card-body">
+<p class="card-desc">Curated playlist of tracks.</p>
+<div class="sublabel">Attributes</div>
+<table>
+<thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>string | null</code></td><td></td></tr>
+</tbody>
+</table>
+<div class="sublabel">Relationships</div>
+<table>
+<thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>tracks</code></td><td>to-many</td><td><code>tracks</code></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</article>
+</main>
+</div>
+</body>
+</html>
