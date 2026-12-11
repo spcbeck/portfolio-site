@@ -125,10 +125,22 @@ select {
   --functionalist-muted: #635e55;
   --functionalist-orange: #ff5722;
   --functionalist-orange-deep: #e64a19;
+
+  /* Swiss International Style Design Tokens (Zurich / Basel, 1957) */
+  --swiss-bg: #f4f4f0;
+  --swiss-ink: #0a0a0a;
+  --swiss-muted: #555552;
+  --swiss-green: #007d3c;
+  --swiss-hairline: rgba(10, 10, 10, 0.16);
+  --swiss-grid-line: rgba(10, 10, 10, 0.055);
 }
 
 /* Base states for theme-specific elements */
 .supergraphics-mural-container {
+  display: none;
+}
+
+.swiss-grid-overlay {
   display: none;
 }
 
@@ -2114,5 +2126,475 @@ html:is([data-theme="functionalist"], [data-theme="rams"]) section:last-of-type 
     flex-direction: column;
     align-items: flex-start;
     gap: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   Swiss International Style Theme (Zurich / Basel Modular Grid, 1957)
+   ========================================================================== */
+
+html[data-theme="swiss"] {
+  counter-reset: swiss-section;
+}
+
+html[data-theme="swiss"] body {
+  background-color: var(--swiss-bg);
+  color: var(--swiss-ink);
+  font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme="swiss"] .swiss-grid-overlay {
+  display: block;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 1120px);
+  padding: 0 1.25rem;
+  background-origin: content-box;
+  background-clip: content-box;
+  background-image:
+    linear-gradient(to left, var(--swiss-grid-line) 0 1px, transparent 1px),
+    repeating-linear-gradient(
+      to right,
+      var(--swiss-grid-line) 0 1px,
+      transparent 1px calc(100% / 4)
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="swiss"] main-container {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: auto;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+/* Asymmetrical Masthead */
+html[data-theme="swiss"] header {
+  text-align: left;
+  margin-top: 1.5rem;
+  padding: 4.5rem 0 2.5rem;
+  border-top: 10px solid var(--swiss-ink);
+  border-bottom: 4px solid var(--swiss-ink);
+}
+
+html[data-theme="swiss"] h1 {
+  font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.25rem, 8.5vw, 7.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: none;
+  color: var(--swiss-ink);
+  margin: 0;
+  padding: 0;
+}
+
+html[data-theme="swiss"] .profession {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--swiss-ink);
+  margin: 1.5rem 0 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 2px solid var(--swiss-ink);
+}
+
+html[data-theme="swiss"] .profession::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--swiss-green);
+  flex-shrink: 0;
+}
+
+html[data-theme="swiss"] address {
+  font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--swiss-muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--swiss-hairline);
+}
+
+/* Modular Sections */
+html[data-theme="swiss"] section {
+  max-width: none;
+  padding: 3.5rem 0 4rem;
+  margin: 0;
+  border-bottom: 1px solid var(--swiss-ink);
+}
+
+html[data-theme="swiss"] section:last-of-type {
+  border-bottom: 4px solid var(--swiss-ink);
+}
+
+html[data-theme="swiss"] section h2 {
+  counter-increment: swiss-section;
+  font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--swiss-ink);
+  margin: 0 0 2rem;
+  text-transform: none;
+}
+
+html[data-theme="swiss"] section h2::before {
+  content: "0" counter(swiss-section);
+  display: block;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--swiss-green);
+  margin-bottom: 0.6rem;
+}
+
+/* About Section */
+html[data-theme="swiss"] section.about > p {
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+  color: var(--swiss-ink);
+  margin: 0 0 3rem;
+  max-width: 58ch;
+}
+
+html[data-theme="swiss"] .three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+html[data-theme="swiss"] .three-col-grid > div {
+  background: transparent;
+  border: none;
+  border-top: 2px solid var(--swiss-ink);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.9rem 0 0;
+}
+
+html[data-theme="swiss"] .three-col-grid > div > p {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--swiss-ink);
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--swiss-hairline);
+}
+
+html[data-theme="swiss"] .three-col-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+html[data-theme="swiss"] .three-col-grid li {
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.1);
+  color: var(--swiss-ink);
+}
+
+html[data-theme="swiss"] .three-col-grid li:not(:has(i))::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--swiss-green);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+html[data-theme="swiss"] .three-col-grid li i {
+  color: var(--swiss-ink);
+  margin-right: 0.35rem;
+  font-size: 0.9em;
+}
+
+/* Work Experience */
+html[data-theme="swiss"] hr {
+  display: block;
+  border: none;
+  border-top: 1px solid var(--swiss-ink);
+  margin: 2.5rem 0;
+  width: 100%;
+}
+
+html[data-theme="swiss"] section:nth-of-type(2) > div {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+html[data-theme="swiss"] h3 {
+  font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--swiss-ink);
+  margin: 0 0 0.45rem;
+}
+
+html[data-theme="swiss"] section:nth-of-type(2) > div > p {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--swiss-ink);
+  max-width: 64ch;
+}
+
+html[data-theme="swiss"] section:nth-of-type(2) > div > h3 + p {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--swiss-green);
+  margin: 0 0 0.25rem;
+  line-height: 1.3;
+}
+
+html[data-theme="swiss"] section:nth-of-type(2) > div > h3 + p + p {
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--swiss-muted);
+  margin: 0 0 1.25rem;
+}
+
+html[data-theme="swiss"] section:nth-of-type(2) i {
+  color: var(--swiss-ink);
+  margin-right: 0.35rem;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+/* Links */
+html[data-theme="swiss"] a {
+  color: var(--swiss-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--swiss-green);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+html[data-theme="swiss"] a:hover,
+html[data-theme="swiss"] a:focus-visible {
+  color: var(--swiss-green);
+  outline: none;
+}
+
+/* Other Activities & Contact */
+html[data-theme="swiss"] section:nth-of-type(3) h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--swiss-muted);
+  margin: 0 0 1rem;
+}
+
+html[data-theme="swiss"] section:nth-of-type(3) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--swiss-ink);
+}
+
+html[data-theme="swiss"] section:nth-of-type(3) li {
+  border-bottom: 1px solid var(--swiss-ink);
+  margin: 0;
+}
+
+html[data-theme="swiss"] section:nth-of-type(3) ul a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--swiss-ink);
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease, padding-left 0.12s ease,
+    padding-right 0.12s ease;
+}
+
+html[data-theme="swiss"] section:nth-of-type(3) ul a::after {
+  content: "→";
+  color: var(--swiss-green);
+  font-weight: 700;
+}
+
+html[data-theme="swiss"] section:nth-of-type(3) ul a:hover,
+html[data-theme="swiss"] section:nth-of-type(3) ul a:focus-visible {
+  background-color: var(--swiss-ink);
+  color: #ffffff;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  outline: none;
+}
+
+html[data-theme="swiss"] section:nth-of-type(4) p {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--swiss-ink);
+  margin: 0;
+}
+
+/* Vignelli Subway Sign Theme Selector */
+html[data-theme="swiss"] .theme-selector {
+  background: var(--swiss-ink);
+  border: none;
+  border-radius: 0;
+  padding: 0.4rem 0.75rem;
+  box-shadow: none;
+}
+
+html[data-theme="swiss"] .theme-stripe-indicator {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--swiss-green);
+  border: none;
+  flex-shrink: 0;
+}
+
+html[data-theme="swiss"] .theme-selector label {
+  font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+html[data-theme="swiss"] select {
+  font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  background: #ffffff;
+  color: var(--swiss-ink);
+  border: none;
+  border-radius: 0;
+  padding: 0.28rem 0.5rem;
+  cursor: pointer;
+  outline: none;
+}
+
+html[data-theme="swiss"] select:focus-visible {
+  box-shadow: 0 0 0 2px var(--swiss-green);
+}
+
+/* Desktop Asymmetrical 12-Column Swiss Grid */
+@media (min-width: 900px) {
+  html[data-theme="swiss"] .swiss-grid-overlay {
+    padding: 0 2rem;
+    background-image:
+      linear-gradient(to left, var(--swiss-grid-line) 0 1px, transparent 1px),
+      repeating-linear-gradient(
+        to right,
+        var(--swiss-grid-line) 0 1px,
+        transparent 1px calc(100% / 12)
+      );
+  }
+
+  html[data-theme="swiss"] header {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 24px;
+    row-gap: 0;
+    align-items: end;
+    padding: 5.5rem 0 3rem;
+  }
+
+  html[data-theme="swiss"] h1 {
+    grid-column: 1 / 9;
+    grid-row: 1 / 3;
+  }
+
+  html[data-theme="swiss"] .profession {
+    grid-column: 9 / 13;
+    grid-row: 1;
+    margin: 0 0 0.65rem;
+  }
+
+  html[data-theme="swiss"] address {
+    grid-column: 9 / 13;
+    grid-row: 2;
+  }
+
+  html[data-theme="swiss"] section {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 24px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  html[data-theme="swiss"] section > h2 {
+    grid-column: 1 / 5;
+    grid-row: 1 / span 10;
+    position: sticky;
+    top: 2.5rem;
+    margin-bottom: 0;
+  }
+
+  html[data-theme="swiss"] section > :not(h2) {
+    grid-column: 5 / 13;
+  }
+}
+
+@media (max-width: 899px) {
+  html[data-theme="swiss"] header {
+    padding: 5.5rem 0 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  html[data-theme="swiss"] main-container {
+    padding: 0 1.25rem 4rem;
+  }
+
+  html[data-theme="swiss"] .three-col-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  html[data-theme="swiss"] .theme-selector {
+    right: 1rem;
+    top: 0.75rem;
   }
 }

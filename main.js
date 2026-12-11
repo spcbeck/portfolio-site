@@ -12,7 +12,7 @@ import { initAquaLiquidCanvas } from './aqua-liquid-canvas.js';
 import { logger } from './logger.js';
 
 // Valid themes and fallback resolution
-export const VALID_THEMES = ['brutalist', 'supergraphics', 'suprematism', 'skeuomorphic', 'functionalist'];
+export const VALID_THEMES = ['brutalist', 'supergraphics', 'suprematism', 'skeuomorphic', 'functionalist', 'swiss'];
 
 export function resolveTheme(themeKey) {
   if (themeKey === 'rams') return 'functionalist';
