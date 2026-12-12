@@ -224,6 +224,14 @@ a:hover { text-decoration: underline; }
   padding: 36px 44px 64px;
   max-width: 1060px;
 }
+.page-footer {
+  border-top: 2px solid var(--border);
+  margin-top: 40px;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.page-footer p { margin: 0; }
 .hero {
   border: 2px solid var(--border);
   padding: 24px 28px;
@@ -466,6 +474,20 @@ pre {
 <a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -619,9 +641,9 @@ pre {
           &quot;administrative_area&quot;: &quot;MA&quot;,
           &quot;locality&quot;: &quot;Boston&quot;,
           &quot;dependent_locality&quot;: null,
-          &quot;postal_code&quot;: &quot;02210&quot;,
-          &quot;address_line1&quot;: &quot;Martins Park&quot;,
-          &quot;address_line2&quot;: &quot;64 Sleeper Street&quot;,
+          &quot;postal_code&quot;: &quot;[redacted]&quot;,
+          &quot;address_line1&quot;: &quot;[redacted]&quot;,
+          &quot;address_line2&quot;: &quot;[redacted]&quot;,
           &quot;address_line3&quot;: &quot;string&quot;
         },
         &quot;field_cancel_event&quot;: false,
@@ -629,7 +651,7 @@ pre {
         &quot;field_city_sponsored&quot;: false,
         &quot;field_cost&quot;: &quot;Free&quot;,
         &quot;field_details_link&quot;: null,
-        &quot;field_email&quot;: &quot;Parks@boston.gov &quot;,
+        &quot;field_email&quot;: &quot;[redacted]&quot;,
         &quot;field_event_contact&quot;: &quot;Parks and Recreation Department&quot;,
         &quot;field_event_date_recur&quot;: {
           &quot;value&quot;: &quot;2026-11-28T17:00:00-05:00&quot;,
@@ -650,7 +672,7 @@ pre {
         &quot;field_manual_date&quot;: false,
         &quot;field_metatags&quot;: null,
         &quot;field_page_feedback&quot;: null,
-        &quot;field_phone_number&quot;: &quot;617-635-4505&quot;,
+        &quot;field_phone_number&quot;: &quot;[redacted]&quot;,
         &quot;field_published_date&quot;: &quot;2016-11-03T12:08:00-04:00&quot;,
         &quot;field_updated_date&quot;: &quot;2026-11-18T07:01:15-05:00&quot;
       },
@@ -951,9 +973,9 @@ pre {
         &quot;administrative_area&quot;: &quot;MA&quot;,
         &quot;locality&quot;: &quot;Boston&quot;,
         &quot;dependent_locality&quot;: null,
-        &quot;postal_code&quot;: &quot;02210&quot;,
-        &quot;address_line1&quot;: &quot;Martins Park&quot;,
-        &quot;address_line2&quot;: &quot;64 Sleeper Street&quot;,
+        &quot;postal_code&quot;: &quot;[redacted]&quot;,
+        &quot;address_line1&quot;: &quot;[redacted]&quot;,
+        &quot;address_line2&quot;: &quot;[redacted]&quot;,
         &quot;address_line3&quot;: &quot;string&quot;
       },
       &quot;field_cancel_event&quot;: false,
@@ -961,7 +983,7 @@ pre {
       &quot;field_city_sponsored&quot;: false,
       &quot;field_cost&quot;: &quot;Free&quot;,
       &quot;field_details_link&quot;: null,
-      &quot;field_email&quot;: &quot;Parks@boston.gov &quot;,
+      &quot;field_email&quot;: &quot;[redacted]&quot;,
       &quot;field_event_contact&quot;: &quot;Parks and Recreation Department&quot;,
       &quot;field_event_date_recur&quot;: {
         &quot;value&quot;: &quot;2026-11-28T17:00:00-05:00&quot;,
@@ -982,7 +1004,7 @@ pre {
       &quot;field_manual_date&quot;: false,
       &quot;field_metatags&quot;: null,
       &quot;field_page_feedback&quot;: null,
-      &quot;field_phone_number&quot;: &quot;617-635-4505&quot;,
+      &quot;field_phone_number&quot;: &quot;[redacted]&quot;,
       &quot;field_published_date&quot;: &quot;2016-11-03T12:08:00-04:00&quot;,
       &quot;field_updated_date&quot;: &quot;2026-11-18T07:01:15-05:00&quot;
     },
@@ -2286,13 +2308,13 @@ pre {
           &quot;country_code&quot;: &quot;US&quot;,
           &quot;administrative_area&quot;: &quot;MA&quot;,
           &quot;locality&quot;: &quot;Boston&quot;,
-          &quot;postal_code&quot;: &quot;02201-2011&quot;,
-          &quot;address_line1&quot;: &quot;1 City Hall Square&quot;,
-          &quot;address_line2&quot;: &quot;Room 301&quot;,
+          &quot;postal_code&quot;: &quot;[redacted]&quot;,
+          &quot;address_line1&quot;: &quot;[redacted]&quot;,
+          &quot;address_line2&quot;: &quot;[redacted]&quot;,
           &quot;address_line3&quot;: &quot;string&quot;
         },
         &quot;field_department_type&quot;: &quot;department&quot;,
-        &quot;field_email&quot;: &quot;assessing@boston.gov&quot;,
+        &quot;field_email&quot;: &quot;[redacted]&quot;,
         &quot;field_hide_contact_form&quot;: false,
         &quot;field_intro_text&quot;: {
           &quot;value&quot;: &quot;&lt;p&gt;Our mission is to accurately assess property and provide prompt and courte...&quot;,
@@ -2304,7 +2326,7 @@ pre {
         &quot;field_metatags&quot;: null,
         &quot;field_page_feedback&quot;: null,
         &quot;field_page_search&quot;: &quot;{\&quot;search_form\&quot;:-1,\&quot;search_button\&quot;:{\&quot;search_title\&quot;:\&quot;\&quot;,\&quot;search_placeholder_text...&quot;,
-        &quot;field_phone_number&quot;: &quot;617-635-4287&quot;,
+        &quot;field_phone_number&quot;: &quot;[redacted]&quot;,
         &quot;field_published_date&quot;: &quot;2016-07-07T00:00:00-04:00&quot;,
         &quot;field_select_contact_type&quot;: &quot;email&quot;,
         &quot;field_updated_date&quot;: &quot;2026-09-18T13:28:43-04:00&quot;
@@ -2534,13 +2556,13 @@ pre {
         &quot;country_code&quot;: &quot;US&quot;,
         &quot;administrative_area&quot;: &quot;MA&quot;,
         &quot;locality&quot;: &quot;Boston&quot;,
-        &quot;postal_code&quot;: &quot;02201-2011&quot;,
-        &quot;address_line1&quot;: &quot;1 City Hall Square&quot;,
-        &quot;address_line2&quot;: &quot;Room 301&quot;,
+        &quot;postal_code&quot;: &quot;[redacted]&quot;,
+        &quot;address_line1&quot;: &quot;[redacted]&quot;,
+        &quot;address_line2&quot;: &quot;[redacted]&quot;,
         &quot;address_line3&quot;: &quot;string&quot;
       },
       &quot;field_department_type&quot;: &quot;department&quot;,
-      &quot;field_email&quot;: &quot;assessing@boston.gov&quot;,
+      &quot;field_email&quot;: &quot;[redacted]&quot;,
       &quot;field_hide_contact_form&quot;: false,
       &quot;field_intro_text&quot;: {
         &quot;value&quot;: &quot;&lt;p&gt;Our mission is to accurately assess property and provide prompt and courte...&quot;,
@@ -2552,7 +2574,7 @@ pre {
       &quot;field_metatags&quot;: null,
       &quot;field_page_feedback&quot;: null,
       &quot;field_page_search&quot;: &quot;{\&quot;search_form\&quot;:-1,\&quot;search_button\&quot;:{\&quot;search_title\&quot;:\&quot;\&quot;,\&quot;search_placeholder_text...&quot;,
-      &quot;field_phone_number&quot;: &quot;617-635-4287&quot;,
+      &quot;field_phone_number&quot;: &quot;[redacted]&quot;,
       &quot;field_published_date&quot;: &quot;2016-07-07T00:00:00-04:00&quot;,
       &quot;field_select_contact_type&quot;: &quot;email&quot;,
       &quot;field_updated_date&quot;: &quot;2026-09-18T13:28:43-04:00&quot;
@@ -2741,7 +2763,7 @@ pre {
 <tr><td><code>field_city_sponsored</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>field_cost</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Free</code></span></td></tr>
 <tr><td><code>field_details_link</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>field_email</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Parks@boston.gov </code></span></td></tr>
+<tr><td><code>field_email</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
 <tr><td><code>field_event_contact</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Parks and Recreation Department</code></span></td></tr>
 <tr><td><code>field_event_date_recur</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>field_extra_info_event</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
@@ -2750,7 +2772,7 @@ pre {
 <tr><td><code>field_manual_date</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>field_metatags</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>field_page_feedback</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>field_phone_number</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>617-635-4505</code></span></td></tr>
+<tr><td><code>field_phone_number</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
 <tr><td><code>field_published_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-11-03T12:08:00-04:00</code></span></td></tr>
 <tr><td><code>field_updated_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-18T07:01:15-05:00</code></span></td></tr>
 </tbody>
@@ -2813,7 +2835,7 @@ pre {
 <tr><td><code>body</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>field_address</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>field_department_type</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>department</code></span></td></tr>
-<tr><td><code>field_email</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>assessing@boston.gov</code></span></td></tr>
+<tr><td><code>field_email</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
 <tr><td><code>field_hide_contact_form</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>field_intro_text</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>field_link_url</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
@@ -2821,7 +2843,7 @@ pre {
 <tr><td><code>field_metatags</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>field_page_feedback</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>field_page_search</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>{&quot;search_form&quot;:-1,&quot;search_button&quot;:{&quot;search_title&quot;:&quot;&quot;,&quot;search_placeholder_text...</code></span></td></tr>
-<tr><td><code>field_phone_number</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>617-635-4287</code></span></td></tr>
+<tr><td><code>field_phone_number</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
 <tr><td><code>field_published_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2016-07-07T00:00:00-04:00</code></span></td></tr>
 <tr><td><code>field_select_contact_type</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>email</code></span></td></tr>
 <tr><td><code>field_updated_date</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-09-18T13:28:43-04:00</code></span></td></tr>
@@ -3372,6 +3394,7 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+<footer class="page-footer"><p>Unofficial documentation generated by jsonapi-docs from public OpenAPI specs and sample responses. Not affiliated with or endorsed by the API provider. Personal data in sampled examples is redacted.</p></footer>
 </main>
 </div>
 </body>

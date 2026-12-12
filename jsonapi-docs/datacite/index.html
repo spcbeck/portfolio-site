@@ -224,6 +224,14 @@ a:hover { text-decoration: underline; }
   padding: 36px 44px 64px;
   max-width: 1060px;
 }
+.page-footer {
+  border-top: 2px solid var(--border);
+  margin-top: 40px;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.page-footer p { margin: 0; }
 .hero {
   border: 2px solid var(--border);
   padding: 24px 28px;
@@ -466,6 +474,20 @@ pre {
 <a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -565,16 +587,16 @@ pre {
       &quot;type&quot;: &quot;dois&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;doi&quot;: &quot;10.5281/zenodo.25112524&quot;,
+        &quot;doi&quot;: &quot;10.5281/zenodo.25096629&quot;,
         &quot;identifiers&quot;: [
           &quot;value&quot;
         ],
         &quot;creators&quot;: [
           {
             &quot;nameType&quot;: &quot;Personal&quot;,
-            &quot;givenName&quot;: &quot;ramiro&quot;,
-            &quot;familyName&quot;: &quot;semerena&quot;,
-            &quot;name&quot;: &quot;semerena, ramiro&quot;,
+            &quot;givenName&quot;: &quot;[redacted]&quot;,
+            &quot;familyName&quot;: &quot;[redacted]&quot;,
+            &quot;name&quot;: &quot;Wood, Matthew&quot;,
             &quot;nameIdentifiers&quot;: [
               &quot;value&quot;
             ],
@@ -585,39 +607,37 @@ pre {
         ],
         &quot;titles&quot;: [
           {
-            &quot;title&quot;: &quot;GRAN HERMANO RAMIRO SEMERENA&quot;
+            &quot;title&quot;: &quot;Spiral°∆•Core: Geometry Routing and edge OS computation&quot;
           }
         ],
         &quot;publisher&quot;: &quot;Zenodo&quot;,
         &quot;container&quot;: {},
         &quot;publicationYear&quot;: 2026,
         &quot;subjects&quot;: [
-          {
-            &quot;subject&quot;: &quot;gran hermano&quot;
-          }
+          &quot;value&quot;
         ],
         &quot;contributors&quot;: [
           &quot;value&quot;
         ],
         &quot;dates&quot;: [
           {
-            &quot;date&quot;: &quot;2026-12-12&quot;,
+            &quot;date&quot;: &quot;2026-12-11&quot;,
             &quot;dateType&quot;: &quot;Issued&quot;
           }
         ],
-        &quot;language&quot;: null,
+        &quot;language&quot;: &quot;zh&quot;,
         &quot;types&quot;: {
-          &quot;schemaOrg&quot;: &quot;Dataset&quot;,
-          &quot;resourceTypeGeneral&quot;: &quot;Dataset&quot;,
-          &quot;citeproc&quot;: &quot;dataset&quot;,
+          &quot;schemaOrg&quot;: &quot;SoftwareSourceCode&quot;,
+          &quot;resourceTypeGeneral&quot;: &quot;Software&quot;,
+          &quot;citeproc&quot;: &quot;article&quot;,
           &quot;bibtex&quot;: &quot;misc&quot;,
-          &quot;ris&quot;: &quot;DATA&quot;,
+          &quot;ris&quot;: &quot;COMP&quot;,
           &quot;resourceType&quot;: &quot;string&quot;
         },
         &quot;relatedIdentifiers&quot;: [
           {
             &quot;relationType&quot;: &quot;HasVersion&quot;,
-            &quot;relatedIdentifier&quot;: &quot;10.5281/zenodo.25112525&quot;,
+            &quot;relatedIdentifier&quot;: &quot;10.5281/zenodo.25096630&quot;,
             &quot;relatedIdentifierType&quot;: &quot;DOI&quot;
           }
         ],
@@ -643,7 +663,7 @@ pre {
         &quot;descriptions&quot;: [
           {
             &quot;descriptionType&quot;: &quot;Abstract&quot;,
-            &quot;description&quot;: &quot;Esta investigación analiza las motivaciones que llevan a los espectadores del...&quot;
+            &quot;description&quot;: &quot;Spiral°∆•Core\n\n \n\nThis is a modification to existing machine logic and archit...&quot;
           }
         ],
         &quot;geoLocations&quot;: [
@@ -652,9 +672,9 @@ pre {
         &quot;fundingReferences&quot;: [
           &quot;value&quot;
         ],
-        &quot;url&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25112524&quot;,
+        &quot;url&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25096629&quot;,
         &quot;contentUrl&quot;: null,
-        &quot;metadataVersion&quot;: 0,
+        &quot;metadataVersion&quot;: 4,
         &quot;schemaVersion&quot;: &quot;http://datacite.org/schema/kernel-4&quot;,
         &quot;source&quot;: &quot;api&quot;,
         &quot;isActive&quot;: true,
@@ -666,12 +686,12 @@ pre {
         &quot;citationCount&quot;: 0,
         &quot;partCount&quot;: 0,
         &quot;partOfCount&quot;: 0,
-        &quot;versionCount&quot;: 0,
+        &quot;versionCount&quot;: 2,
         &quot;versionOfCount&quot;: 0,
-        &quot;created&quot;: &quot;2026-12-12T04:48:14Z&quot;,
-        &quot;registered&quot;: &quot;2026-12-12T04:48:14Z&quot;,
+        &quot;created&quot;: &quot;2026-12-11T16:15:27Z&quot;,
+        &quot;registered&quot;: &quot;2026-12-11T16:15:28Z&quot;,
         &quot;published&quot;: null,
-        &quot;updated&quot;: &quot;2026-12-12T04:48:14Z&quot;
+        &quot;updated&quot;: &quot;2026-12-12T05:03:25Z&quot;
       },
       &quot;relationships&quot;: {
         &quot;client&quot;: {
@@ -766,16 +786,16 @@ pre {
     &quot;type&quot;: &quot;dois&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;doi&quot;: &quot;10.5281/zenodo.25112524&quot;,
+      &quot;doi&quot;: &quot;10.5281/zenodo.25096629&quot;,
       &quot;identifiers&quot;: [
         &quot;value&quot;
       ],
       &quot;creators&quot;: [
         {
           &quot;nameType&quot;: &quot;Personal&quot;,
-          &quot;givenName&quot;: &quot;ramiro&quot;,
-          &quot;familyName&quot;: &quot;semerena&quot;,
-          &quot;name&quot;: &quot;semerena, ramiro&quot;,
+          &quot;givenName&quot;: &quot;[redacted]&quot;,
+          &quot;familyName&quot;: &quot;[redacted]&quot;,
+          &quot;name&quot;: &quot;Wood, Matthew&quot;,
           &quot;nameIdentifiers&quot;: [
             &quot;value&quot;
           ],
@@ -786,39 +806,37 @@ pre {
       ],
       &quot;titles&quot;: [
         {
-          &quot;title&quot;: &quot;GRAN HERMANO RAMIRO SEMERENA&quot;
+          &quot;title&quot;: &quot;Spiral°∆•Core: Geometry Routing and edge OS computation&quot;
         }
       ],
       &quot;publisher&quot;: &quot;Zenodo&quot;,
       &quot;container&quot;: {},
       &quot;publicationYear&quot;: 2026,
       &quot;subjects&quot;: [
-        {
-          &quot;subject&quot;: &quot;gran hermano&quot;
-        }
+        &quot;value&quot;
       ],
       &quot;contributors&quot;: [
         &quot;value&quot;
       ],
       &quot;dates&quot;: [
         {
-          &quot;date&quot;: &quot;2026-12-12&quot;,
+          &quot;date&quot;: &quot;2026-12-11&quot;,
           &quot;dateType&quot;: &quot;Issued&quot;
         }
       ],
-      &quot;language&quot;: null,
+      &quot;language&quot;: &quot;zh&quot;,
       &quot;types&quot;: {
-        &quot;schemaOrg&quot;: &quot;Dataset&quot;,
-        &quot;resourceTypeGeneral&quot;: &quot;Dataset&quot;,
-        &quot;citeproc&quot;: &quot;dataset&quot;,
+        &quot;schemaOrg&quot;: &quot;SoftwareSourceCode&quot;,
+        &quot;resourceTypeGeneral&quot;: &quot;Software&quot;,
+        &quot;citeproc&quot;: &quot;article&quot;,
         &quot;bibtex&quot;: &quot;misc&quot;,
-        &quot;ris&quot;: &quot;DATA&quot;,
+        &quot;ris&quot;: &quot;COMP&quot;,
         &quot;resourceType&quot;: &quot;string&quot;
       },
       &quot;relatedIdentifiers&quot;: [
         {
           &quot;relationType&quot;: &quot;HasVersion&quot;,
-          &quot;relatedIdentifier&quot;: &quot;10.5281/zenodo.25112525&quot;,
+          &quot;relatedIdentifier&quot;: &quot;10.5281/zenodo.25096630&quot;,
           &quot;relatedIdentifierType&quot;: &quot;DOI&quot;
         }
       ],
@@ -844,7 +862,7 @@ pre {
       &quot;descriptions&quot;: [
         {
           &quot;descriptionType&quot;: &quot;Abstract&quot;,
-          &quot;description&quot;: &quot;Esta investigación analiza las motivaciones que llevan a los espectadores del...&quot;
+          &quot;description&quot;: &quot;Spiral°∆•Core\n\n \n\nThis is a modification to existing machine logic and archit...&quot;
         }
       ],
       &quot;geoLocations&quot;: [
@@ -853,9 +871,9 @@ pre {
       &quot;fundingReferences&quot;: [
         &quot;value&quot;
       ],
-      &quot;url&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25112524&quot;,
+      &quot;url&quot;: &quot;https://zenodo.org/doi/10.5281/zenodo.25096629&quot;,
       &quot;contentUrl&quot;: null,
-      &quot;metadataVersion&quot;: 0,
+      &quot;metadataVersion&quot;: 4,
       &quot;schemaVersion&quot;: &quot;http://datacite.org/schema/kernel-4&quot;,
       &quot;source&quot;: &quot;api&quot;,
       &quot;isActive&quot;: true,
@@ -867,12 +885,12 @@ pre {
       &quot;citationCount&quot;: 0,
       &quot;partCount&quot;: 0,
       &quot;partOfCount&quot;: 0,
-      &quot;versionCount&quot;: 0,
+      &quot;versionCount&quot;: 2,
       &quot;versionOfCount&quot;: 0,
-      &quot;created&quot;: &quot;2026-12-12T04:48:14Z&quot;,
-      &quot;registered&quot;: &quot;2026-12-12T04:48:14Z&quot;,
+      &quot;created&quot;: &quot;2026-12-11T16:15:27Z&quot;,
+      &quot;registered&quot;: &quot;2026-12-11T16:15:28Z&quot;,
       &quot;published&quot;: null,
-      &quot;updated&quot;: &quot;2026-12-12T04:48:14Z&quot;
+      &quot;updated&quot;: &quot;2026-12-12T05:03:25Z&quot;
     },
     &quot;relationships&quot;: {
       &quot;client&quot;: {
@@ -1211,7 +1229,7 @@ pre {
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
         &quot;name&quot;: &quot;4TU.ResearchData&quot;,
-        &quot;displayName&quot;: &quot;4TU.ResearchData&quot;,
+        &quot;displayName&quot;: &quot;[redacted]&quot;,
         &quot;symbol&quot;: &quot;SCPR&quot;,
         &quot;website&quot;: &quot;https://data.4tu.nl&quot;,
         &quot;description&quot;: &quot;Depuis Icare jusqu’à Thomas Pesquet, voler a toujours constitué un rêve pour ...&quot;,
@@ -1339,7 +1357,7 @@ pre {
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
       &quot;name&quot;: &quot;4TU.ResearchData&quot;,
-      &quot;displayName&quot;: &quot;4TU.ResearchData&quot;,
+      &quot;displayName&quot;: &quot;[redacted]&quot;,
       &quot;symbol&quot;: &quot;SCPR&quot;,
       &quot;website&quot;: &quot;https://data.4tu.nl&quot;,
       &quot;description&quot;: &quot;Depuis Icare jusqu’à Thomas Pesquet, voler a toujours constitué un rêve pour ...&quot;,
@@ -1702,7 +1720,7 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>doi</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.5281/zenodo.25112524</code></span></td></tr>
+<tr><td><code>doi</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>10.5281/zenodo.25096629</code></span></td></tr>
 <tr><td><code>identifiers</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>creators</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>titles</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
@@ -1712,7 +1730,7 @@ pre {
 <tr><td><code>subjects</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>contributors</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>dates</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>language</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>language</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>zh</code></span></td></tr>
 <tr><td><code>types</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>relatedIdentifiers</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>relatedItems</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
@@ -1723,9 +1741,9 @@ pre {
 <tr><td><code>descriptions</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>geoLocations</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>fundingReferences</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://zenodo.org/doi/10.5281/zenodo.25112524</code></span></td></tr>
+<tr><td><code>url</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://zenodo.org/doi/10.5281/zenodo.25096629</code></span></td></tr>
 <tr><td><code>contentUrl</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>metadataVersion</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>metadataVersion</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>4</code></span></td></tr>
 <tr><td><code>schemaVersion</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>http://datacite.org/schema/kernel-4</code></span></td></tr>
 <tr><td><code>source</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>api</code></span></td></tr>
 <tr><td><code>isActive</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
@@ -1737,12 +1755,12 @@ pre {
 <tr><td><code>citationCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>partCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>partOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
-<tr><td><code>versionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>versionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2</code></span></td></tr>
 <tr><td><code>versionOfCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
-<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T04:48:14Z</code></span></td></tr>
-<tr><td><code>registered</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T04:48:14Z</code></span></td></tr>
+<tr><td><code>created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T16:15:27Z</code></span></td></tr>
+<tr><td><code>registered</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T16:15:28Z</code></span></td></tr>
 <tr><td><code>published</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T04:48:14Z</code></span></td></tr>
+<tr><td><code>updated</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T05:03:25Z</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
@@ -1762,7 +1780,7 @@ pre {
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
 <tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>4TU.ResearchData</code></span></td></tr>
-<tr><td><code>displayName</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>4TU.ResearchData</code></span></td></tr>
+<tr><td><code>displayName</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
 <tr><td><code>symbol</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>SCPR</code></span></td></tr>
 <tr><td><code>website</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://data.4tu.nl</code></span></td></tr>
 <tr><td><code>description</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Depuis Icare jusqu’à Thomas Pesquet, voler a toujours constitué un rêve pour ...</code></span></td></tr>
@@ -2259,6 +2277,7 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+<footer class="page-footer"><p>Unofficial documentation generated by jsonapi-docs from public OpenAPI specs and sample responses. Not affiliated with or endorsed by the API provider. Personal data in sampled examples is redacted.</p></footer>
 </main>
 </div>
 </body>

@@ -21,10 +21,10 @@
           {
             "name": "fields[studies]",
             "in": "query",
-            "description": "Comma-separated sparse fieldset for `studies` (samples-count, bioproject, accession, is-private, last-update).",
+            "description": "Comma-separated sparse fieldset for `studies` (bioproject, accession, samples-count, is-private, last-update).",
             "schema": {
               "type": "string",
-              "example": "samples-count,bioproject,accession,is-private,last-update"
+              "example": "bioproject,accession,samples-count,is-private,last-update"
             }
           },
           {
@@ -801,11 +801,6 @@
       "StudiesAttributes": {
         "type": "object",
         "properties": {
-          "samples-count": {
-            "type": "integer",
-            "format": "int64",
-            "example": 84
-          },
           "bioproject": {
             "type": "string",
             "example": "PRJEB92327"
@@ -813,6 +808,11 @@
           "accession": {
             "type": "string",
             "example": "MGYS00006862"
+          },
+          "samples-count": {
+            "type": "integer",
+            "format": "int64",
+            "example": 84
           },
           "is-private": {
             "type": "boolean",
@@ -851,37 +851,7 @@
       "StudiesRelationships": {
         "type": "object",
         "properties": {
-          "downloads": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/ResourceIdentifier"
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
-          "geocoordinates": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/ResourceIdentifier"
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
-          "analyses": {
+          "samples": {
             "type": "object",
             "properties": {
               "data": {
@@ -927,7 +897,22 @@
               }
             }
           },
-          "samples": {
+          "downloads": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "analyses": {
             "type": "object",
             "properties": {
               "data": {
@@ -943,6 +928,21 @@
             }
           },
           "publications": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "geocoordinates": {
             "type": "object",
             "properties": {
               "data": {
@@ -1611,7 +1611,7 @@
       "GenomesRelationships": {
         "type": "object",
         "properties": {
-          "cog-matches": {
+          "downloads": {
             "type": "object",
             "properties": {
               "data": {
@@ -1626,7 +1626,35 @@
               }
             }
           },
-          "antismash-geneclusters": {
+          "catalogue": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "genome-catalogues"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "kegg-modules-matches": {
             "type": "object",
             "properties": {
               "data": {
@@ -1656,7 +1684,7 @@
               }
             }
           },
-          "kegg-modules-matches": {
+          "antismash-geneclusters": {
             "type": "object",
             "properties": {
               "data": {
@@ -1671,7 +1699,7 @@
               }
             }
           },
-          "downloads": {
+          "cog-matches": {
             "type": "object",
             "properties": {
               "data": {
@@ -1695,34 +1723,6 @@
                   "type": {
                     "type": "string",
                     "const": "biomes"
-                  },
-                  "id": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "id"
-                ]
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
-          "catalogue": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "const": "genome-catalogues"
                   },
                   "id": {
                     "type": "string"

@@ -803,11 +803,11 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "Capillary refill time documentation in two public ICU databases — study mater..."
+            "example": "Phonological Patterns"
           },
           "description": {
             "type": "string",
-            "example": "This project investigates capillary refill time (CRT) as an early, non-invasi..."
+            "example": "To map the published research on minimally invasive, robotic and endovascular..."
           },
           "category": {
             "type": "string",
@@ -819,12 +819,12 @@
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-09-03T13:30:58.279820"
+            "example": "2025-06-20T15:35:13.857156"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-12T04:38:28.098430"
+            "example": "2026-12-12T05:03:44.436856"
           },
           "registration": {
             "type": "boolean",
@@ -844,9 +844,7 @@
           },
           "tags": {
             "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "items": {}
           },
           "access_requests_enabled": {
             "type": "boolean",
@@ -898,56 +896,13 @@
           },
           "subjects": {
             "type": "array",
-            "items": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "example": "584240da54be81056cecaaaa"
-                  },
-                  "text": {
-                    "type": "string",
-                    "example": "Medicine and Health Sciences"
-                  }
-                }
-              }
-            }
+            "items": {}
           }
         }
       },
       "NodesRelationships": {
         "type": "object",
         "properties": {
-          "license": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "const": "licenses"
-                  },
-                  "id": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "id"
-                ]
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
           "children": {
             "type": "object",
             "properties": {
@@ -1433,7 +1388,7 @@
               }
             }
           },
-          "parent": {
+          "license": {
             "type": "object",
             "properties": {
               "data": {
@@ -1441,7 +1396,7 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "const": "nodes"
+                    "const": "licenses"
                   },
                   "id": {
                     "type": "string"

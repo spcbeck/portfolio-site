@@ -1012,7 +1012,7 @@
                   },
                   "postalCode": {
                     "type": "string",
-                    "example": "110405"
+                    "example": "[redacted]"
                   }
                 }
               },
@@ -1053,7 +1053,7 @@
                   },
                   "postalCode": {
                     "type": "string",
-                    "example": "110405"
+                    "example": "[redacted]"
                   }
                 }
               },
@@ -1683,37 +1683,37 @@
         "properties": {
           "code": {
             "type": "string",
-            "example": "RA000001"
+            "example": "[redacted]"
           },
           "internationalName": {
             "type": [
               "string",
               "null"
             ],
-            "example": "Afghanistan Central Business Registry (Ministry of Commerce and Industries)"
+            "example": "[redacted]"
           },
           "localName": {
             "type": [
               "string",
               "null"
             ],
-            "example": "Registre du Commerce"
+            "example": "[redacted]"
           },
           "internationalOrganizationName": {
             "type": "string",
-            "example": "Afghanistan Central Business Registry (Ministry of Commerce and Industries)"
+            "example": "[redacted]"
           },
           "localOrganizationName": {
             "type": [
               "string",
               "null"
             ],
-            "example": "Qendra Kombetare e Regjistrimit"
+            "example": "[redacted]"
           },
           "website": {
             "type": "string",
             "format": "uri",
-            "example": "http://www.acbr.gov.af/"
+            "example": "[redacted]"
           },
           "jurisdictions": {
             "type": "array",
@@ -1722,15 +1722,15 @@
               "properties": {
                 "country": {
                   "type": "string",
-                  "example": "Afghanistan"
+                  "example": "[redacted]"
                 },
                 "countryCode": {
                   "type": "string",
-                  "example": "AF"
+                  "example": "[redacted]"
                 },
                 "jurisdiction": {
                   "type": "string",
-                  "example": "Afghanistan"
+                  "example": "[redacted]"
                 }
               }
             }

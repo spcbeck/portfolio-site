@@ -224,6 +224,14 @@ a:hover { text-decoration: underline; }
   padding: 36px 44px 64px;
   max-width: 1060px;
 }
+.page-footer {
+  border-top: 2px solid var(--border);
+  margin-top: 40px;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.page-footer p { margin: 0; }
 .hero {
   border: 2px solid var(--border);
   padding: 24px 28px;
@@ -466,6 +474,20 @@ pre {
 <a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -551,7 +573,7 @@ pre {
 <table>
 <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>fields[studies]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>studies</code> (samples-count, bioproject, accession, is-private, last-update).</td></tr>
+<tr><td><code>fields[studies]</code></td><td>query</td><td><code>string</code></td><td>Comma-separated sparse fieldset for <code>studies</code> (bioproject, accession, samples-count, is-private, last-update).</td></tr>
 <tr><td><code>page[number]</code></td><td>query</td><td><code>integer</code></td><td>1-based page number.</td></tr>
 <tr><td><code>page[size]</code></td><td>query</td><td><code>integer</code></td><td>Number of items per page.</td></tr>
 </tbody>
@@ -568,9 +590,9 @@ pre {
       &quot;type&quot;: &quot;studies&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;samples-count&quot;: 84,
         &quot;bioproject&quot;: &quot;PRJEB92327&quot;,
         &quot;accession&quot;: &quot;MGYS00006862&quot;,
+        &quot;samples-count&quot;: 84,
         &quot;is-private&quot;: false,
         &quot;last-update&quot;: &quot;2026-04-24T07:54:59&quot;,
         &quot;secondary-accession&quot;: &quot;ERP175206&quot;,
@@ -581,25 +603,7 @@ pre {
         &quot;data-origination&quot;: &quot;SUBMITTED&quot;
       },
       &quot;relationships&quot;: {
-        &quot;downloads&quot;: {
-          &quot;data&quot;: {
-            &quot;type&quot;: &quot;resources&quot;,
-            &quot;id&quot;: &quot;1&quot;
-          },
-          &quot;links&quot;: {
-            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-          }
-        },
-        &quot;geocoordinates&quot;: {
-          &quot;data&quot;: {
-            &quot;type&quot;: &quot;resources&quot;,
-            &quot;id&quot;: &quot;1&quot;
-          },
-          &quot;links&quot;: {
-            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-          }
-        },
-        &quot;analyses&quot;: {
+        &quot;samples&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;resources&quot;,
             &quot;id&quot;: &quot;1&quot;
@@ -619,7 +623,16 @@ pre {
             &quot;self&quot;: &quot;https://example.com/api/resource&quot;
           }
         },
-        &quot;samples&quot;: {
+        &quot;downloads&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;analyses&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;resources&quot;,
             &quot;id&quot;: &quot;1&quot;
@@ -629,6 +642,15 @@ pre {
           }
         },
         &quot;publications&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;resources&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;geocoordinates&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;resources&quot;,
             &quot;id&quot;: &quot;1&quot;
@@ -723,9 +745,9 @@ pre {
     &quot;type&quot;: &quot;studies&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;samples-count&quot;: 84,
       &quot;bioproject&quot;: &quot;PRJEB92327&quot;,
       &quot;accession&quot;: &quot;MGYS00006862&quot;,
+      &quot;samples-count&quot;: 84,
       &quot;is-private&quot;: false,
       &quot;last-update&quot;: &quot;2026-04-24T07:54:59&quot;,
       &quot;secondary-accession&quot;: &quot;ERP175206&quot;,
@@ -736,25 +758,7 @@ pre {
       &quot;data-origination&quot;: &quot;SUBMITTED&quot;
     },
     &quot;relationships&quot;: {
-      &quot;downloads&quot;: {
-        &quot;data&quot;: {
-          &quot;type&quot;: &quot;resources&quot;,
-          &quot;id&quot;: &quot;1&quot;
-        },
-        &quot;links&quot;: {
-          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-        }
-      },
-      &quot;geocoordinates&quot;: {
-        &quot;data&quot;: {
-          &quot;type&quot;: &quot;resources&quot;,
-          &quot;id&quot;: &quot;1&quot;
-        },
-        &quot;links&quot;: {
-          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-        }
-      },
-      &quot;analyses&quot;: {
+      &quot;samples&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
           &quot;id&quot;: &quot;1&quot;
@@ -774,7 +778,16 @@ pre {
           &quot;self&quot;: &quot;https://example.com/api/resource&quot;
         }
       },
-      &quot;samples&quot;: {
+      &quot;downloads&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;analyses&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
           &quot;id&quot;: &quot;1&quot;
@@ -784,6 +797,15 @@ pre {
         }
       },
       &quot;publications&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;resources&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;geocoordinates&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
           &quot;id&quot;: &quot;1&quot;
@@ -1452,7 +1474,7 @@ pre {
         &quot;first-created&quot;: &quot;2025-12-12T16:05:05.643972&quot;
       },
       &quot;relationships&quot;: {
-        &quot;cog-matches&quot;: {
+        &quot;downloads&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;resources&quot;,
             &quot;id&quot;: &quot;1&quot;
@@ -1461,7 +1483,16 @@ pre {
             &quot;self&quot;: &quot;https://example.com/api/resource&quot;
           }
         },
-        &quot;antismash-geneclusters&quot;: {
+        &quot;catalogue&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;genome-catalogues&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
+        },
+        &quot;kegg-modules-matches&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;resources&quot;,
             &quot;id&quot;: &quot;1&quot;
@@ -1479,7 +1510,7 @@ pre {
             &quot;self&quot;: &quot;https://example.com/api/resource&quot;
           }
         },
-        &quot;kegg-modules-matches&quot;: {
+        &quot;antismash-geneclusters&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;resources&quot;,
             &quot;id&quot;: &quot;1&quot;
@@ -1488,7 +1519,7 @@ pre {
             &quot;self&quot;: &quot;https://example.com/api/resource&quot;
           }
         },
-        &quot;downloads&quot;: {
+        &quot;cog-matches&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;resources&quot;,
             &quot;id&quot;: &quot;1&quot;
@@ -1500,15 +1531,6 @@ pre {
         &quot;biome&quot;: {
           &quot;data&quot;: {
             &quot;type&quot;: &quot;biomes&quot;,
-            &quot;id&quot;: &quot;1&quot;
-          },
-          &quot;links&quot;: {
-            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-          }
-        },
-        &quot;catalogue&quot;: {
-          &quot;data&quot;: {
-            &quot;type&quot;: &quot;genome-catalogues&quot;,
             &quot;id&quot;: &quot;1&quot;
           },
           &quot;links&quot;: {
@@ -1643,7 +1665,7 @@ pre {
       &quot;first-created&quot;: &quot;2025-12-12T16:05:05.643972&quot;
     },
     &quot;relationships&quot;: {
-      &quot;cog-matches&quot;: {
+      &quot;downloads&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
           &quot;id&quot;: &quot;1&quot;
@@ -1652,7 +1674,16 @@ pre {
           &quot;self&quot;: &quot;https://example.com/api/resource&quot;
         }
       },
-      &quot;antismash-geneclusters&quot;: {
+      &quot;catalogue&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;genome-catalogues&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
+      },
+      &quot;kegg-modules-matches&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
           &quot;id&quot;: &quot;1&quot;
@@ -1670,7 +1701,7 @@ pre {
           &quot;self&quot;: &quot;https://example.com/api/resource&quot;
         }
       },
-      &quot;kegg-modules-matches&quot;: {
+      &quot;antismash-geneclusters&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
           &quot;id&quot;: &quot;1&quot;
@@ -1679,7 +1710,7 @@ pre {
           &quot;self&quot;: &quot;https://example.com/api/resource&quot;
         }
       },
-      &quot;downloads&quot;: {
+      &quot;cog-matches&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;resources&quot;,
           &quot;id&quot;: &quot;1&quot;
@@ -1691,15 +1722,6 @@ pre {
       &quot;biome&quot;: {
         &quot;data&quot;: {
           &quot;type&quot;: &quot;biomes&quot;,
-          &quot;id&quot;: &quot;1&quot;
-        },
-        &quot;links&quot;: {
-          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
-        }
-      },
-      &quot;catalogue&quot;: {
-        &quot;data&quot;: {
-          &quot;type&quot;: &quot;genome-catalogues&quot;,
           &quot;id&quot;: &quot;1&quot;
         },
         &quot;links&quot;: {
@@ -1771,9 +1793,9 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>samples-count</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>84</code></span></td></tr>
 <tr><td><code>bioproject</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>PRJEB92327</code></span></td></tr>
 <tr><td><code>accession</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>MGYS00006862</code></span></td></tr>
+<tr><td><code>samples-count</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>84</code></span></td></tr>
 <tr><td><code>is-private</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>last-update</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-04-24T07:54:59</code></span></td></tr>
 <tr><td><code>secondary-accession</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>ERP175206</code></span></td></tr>
@@ -1788,12 +1810,12 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>downloads</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>geocoordinates</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>analyses</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>biomes</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-biomes">biomes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>samples</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>biomes</code></td><td>to-many</td><td><code><a class="ref-link" href="#res-biomes">biomes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>downloads</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>analyses</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>publications</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>geocoordinates</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -1910,13 +1932,13 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Cardinality</th><th>Target Types</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>cog-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>antismash-geneclusters</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>kegg-class-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>kegg-modules-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>downloads</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
-<tr><td><code>biome</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-biomes">biomes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>catalogue</code></td><td>to-one</td><td><code>genome-catalogues</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>kegg-modules-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>kegg-class-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>antismash-geneclusters</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>cog-matches</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>biome</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-biomes">biomes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -2330,6 +2352,7 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+<footer class="page-footer"><p>Unofficial documentation generated by jsonapi-docs from public OpenAPI specs and sample responses. Not affiliated with or endorsed by the API provider. Personal data in sampled examples is redacted.</p></footer>
 </main>
 </div>
 </body>

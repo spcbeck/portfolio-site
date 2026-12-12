@@ -224,6 +224,14 @@ a:hover { text-decoration: underline; }
   padding: 36px 44px 64px;
   max-width: 1060px;
 }
+.page-footer {
+  border-top: 2px solid var(--border);
+  margin-top: 40px;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.page-footer p { margin: 0; }
 .hero {
   border: 2px solid var(--border);
   padding: 24px 28px;
@@ -466,6 +474,20 @@ pre {
 <a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -598,7 +620,7 @@ pre {
             &quot;city&quot;: &quot;Pitești&quot;,
             &quot;region&quot;: &quot;RO-AG&quot;,
             &quot;country&quot;: &quot;RO&quot;,
-            &quot;postalCode&quot;: &quot;110405&quot;
+            &quot;postalCode&quot;: &quot;[redacted]&quot;
           },
           &quot;headquartersAddress&quot;: {
             &quot;language&quot;: &quot;ro&quot;,
@@ -611,7 +633,7 @@ pre {
             &quot;city&quot;: &quot;Pitești&quot;,
             &quot;region&quot;: &quot;RO-AG&quot;,
             &quot;country&quot;: &quot;RO&quot;,
-            &quot;postalCode&quot;: &quot;110405&quot;
+            &quot;postalCode&quot;: &quot;[redacted]&quot;
           },
           &quot;registeredAt&quot;: {
             &quot;id&quot;: &quot;RA000497&quot;,
@@ -830,7 +852,7 @@ pre {
           &quot;city&quot;: &quot;Pitești&quot;,
           &quot;region&quot;: &quot;RO-AG&quot;,
           &quot;country&quot;: &quot;RO&quot;,
-          &quot;postalCode&quot;: &quot;110405&quot;
+          &quot;postalCode&quot;: &quot;[redacted]&quot;
         },
         &quot;headquartersAddress&quot;: {
           &quot;language&quot;: &quot;ro&quot;,
@@ -843,7 +865,7 @@ pre {
           &quot;city&quot;: &quot;Pitești&quot;,
           &quot;region&quot;: &quot;RO-AG&quot;,
           &quot;country&quot;: &quot;RO&quot;,
-          &quot;postalCode&quot;: &quot;110405&quot;
+          &quot;postalCode&quot;: &quot;[redacted]&quot;
         },
         &quot;registeredAt&quot;: {
           &quot;id&quot;: &quot;RA000497&quot;,
@@ -1462,17 +1484,17 @@ pre {
       &quot;type&quot;: &quot;registration-authorities&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;code&quot;: &quot;RA000001&quot;,
-        &quot;internationalName&quot;: &quot;Afghanistan Central Business Registry (Ministry of Commerce and Industries)&quot;,
-        &quot;localName&quot;: &quot;Registre du Commerce&quot;,
-        &quot;internationalOrganizationName&quot;: &quot;Afghanistan Central Business Registry (Ministry of Commerce and Industries)&quot;,
-        &quot;localOrganizationName&quot;: &quot;Qendra Kombetare e Regjistrimit&quot;,
-        &quot;website&quot;: &quot;http://www.acbr.gov.af/&quot;,
+        &quot;code&quot;: &quot;[redacted]&quot;,
+        &quot;internationalName&quot;: &quot;[redacted]&quot;,
+        &quot;localName&quot;: &quot;[redacted]&quot;,
+        &quot;internationalOrganizationName&quot;: &quot;[redacted]&quot;,
+        &quot;localOrganizationName&quot;: &quot;[redacted]&quot;,
+        &quot;website&quot;: &quot;[redacted]&quot;,
         &quot;jurisdictions&quot;: [
           {
-            &quot;country&quot;: &quot;Afghanistan&quot;,
-            &quot;countryCode&quot;: &quot;AF&quot;,
-            &quot;jurisdiction&quot;: &quot;Afghanistan&quot;
+            &quot;country&quot;: &quot;[redacted]&quot;,
+            &quot;countryCode&quot;: &quot;[redacted]&quot;,
+            &quot;jurisdiction&quot;: &quot;[redacted]&quot;
           }
         ]
       },
@@ -1561,17 +1583,17 @@ pre {
     &quot;type&quot;: &quot;registration-authorities&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;code&quot;: &quot;RA000001&quot;,
-      &quot;internationalName&quot;: &quot;Afghanistan Central Business Registry (Ministry of Commerce and Industries)&quot;,
-      &quot;localName&quot;: &quot;Registre du Commerce&quot;,
-      &quot;internationalOrganizationName&quot;: &quot;Afghanistan Central Business Registry (Ministry of Commerce and Industries)&quot;,
-      &quot;localOrganizationName&quot;: &quot;Qendra Kombetare e Regjistrimit&quot;,
-      &quot;website&quot;: &quot;http://www.acbr.gov.af/&quot;,
+      &quot;code&quot;: &quot;[redacted]&quot;,
+      &quot;internationalName&quot;: &quot;[redacted]&quot;,
+      &quot;localName&quot;: &quot;[redacted]&quot;,
+      &quot;internationalOrganizationName&quot;: &quot;[redacted]&quot;,
+      &quot;localOrganizationName&quot;: &quot;[redacted]&quot;,
+      &quot;website&quot;: &quot;[redacted]&quot;,
       &quot;jurisdictions&quot;: [
         {
-          &quot;country&quot;: &quot;Afghanistan&quot;,
-          &quot;countryCode&quot;: &quot;AF&quot;,
-          &quot;jurisdiction&quot;: &quot;Afghanistan&quot;
+          &quot;country&quot;: &quot;[redacted]&quot;,
+          &quot;countryCode&quot;: &quot;[redacted]&quot;,
+          &quot;jurisdiction&quot;: &quot;[redacted]&quot;
         }
       ]
     },
@@ -1891,12 +1913,12 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>code</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>RA000001</code></span></td></tr>
-<tr><td><code>internationalName</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Afghanistan Central Business Registry (Ministry of Commerce and Industries)</code></span></td></tr>
-<tr><td><code>localName</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Registre du Commerce</code></span></td></tr>
-<tr><td><code>internationalOrganizationName</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Afghanistan Central Business Registry (Ministry of Commerce and Industries)</code></span></td></tr>
-<tr><td><code>localOrganizationName</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Qendra Kombetare e Regjistrimit</code></span></td></tr>
-<tr><td><code>website</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>http://www.acbr.gov.af/</code></span></td></tr>
+<tr><td><code>code</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
+<tr><td><code>internationalName</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
+<tr><td><code>localName</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
+<tr><td><code>internationalOrganizationName</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
+<tr><td><code>localOrganizationName</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
+<tr><td><code>website</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>[redacted]</code></span></td></tr>
 <tr><td><code>jurisdictions</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 </tbody>
 </table>
@@ -2376,6 +2398,7 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+<footer class="page-footer"><p>Unofficial documentation generated by jsonapi-docs from public OpenAPI specs and sample responses. Not affiliated with or endorsed by the API provider. Personal data in sampled examples is redacted.</p></footer>
 </main>
 </div>
 </body>

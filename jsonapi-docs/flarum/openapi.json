@@ -1237,23 +1237,23 @@
         "properties": {
           "username": {
             "type": "string",
-            "example": "IanM"
+            "example": "[redacted]"
           },
           "displayName": {
             "type": "string",
-            "example": "IanM"
+            "example": "[redacted]"
           },
           "avatarUrl": {
             "type": "string",
             "format": "uri",
-            "example": "https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp"
+            "example": "[redacted]"
           },
           "avatarSrcset": {
             "type": [
               "string",
               "null"
             ],
-            "example": "https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp 1x, https://d..."
+            "example": "[redacted]"
           },
           "hasUploadedAvatar": {
             "type": "boolean",
@@ -1261,7 +1261,7 @@
           },
           "slug": {
             "type": "string",
-            "example": "IanM"
+            "example": "[redacted]"
           },
           "joinTime": {
             "type": "string",
@@ -1322,7 +1322,7 @@
           },
           "bio": {
             "type": "string",
-            "example": "👨‍💻 Flarum Core Developer\n🔧 FoF Developer & Maintainer\n☕ Support me: https://..."
+            "example": "[redacted]"
           },
           "bioHtml": {
             "type": "null"

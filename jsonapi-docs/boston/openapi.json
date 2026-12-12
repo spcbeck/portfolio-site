@@ -990,15 +990,15 @@
               },
               "postal_code": {
                 "type": "string",
-                "example": "02210"
+                "example": "[redacted]"
               },
               "address_line1": {
                 "type": "string",
-                "example": "Martins Park"
+                "example": "[redacted]"
               },
               "address_line2": {
                 "type": "string",
-                "example": "64 Sleeper Street"
+                "example": "[redacted]"
               },
               "address_line3": {
                 "type": "string"
@@ -1026,7 +1026,7 @@
           },
           "field_email": {
             "type": "string",
-            "example": "Parks@boston.gov "
+            "example": "[redacted]"
           },
           "field_event_contact": {
             "type": "string",
@@ -1094,7 +1094,7 @@
           },
           "field_phone_number": {
             "type": "string",
-            "example": "617-635-4505"
+            "example": "[redacted]"
           },
           "field_published_date": {
             "type": "string",
@@ -1842,15 +1842,15 @@
               },
               "postal_code": {
                 "type": "string",
-                "example": "02201-2011"
+                "example": "[redacted]"
               },
               "address_line1": {
                 "type": "string",
-                "example": "1 City Hall Square"
+                "example": "[redacted]"
               },
               "address_line2": {
                 "type": "string",
-                "example": "Room 301"
+                "example": "[redacted]"
               },
               "address_line3": {
                 "type": "string"
@@ -1863,7 +1863,7 @@
           },
           "field_email": {
             "type": "string",
-            "example": "assessing@boston.gov"
+            "example": "[redacted]"
           },
           "field_hide_contact_form": {
             "type": "boolean",
@@ -1908,7 +1908,7 @@
           },
           "field_phone_number": {
             "type": "string",
-            "example": "617-635-4287"
+            "example": "[redacted]"
           },
           "field_published_date": {
             "type": "string",

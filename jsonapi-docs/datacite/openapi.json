@@ -803,7 +803,7 @@
         "properties": {
           "doi": {
             "type": "string",
-            "example": "10.5281/zenodo.25112524"
+            "example": "10.5281/zenodo.25096629"
           },
           "identifiers": {
             "type": "array",
@@ -820,15 +820,15 @@
                 },
                 "givenName": {
                   "type": "string",
-                  "example": "ramiro"
+                  "example": "[redacted]"
                 },
                 "familyName": {
                   "type": "string",
-                  "example": "semerena"
+                  "example": "[redacted]"
                 },
                 "name": {
                   "type": "string",
-                  "example": "semerena, ramiro"
+                  "example": "Wood, Matthew"
                 },
                 "nameIdentifiers": {
                   "type": "array",
@@ -848,7 +848,7 @@
               "properties": {
                 "title": {
                   "type": "string",
-                  "example": "GRAN HERMANO RAMIRO SEMERENA"
+                  "example": "Spiral°∆•Core: Geometry Routing and edge OS computation"
                 }
               }
             }
@@ -868,15 +868,7 @@
           },
           "subjects": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "subject": {
-                  "type": "string",
-                  "example": "gran hermano"
-                }
-              }
-            }
+            "items": {}
           },
           "contributors": {
             "type": "array",
@@ -889,7 +881,7 @@
               "properties": {
                 "date": {
                   "type": "string",
-                  "example": "2026-12-12"
+                  "example": "2026-12-11"
                 },
                 "dateType": {
                   "type": "string",
@@ -899,22 +891,26 @@
             }
           },
           "language": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "zh"
           },
           "types": {
             "type": "object",
             "properties": {
               "schemaOrg": {
                 "type": "string",
-                "example": "Dataset"
+                "example": "SoftwareSourceCode"
               },
               "resourceTypeGeneral": {
                 "type": "string",
-                "example": "Dataset"
+                "example": "Software"
               },
               "citeproc": {
                 "type": "string",
-                "example": "dataset"
+                "example": "article"
               },
               "bibtex": {
                 "type": "string",
@@ -922,7 +918,7 @@
               },
               "ris": {
                 "type": "string",
-                "example": "DATA"
+                "example": "COMP"
               },
               "resourceType": {
                 "type": "string"
@@ -940,7 +936,7 @@
                 },
                 "relatedIdentifier": {
                   "type": "string",
-                  "example": "10.5281/zenodo.25112525"
+                  "example": "10.5281/zenodo.25096630"
                 },
                 "relatedIdentifierType": {
                   "type": "string",
@@ -1005,7 +1001,7 @@
                 },
                 "description": {
                   "type": "string",
-                  "example": "Esta investigación analiza las motivaciones que llevan a los espectadores del..."
+                  "example": "Spiral°∆•Core\n\n \n\nThis is a modification to existing machine logic and archit..."
                 }
               }
             }
@@ -1021,7 +1017,7 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "example": "https://zenodo.org/doi/10.5281/zenodo.25112524"
+            "example": "https://zenodo.org/doi/10.5281/zenodo.25096629"
           },
           "contentUrl": {
             "type": "null"
@@ -1029,7 +1025,7 @@
           "metadataVersion": {
             "type": "integer",
             "format": "int64",
-            "example": 0
+            "example": 4
           },
           "schemaVersion": {
             "type": "string",
@@ -1084,7 +1080,7 @@
           "versionCount": {
             "type": "integer",
             "format": "int64",
-            "example": 0
+            "example": 2
           },
           "versionOfCount": {
             "type": "integer",
@@ -1094,12 +1090,15 @@
           "created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-12T04:48:14Z"
+            "example": "2026-12-11T16:15:27Z"
           },
           "registered": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date-time",
-            "example": "2026-12-12T04:48:14Z"
+            "example": "2026-12-11T16:15:28Z"
           },
           "published": {
             "type": "null"
@@ -1107,7 +1106,7 @@
           "updated": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-12T04:48:14Z"
+            "example": "2026-12-12T05:03:25Z"
           }
         }
       },
@@ -1231,7 +1230,7 @@
           },
           "displayName": {
             "type": "string",
-            "example": "4TU.ResearchData"
+            "example": "[redacted]"
           },
           "symbol": {
             "type": "string",

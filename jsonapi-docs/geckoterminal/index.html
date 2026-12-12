@@ -224,6 +224,14 @@ a:hover { text-decoration: underline; }
   padding: 36px 44px 64px;
   max-width: 1060px;
 }
+.page-footer {
+  border-top: 2px solid var(--border);
+  margin-top: 40px;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.page-footer p { margin: 0; }
 .hero {
   border: 2px solid var(--border);
   padding: 24px 28px;
@@ -466,6 +474,20 @@ pre {
 <a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 <a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
+<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge">OpenAPI 3.0</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -908,78 +930,78 @@ pre {
       &quot;type&quot;: &quot;pool&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;base_token_price_usd&quot;: &quot;0.00605405412740709&quot;,
-        &quot;base_token_price_native_currency&quot;: &quot;0.0000041427250644307&quot;,
-        &quot;quote_token_price_usd&quot;: &quot;1461.37&quot;,
+        &quot;base_token_price_usd&quot;: &quot;0.00699602236765271&quot;,
+        &quot;base_token_price_native_currency&quot;: &quot;0.00000493845036367868&quot;,
+        &quot;quote_token_price_usd&quot;: &quot;1459.26&quot;,
         &quot;quote_token_price_native_currency&quot;: &quot;1.0&quot;,
-        &quot;base_token_price_quote_token&quot;: &quot;0.000004142725064&quot;,
-        &quot;quote_token_price_base_token&quot;: &quot;241387.006003842&quot;,
+        &quot;base_token_price_quote_token&quot;: &quot;0.000004938450364&quot;,
+        &quot;quote_token_price_base_token&quot;: &quot;202492.670039736&quot;,
         &quot;address&quot;: &quot;0x85acd687836d1c1b55299516a74215d969a1438fc7ab4ad7ce6843bc7666b8bb&quot;,
         &quot;name&quot;: &quot;FINE / ETH&quot;,
         &quot;pool_created_at&quot;: &quot;2026-12-07T20:32:35Z&quot;,
-        &quot;fdv_usd&quot;: &quot;6054054.127&quot;,
-        &quot;market_cap_usd&quot;: &quot;1535808938.48634&quot;,
+        &quot;fdv_usd&quot;: &quot;7206483.078&quot;,
+        &quot;market_cap_usd&quot;: &quot;1542584008.32243&quot;,
         &quot;price_change_percentage&quot;: {
-          &quot;m5&quot;: &quot;10.068&quot;,
-          &quot;m15&quot;: &quot;16.623&quot;,
-          &quot;m30&quot;: &quot;2.949&quot;,
-          &quot;h1&quot;: &quot;17.032&quot;,
-          &quot;h6&quot;: &quot;82.42&quot;,
-          &quot;h24&quot;: &quot;565.404&quot;
+          &quot;m5&quot;: &quot;2.821&quot;,
+          &quot;m15&quot;: &quot;9.297&quot;,
+          &quot;m30&quot;: &quot;38.823&quot;,
+          &quot;h1&quot;: &quot;39.243&quot;,
+          &quot;h6&quot;: &quot;89.726&quot;,
+          &quot;h24&quot;: &quot;524.88&quot;
         },
         &quot;transactions&quot;: {
           &quot;m5&quot;: {
-            &quot;buys&quot;: 5,
-            &quot;sells&quot;: 0,
-            &quot;buyers&quot;: 5,
-            &quot;sellers&quot;: 0,
-            &quot;unique_traders&quot;: 5
+            &quot;buys&quot;: 11,
+            &quot;sells&quot;: 3,
+            &quot;buyers&quot;: 11,
+            &quot;sellers&quot;: 3,
+            &quot;unique_traders&quot;: 14
           },
           &quot;m15&quot;: {
-            &quot;buys&quot;: 36,
-            &quot;sells&quot;: 10,
-            &quot;buyers&quot;: 29,
-            &quot;sellers&quot;: 10,
-            &quot;unique_traders&quot;: 39
+            &quot;buys&quot;: 40,
+            &quot;sells&quot;: 11,
+            &quot;buyers&quot;: 34,
+            &quot;sellers&quot;: 11,
+            &quot;unique_traders&quot;: 45
           },
           &quot;m30&quot;: {
-            &quot;buys&quot;: 81,
+            &quot;buys&quot;: 83,
             &quot;sells&quot;: 23,
-            &quot;buyers&quot;: 67,
-            &quot;sellers&quot;: 22,
-            &quot;unique_traders&quot;: 89
+            &quot;buyers&quot;: 61,
+            &quot;sellers&quot;: 21,
+            &quot;unique_traders&quot;: 82
           },
           &quot;h1&quot;: {
-            &quot;buys&quot;: 367,
-            &quot;sells&quot;: 51,
-            &quot;buyers&quot;: 323,
-            &quot;sellers&quot;: 46,
-            &quot;unique_traders&quot;: 369
+            &quot;buys&quot;: 171,
+            &quot;sells&quot;: 49,
+            &quot;buyers&quot;: 125,
+            &quot;sellers&quot;: 44,
+            &quot;unique_traders&quot;: 169
           },
           &quot;h6&quot;: {
-            &quot;buys&quot;: 1438,
-            &quot;sells&quot;: 304,
-            &quot;buyers&quot;: 935,
-            &quot;sellers&quot;: 157,
-            &quot;unique_traders&quot;: 1089
+            &quot;buys&quot;: 1452,
+            &quot;sells&quot;: 307,
+            &quot;buyers&quot;: 931,
+            &quot;sellers&quot;: 156,
+            &quot;unique_traders&quot;: 1084
           },
           &quot;h24&quot;: {
-            &quot;buys&quot;: 4017,
-            &quot;sells&quot;: 747,
-            &quot;buyers&quot;: 2213,
-            &quot;sellers&quot;: 411,
-            &quot;unique_traders&quot;: 2612
+            &quot;buys&quot;: 4030,
+            &quot;sells&quot;: 750,
+            &quot;buyers&quot;: 2205,
+            &quot;sellers&quot;: 412,
+            &quot;unique_traders&quot;: 2606
           }
         },
         &quot;volume_usd&quot;: {
-          &quot;m5&quot;: &quot;5216.7948065961&quot;,
-          &quot;m15&quot;: &quot;48859.3059891624&quot;,
-          &quot;m30&quot;: &quot;114758.974375395&quot;,
-          &quot;h1&quot;: &quot;235963.309223097&quot;,
-          &quot;h6&quot;: &quot;1105709.67687002&quot;,
-          &quot;h24&quot;: &quot;2855380.61045876&quot;
+          &quot;m5&quot;: &quot;16205.2978296405&quot;,
+          &quot;m15&quot;: &quot;49337.2657218941&quot;,
+          &quot;m30&quot;: &quot;108639.136600993&quot;,
+          &quot;h1&quot;: &quot;234114.59526755&quot;,
+          &quot;h6&quot;: &quot;1134293.04616815&quot;,
+          &quot;h24&quot;: &quot;2891728.48456871&quot;
         },
-        &quot;reserve_in_usd&quot;: &quot;186660.9362&quot;
+        &quot;reserve_in_usd&quot;: &quot;203599.7836&quot;
       },
       &quot;relationships&quot;: {
         &quot;base_token&quot;: {
@@ -1083,78 +1105,78 @@ pre {
     &quot;type&quot;: &quot;pool&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;base_token_price_usd&quot;: &quot;0.00605405412740709&quot;,
-      &quot;base_token_price_native_currency&quot;: &quot;0.0000041427250644307&quot;,
-      &quot;quote_token_price_usd&quot;: &quot;1461.37&quot;,
+      &quot;base_token_price_usd&quot;: &quot;0.00699602236765271&quot;,
+      &quot;base_token_price_native_currency&quot;: &quot;0.00000493845036367868&quot;,
+      &quot;quote_token_price_usd&quot;: &quot;1459.26&quot;,
       &quot;quote_token_price_native_currency&quot;: &quot;1.0&quot;,
-      &quot;base_token_price_quote_token&quot;: &quot;0.000004142725064&quot;,
-      &quot;quote_token_price_base_token&quot;: &quot;241387.006003842&quot;,
+      &quot;base_token_price_quote_token&quot;: &quot;0.000004938450364&quot;,
+      &quot;quote_token_price_base_token&quot;: &quot;202492.670039736&quot;,
       &quot;address&quot;: &quot;0x85acd687836d1c1b55299516a74215d969a1438fc7ab4ad7ce6843bc7666b8bb&quot;,
       &quot;name&quot;: &quot;FINE / ETH&quot;,
       &quot;pool_created_at&quot;: &quot;2026-12-07T20:32:35Z&quot;,
-      &quot;fdv_usd&quot;: &quot;6054054.127&quot;,
-      &quot;market_cap_usd&quot;: &quot;1535808938.48634&quot;,
+      &quot;fdv_usd&quot;: &quot;7206483.078&quot;,
+      &quot;market_cap_usd&quot;: &quot;1542584008.32243&quot;,
       &quot;price_change_percentage&quot;: {
-        &quot;m5&quot;: &quot;10.068&quot;,
-        &quot;m15&quot;: &quot;16.623&quot;,
-        &quot;m30&quot;: &quot;2.949&quot;,
-        &quot;h1&quot;: &quot;17.032&quot;,
-        &quot;h6&quot;: &quot;82.42&quot;,
-        &quot;h24&quot;: &quot;565.404&quot;
+        &quot;m5&quot;: &quot;2.821&quot;,
+        &quot;m15&quot;: &quot;9.297&quot;,
+        &quot;m30&quot;: &quot;38.823&quot;,
+        &quot;h1&quot;: &quot;39.243&quot;,
+        &quot;h6&quot;: &quot;89.726&quot;,
+        &quot;h24&quot;: &quot;524.88&quot;
       },
       &quot;transactions&quot;: {
         &quot;m5&quot;: {
-          &quot;buys&quot;: 5,
-          &quot;sells&quot;: 0,
-          &quot;buyers&quot;: 5,
-          &quot;sellers&quot;: 0,
-          &quot;unique_traders&quot;: 5
+          &quot;buys&quot;: 11,
+          &quot;sells&quot;: 3,
+          &quot;buyers&quot;: 11,
+          &quot;sellers&quot;: 3,
+          &quot;unique_traders&quot;: 14
         },
         &quot;m15&quot;: {
-          &quot;buys&quot;: 36,
-          &quot;sells&quot;: 10,
-          &quot;buyers&quot;: 29,
-          &quot;sellers&quot;: 10,
-          &quot;unique_traders&quot;: 39
+          &quot;buys&quot;: 40,
+          &quot;sells&quot;: 11,
+          &quot;buyers&quot;: 34,
+          &quot;sellers&quot;: 11,
+          &quot;unique_traders&quot;: 45
         },
         &quot;m30&quot;: {
-          &quot;buys&quot;: 81,
+          &quot;buys&quot;: 83,
           &quot;sells&quot;: 23,
-          &quot;buyers&quot;: 67,
-          &quot;sellers&quot;: 22,
-          &quot;unique_traders&quot;: 89
+          &quot;buyers&quot;: 61,
+          &quot;sellers&quot;: 21,
+          &quot;unique_traders&quot;: 82
         },
         &quot;h1&quot;: {
-          &quot;buys&quot;: 367,
-          &quot;sells&quot;: 51,
-          &quot;buyers&quot;: 323,
-          &quot;sellers&quot;: 46,
-          &quot;unique_traders&quot;: 369
+          &quot;buys&quot;: 171,
+          &quot;sells&quot;: 49,
+          &quot;buyers&quot;: 125,
+          &quot;sellers&quot;: 44,
+          &quot;unique_traders&quot;: 169
         },
         &quot;h6&quot;: {
-          &quot;buys&quot;: 1438,
-          &quot;sells&quot;: 304,
-          &quot;buyers&quot;: 935,
-          &quot;sellers&quot;: 157,
-          &quot;unique_traders&quot;: 1089
+          &quot;buys&quot;: 1452,
+          &quot;sells&quot;: 307,
+          &quot;buyers&quot;: 931,
+          &quot;sellers&quot;: 156,
+          &quot;unique_traders&quot;: 1084
         },
         &quot;h24&quot;: {
-          &quot;buys&quot;: 4017,
-          &quot;sells&quot;: 747,
-          &quot;buyers&quot;: 2213,
-          &quot;sellers&quot;: 411,
-          &quot;unique_traders&quot;: 2612
+          &quot;buys&quot;: 4030,
+          &quot;sells&quot;: 750,
+          &quot;buyers&quot;: 2205,
+          &quot;sellers&quot;: 412,
+          &quot;unique_traders&quot;: 2606
         }
       },
       &quot;volume_usd&quot;: {
-        &quot;m5&quot;: &quot;5216.7948065961&quot;,
-        &quot;m15&quot;: &quot;48859.3059891624&quot;,
-        &quot;m30&quot;: &quot;114758.974375395&quot;,
-        &quot;h1&quot;: &quot;235963.309223097&quot;,
-        &quot;h6&quot;: &quot;1105709.67687002&quot;,
-        &quot;h24&quot;: &quot;2855380.61045876&quot;
+        &quot;m5&quot;: &quot;16205.2978296405&quot;,
+        &quot;m15&quot;: &quot;49337.2657218941&quot;,
+        &quot;m30&quot;: &quot;108639.136600993&quot;,
+        &quot;h1&quot;: &quot;234114.59526755&quot;,
+        &quot;h6&quot;: &quot;1134293.04616815&quot;,
+        &quot;h24&quot;: &quot;2891728.48456871&quot;
       },
-      &quot;reserve_in_usd&quot;: &quot;186660.9362&quot;
+      &quot;reserve_in_usd&quot;: &quot;203599.7836&quot;
     },
     &quot;relationships&quot;: {
       &quot;base_token&quot;: {
@@ -1265,21 +1287,21 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>base_token_price_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.00605405412740709</code></span></td></tr>
-<tr><td><code>base_token_price_native_currency</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.0000041427250644307</code></span></td></tr>
-<tr><td><code>quote_token_price_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>1461.37</code></span></td></tr>
+<tr><td><code>base_token_price_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.00699602236765271</code></span></td></tr>
+<tr><td><code>base_token_price_native_currency</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.00000493845036367868</code></span></td></tr>
+<tr><td><code>quote_token_price_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>1459.26</code></span></td></tr>
 <tr><td><code>quote_token_price_native_currency</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>1.0</code></span></td></tr>
-<tr><td><code>base_token_price_quote_token</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.000004142725064</code></span></td></tr>
-<tr><td><code>quote_token_price_base_token</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>241387.006003842</code></span></td></tr>
+<tr><td><code>base_token_price_quote_token</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.000004938450364</code></span></td></tr>
+<tr><td><code>quote_token_price_base_token</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>202492.670039736</code></span></td></tr>
 <tr><td><code>address</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0x85acd687836d1c1b55299516a74215d969a1438fc7ab4ad7ce6843bc7666b8bb</code></span></td></tr>
 <tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>FINE / ETH</code></span></td></tr>
 <tr><td><code>pool_created_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-07T20:32:35Z</code></span></td></tr>
-<tr><td><code>fdv_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>6054054.127</code></span></td></tr>
-<tr><td><code>market_cap_usd</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>1535808938.48634</code></span></td></tr>
+<tr><td><code>fdv_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>7206483.078</code></span></td></tr>
+<tr><td><code>market_cap_usd</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>1542584008.32243</code></span></td></tr>
 <tr><td><code>price_change_percentage</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>transactions</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>volume_usd</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>reserve_in_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>186660.9362</code></span></td></tr>
+<tr><td><code>reserve_in_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>203599.7836</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
@@ -1650,6 +1672,7 @@ pre {
     &quot;data&quot;
   ]
 }</pre></details>
+<footer class="page-footer"><p>Unofficial documentation generated by jsonapi-docs from public OpenAPI specs and sample responses. Not affiliated with or endorsed by the API provider. Personal data in sampled examples is redacted.</p></footer>
 </main>
 </div>
 </body>

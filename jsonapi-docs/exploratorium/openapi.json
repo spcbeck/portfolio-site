@@ -3493,7 +3493,7 @@
           },
           "langcode": {
             "type": "string",
-            "example": "en"
+            "example": "[redacted]"
           },
           "revision_timestamp": {
             "type": "string",
@@ -3506,7 +3506,7 @@
           },
           "title": {
             "type": "string",
-            "example": "Jeppe Hein"
+            "example": "[redacted]"
           },
           "created": {
             "type": "string",
@@ -3539,7 +3539,7 @@
           },
           "moderation_state": {
             "type": "string",
-            "example": "published"
+            "example": "[redacted]"
           },
           "metatag": {
             "type": "array",
@@ -3548,18 +3548,18 @@
               "properties": {
                 "tag": {
                   "type": "string",
-                  "example": "meta"
+                  "example": "[redacted]"
                 },
                 "attributes": {
                   "type": "object",
                   "properties": {
                     "name": {
                       "type": "string",
-                      "example": "title"
+                      "example": "[redacted]"
                     },
                     "content": {
                       "type": "string",
-                      "example": "Jeppe Hein | Exploratorium"
+                      "example": "[redacted]"
                     }
                   }
                 }
@@ -3571,7 +3571,7 @@
             "properties": {
               "alias": {
                 "type": "string",
-                "example": "/arts/artists/jeppe-hein"
+                "example": "[redacted]"
               },
               "pid": {
                 "type": "integer",
@@ -3580,13 +3580,13 @@
               },
               "langcode": {
                 "type": "string",
-                "example": "en"
+                "example": "[redacted]"
               }
             }
           },
           "rh_action": {
             "type": "string",
-            "example": "bundle_default"
+            "example": "[redacted]"
           },
           "rh_redirect": {
             "type": "null"
@@ -3598,11 +3598,11 @@
           },
           "rh_redirect_fallback_action": {
             "type": "string",
-            "example": "bundle_default"
+            "example": "[redacted]"
           },
           "content_translation_source": {
             "type": "string",
-            "example": "und"
+            "example": "[redacted]"
           },
           "content_translation_outdated": {
             "type": "boolean",
@@ -3616,15 +3616,15 @@
             "properties": {
               "value": {
                 "type": "string",
-                "example": "<p>Based in Denmark and Berlin, artist Jeppe Hein reconfigures the standard-i..."
+                "example": "[redacted]"
               },
               "format": {
                 "type": "string",
-                "example": "full_rte"
+                "example": "[redacted]"
               },
               "processed": {
                 "type": "string",
-                "example": "<p>Based in Denmark and Berlin, artist Jeppe Hein reconfigures the standard-i..."
+                "example": "[redacted]"
               },
               "summary": {
                 "type": "null"
@@ -3651,15 +3651,15 @@
           },
           "field_first_name": {
             "type": "string",
-            "example": "Jeppe"
+            "example": "[redacted]"
           },
           "field_last_name": {
             "type": "string",
-            "example": "Hein"
+            "example": "[redacted]"
           },
           "field_legacy_nid": {
             "type": "string",
-            "example": "1232"
+            "example": "[redacted]"
           },
           "field_meta_tags": {
             "type": "null"

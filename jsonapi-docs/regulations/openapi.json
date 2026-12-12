@@ -856,15 +856,15 @@
         "properties": {
           "agencyId": {
             "type": "string",
-            "example": "OPM"
+            "example": "[redacted]"
           },
           "objectId": {
             "type": "string",
-            "example": "09000064b9320c00"
+            "example": "[redacted]"
           },
           "documentType": {
             "type": "string",
-            "example": "Public Submission"
+            "example": "[redacted]"
           },
           "withdrawn": {
             "type": "boolean",
@@ -885,7 +885,7 @@
           },
           "title": {
             "type": "string",
-            "example": "Comment from Richard Howe"
+            "example": "[redacted]"
           }
         }
       },
