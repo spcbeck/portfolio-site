@@ -865,7 +865,7 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T07:17:49.806Z"
+            "example": "2026-12-12T00:00:15.693Z"
           },
           "slug": {
             "type": "string",
@@ -992,14 +992,14 @@
               },
               "20": {
                 "type": "string",
-                "example": "38272"
+                "example": "38274"
               }
             }
           },
           "userCount": {
             "type": "integer",
             "format": "int64",
-            "example": 162668
+            "example": 162669
           },
           "favoritesCount": {
             "type": "integer",
@@ -1025,7 +1025,7 @@
           "ratingRank": {
             "type": "integer",
             "format": "int64",
-            "example": 209
+            "example": 211
           },
           "ageRating": {
             "type": "string",
@@ -1798,7 +1798,7 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T06:00:11.724Z"
+            "example": "2026-12-12T00:02:54.617Z"
           },
           "slug": {
             "type": "string",
@@ -1952,7 +1952,7 @@
           "popularityRank": {
             "type": "integer",
             "format": "int64",
-            "example": 10691
+            "example": 10679
           },
           "ratingRank": {
             "type": [
@@ -1960,7 +1960,7 @@
               "null"
             ],
             "format": "int64",
-            "example": 7786
+            "example": 7787
           },
           "ageRating": {
             "type": [

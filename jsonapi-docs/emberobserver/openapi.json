@@ -533,7 +533,7 @@
               "null"
             ],
             "format": "int64",
-            "example": 19
+            "example": 18
           },
           "published-date": {
             "type": "string",
@@ -562,7 +562,7 @@
           "last-month-downloads": {
             "type": "integer",
             "format": "int64",
-            "example": 82998
+            "example": 81858
           },
           "is-top-downloaded": {
             "type": "boolean",
@@ -573,17 +573,12 @@
             "example": true
           },
           "demo-url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uri",
-            "example": "http://ember-concurrency.com/"
+            "type": "null"
           },
           "updated-at": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T08:47:27.932Z"
+            "example": "2026-12-12T04:46:58.011Z"
           },
           "has-been-reviewed": {
             "type": "boolean",

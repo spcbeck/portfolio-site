@@ -803,23 +803,11 @@
         "properties": {
           "doi": {
             "type": "string",
-            "example": "10.15468/dl.qmx9em"
+            "example": "10.5281/zenodo.25112524"
           },
           "identifiers": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "identifier": {
-                  "type": "string",
-                  "example": "0014475-261203113834103"
-                },
-                "identifierType": {
-                  "type": "string",
-                  "example": "GBIF"
-                }
-              }
-            }
+            "items": {}
           },
           "creators": {
             "type": "array",
@@ -828,17 +816,25 @@
               "properties": {
                 "nameType": {
                   "type": "string",
-                  "example": "Organizational"
+                  "example": "Personal"
+                },
+                "givenName": {
+                  "type": "string",
+                  "example": "ramiro"
+                },
+                "familyName": {
+                  "type": "string",
+                  "example": "semerena"
                 },
                 "name": {
                   "type": "string",
-                  "example": "GBIF.org User"
+                  "example": "semerena, ramiro"
                 },
-                "affiliation": {
+                "nameIdentifiers": {
                   "type": "array",
                   "items": {}
                 },
-                "nameIdentifiers": {
+                "affiliation": {
                   "type": "array",
                   "items": {}
                 }
@@ -852,14 +848,14 @@
               "properties": {
                 "title": {
                   "type": "string",
-                  "example": "Occurrence Download"
+                  "example": "GRAN HERMANO RAMIRO SEMERENA"
                 }
               }
             }
           },
           "publisher": {
             "type": "string",
-            "example": "The Global Biodiversity Information Facility"
+            "example": "Zenodo"
           },
           "container": {
             "type": "object",
@@ -877,11 +873,7 @@
               "properties": {
                 "subject": {
                   "type": "string",
-                  "example": "GBIF"
-                },
-                "lang": {
-                  "type": "string",
-                  "example": "eng"
+                  "example": "gran hermano"
                 }
               }
             }
@@ -897,21 +889,17 @@
               "properties": {
                 "date": {
                   "type": "string",
-                  "example": "2026-12-11"
+                  "example": "2026-12-12"
                 },
                 "dateType": {
                   "type": "string",
-                  "example": "Created"
+                  "example": "Issued"
                 }
               }
             }
           },
           "language": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "example": "en"
+            "type": "null"
           },
           "types": {
             "type": "object",
@@ -935,6 +923,9 @@
               "ris": {
                 "type": "string",
                 "example": "DATA"
+              },
+              "resourceType": {
+                "type": "string"
               }
             }
           },
@@ -945,16 +936,15 @@
               "properties": {
                 "relationType": {
                   "type": "string",
-                  "example": "HasMetadata"
+                  "example": "HasVersion"
                 },
                 "relatedIdentifier": {
                   "type": "string",
-                  "format": "uri",
-                  "example": "https://api.gbif.org/v1/occurrence/download/0014475-261203113834103"
+                  "example": "10.5281/zenodo.25112525"
                 },
                 "relatedIdentifierType": {
                   "type": "string",
-                  "example": "URL"
+                  "example": "DOI"
                 }
               }
             }
@@ -965,22 +955,14 @@
           },
           "sizes": {
             "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "items": {}
           },
           "formats": {
             "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "items": {}
           },
           "version": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "example": "1"
+            "type": "null"
           },
           "rightsList": {
             "type": "array",
@@ -994,7 +976,7 @@
                 "rightsUri": {
                   "type": "string",
                   "format": "uri",
-                  "example": "https://creativecommons.org/licenses/by-nc/4.0/legalcode"
+                  "example": "https://creativecommons.org/licenses/by/4.0/legalcode"
                 },
                 "schemeUri": {
                   "type": "string",
@@ -1003,11 +985,11 @@
                 },
                 "rights": {
                   "type": "string",
-                  "example": "Creative Commons Attribution Non Commercial 4.0 International"
+                  "example": "Creative Commons Attribution 4.0 International"
                 },
                 "rightsIdentifier": {
                   "type": "string",
-                  "example": "cc-by-nc-4.0"
+                  "example": "cc-by-4.0"
                 }
               }
             }
@@ -1023,11 +1005,7 @@
                 },
                 "description": {
                   "type": "string",
-                  "example": "A dataset containing 0 species occurrences available in GBIF matching the que..."
-                },
-                "lang": {
-                  "type": "string",
-                  "example": "eng"
+                  "example": "Esta investigación analiza las motivaciones que llevan a los espectadores del..."
                 }
               }
             }
@@ -1043,7 +1021,7 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "example": "https://www.gbif.org/occurrence/download/0014475-261203113834103"
+            "example": "https://zenodo.org/doi/10.5281/zenodo.25112524"
           },
           "contentUrl": {
             "type": "null"
@@ -1116,12 +1094,12 @@
           "created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:29:27Z"
+            "example": "2026-12-12T04:48:14Z"
           },
           "registered": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:29:27Z"
+            "example": "2026-12-12T04:48:14Z"
           },
           "published": {
             "type": "null"
@@ -1129,7 +1107,7 @@
           "updated": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:29:27Z"
+            "example": "2026-12-12T04:48:14Z"
           }
         }
       },

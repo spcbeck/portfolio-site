@@ -313,10 +313,10 @@
           {
             "name": "fields[taxonomy_term--module_categories]",
             "in": "query",
-            "description": "Comma-separated sparse fieldset for `taxonomy_term--module_categories` (name, drupal_internal__tid, status, description).",
+            "description": "Comma-separated sparse fieldset for `taxonomy_term--module_categories` (drupal_internal__tid, status, name, description).",
             "schema": {
               "type": "string",
-              "example": "name,drupal_internal__tid,status,description"
+              "example": "drupal_internal__tid,status,name,description"
             }
           },
           {
@@ -1379,10 +1379,6 @@
       "TaxonomyTermModuleCategoriesAttributes": {
         "type": "object",
         "properties": {
-          "name": {
-            "type": "string",
-            "example": "Access control"
-          },
           "drupal_internal__tid": {
             "type": "integer",
             "format": "int64",
@@ -1391,6 +1387,10 @@
           "status": {
             "type": "boolean",
             "example": true
+          },
+          "name": {
+            "type": "string",
+            "example": "Access control"
           },
           "description": {
             "type": "object",

@@ -816,15 +816,15 @@
         "properties": {
           "base_token_price_usd": {
             "type": "string",
-            "example": "0.0101112234969788"
+            "example": "0.00605405412740709"
           },
           "base_token_price_native_currency": {
             "type": "string",
-            "example": "0.00000700194139923469"
+            "example": "0.0000041427250644307"
           },
           "quote_token_price_usd": {
             "type": "string",
-            "example": "1444.06"
+            "example": "1461.37"
           },
           "quote_token_price_native_currency": {
             "type": "string",
@@ -832,62 +832,62 @@
           },
           "base_token_price_quote_token": {
             "type": "string",
-            "example": "0.000007001941399"
+            "example": "0.000004142725064"
           },
           "quote_token_price_base_token": {
             "type": "string",
-            "example": "142817.53344998"
+            "example": "241387.006003842"
           },
           "address": {
             "type": "string",
-            "example": "0x7e01e045655152bce641d52e3e178cea217bb1e278f7591b4d680621e2851179"
+            "example": "0x85acd687836d1c1b55299516a74215d969a1438fc7ab4ad7ce6843bc7666b8bb"
           },
           "name": {
             "type": "string",
-            "example": "VEPE / ETH"
+            "example": "FINE / ETH"
           },
           "pool_created_at": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-09T21:06:23Z"
+            "example": "2026-12-07T20:32:35Z"
           },
           "fdv_usd": {
             "type": "string",
-            "example": "10079928.8269494"
+            "example": "6054054.127"
           },
           "market_cap_usd": {
             "type": [
               "string",
               "null"
             ],
-            "example": "1512088787.60223"
+            "example": "1535808938.48634"
           },
           "price_change_percentage": {
             "type": "object",
             "properties": {
               "m5": {
                 "type": "string",
-                "example": "2.727"
+                "example": "10.068"
               },
               "m15": {
                 "type": "string",
-                "example": "-7.814"
+                "example": "16.623"
               },
               "m30": {
                 "type": "string",
-                "example": "-16.667"
+                "example": "2.949"
               },
               "h1": {
                 "type": "string",
-                "example": "-22.895"
+                "example": "17.032"
               },
               "h6": {
                 "type": "string",
-                "example": "-23.998"
+                "example": "82.42"
               },
               "h24": {
                 "type": "string",
-                "example": "113.917"
+                "example": "565.404"
               }
             }
           },
@@ -900,27 +900,27 @@
                   "buys": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 8
+                    "example": 5
                   },
                   "sells": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 2
+                    "example": 0
                   },
                   "buyers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 8
+                    "example": 5
                   },
                   "sellers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 2
+                    "example": 0
                   },
                   "unique_traders": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 10
+                    "example": 5
                   }
                 }
               },
@@ -930,7 +930,7 @@
                   "buys": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 27
+                    "example": 36
                   },
                   "sells": {
                     "type": "integer",
@@ -940,7 +940,7 @@
                   "buyers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 27
+                    "example": 29
                   },
                   "sellers": {
                     "type": "integer",
@@ -950,7 +950,7 @@
                   "unique_traders": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 37
+                    "example": 39
                   }
                 }
               },
@@ -960,17 +960,17 @@
                   "buys": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 60
+                    "example": 81
                   },
                   "sells": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 22
+                    "example": 23
                   },
                   "buyers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 60
+                    "example": 67
                   },
                   "sellers": {
                     "type": "integer",
@@ -980,7 +980,7 @@
                   "unique_traders": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 82
+                    "example": 89
                   }
                 }
               },
@@ -990,27 +990,27 @@
                   "buys": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 97
+                    "example": 367
                   },
                   "sells": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 34
+                    "example": 51
                   },
                   "buyers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 97
+                    "example": 323
                   },
                   "sellers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 32
+                    "example": 46
                   },
                   "unique_traders": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 129
+                    "example": 369
                   }
                 }
               },
@@ -1020,27 +1020,27 @@
                   "buys": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 617
+                    "example": 1438
                   },
                   "sells": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 174
+                    "example": 304
                   },
                   "buyers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 198
+                    "example": 935
                   },
                   "sellers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 116
+                    "example": 157
                   },
                   "unique_traders": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 314
+                    "example": 1089
                   }
                 }
               },
@@ -1050,27 +1050,27 @@
                   "buys": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 2314
+                    "example": 4017
                   },
                   "sells": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 714
+                    "example": 747
                   },
                   "buyers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 622
+                    "example": 2213
                   },
                   "sellers": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 236
+                    "example": 411
                   },
                   "unique_traders": {
                     "type": "integer",
                     "format": "int64",
-                    "example": 852
+                    "example": 2612
                   }
                 }
               }
@@ -1081,33 +1081,33 @@
             "properties": {
               "m5": {
                 "type": "string",
-                "example": "9154.9736624781"
+                "example": "5216.7948065961"
               },
               "m15": {
                 "type": "string",
-                "example": "35152.9028352333"
+                "example": "48859.3059891624"
               },
               "m30": {
                 "type": "string",
-                "example": "76141.3755695704"
+                "example": "114758.974375395"
               },
               "h1": {
                 "type": "string",
-                "example": "119445.109046477"
+                "example": "235963.309223097"
               },
               "h6": {
                 "type": "string",
-                "example": "659025.149265269"
+                "example": "1105709.67687002"
               },
               "h24": {
                 "type": "string",
-                "example": "2413033.34927802"
+                "example": "2855380.61045876"
               }
             }
           },
           "reserve_in_usd": {
             "type": "string",
-            "example": "236941.076"
+            "example": "186660.9362"
           }
         }
       },

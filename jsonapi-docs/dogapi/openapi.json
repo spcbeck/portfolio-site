@@ -1152,7 +1152,7 @@
         "properties": {
           "body": {
             "type": "string",
-            "example": "There is a dog-shaped building in New Zealand."
+            "example": "Did you hear that? Sound frequency is measured in Hertz (Hz). The higher the ..."
           }
         }
       },

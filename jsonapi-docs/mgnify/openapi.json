@@ -1611,65 +1611,7 @@
       "GenomesRelationships": {
         "type": "object",
         "properties": {
-          "downloads": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/ResourceIdentifier"
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
-          "catalogue": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "const": "genome-catalogues"
-                  },
-                  "id": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "id"
-                ]
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
-          "kegg-modules-matches": {
-            "type": "object",
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/ResourceIdentifier"
-              },
-              "links": {
-                "$ref": "#/components/schemas/Links"
-              },
-              "meta": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          },
-          "kegg-class-matches": {
+          "cog-matches": {
             "type": "object",
             "properties": {
               "data": {
@@ -1699,7 +1641,37 @@
               }
             }
           },
-          "cog-matches": {
+          "kegg-class-matches": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "kegg-modules-matches": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceIdentifier"
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "downloads": {
             "type": "object",
             "properties": {
               "data": {
@@ -1723,6 +1695,34 @@
                   "type": {
                     "type": "string",
                     "const": "biomes"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "catalogue": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "genome-catalogues"
                   },
                   "id": {
                     "type": "string"

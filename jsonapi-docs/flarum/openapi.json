@@ -532,36 +532,36 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "Flarum 1.8.22 Released"
+            "example": "A Flarum community is nominated at the CMX Awards. Let's get it to the finals 🚆"
           },
           "slug": {
             "type": "string",
-            "example": "40474-flarum-1822-released"
+            "example": "40652-a-flarum-community-is-nominated-at-the-cmx-awards-lets-get-it-to-the-fi..."
           },
           "commentCount": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 7
           },
           "participantCount": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 4
           },
           "createdAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-11-20T10:04:13+00:00"
+            "example": "2026-12-10T09:29:45+00:00"
           },
           "lastPostedAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-11-20T10:04:13+00:00"
+            "example": "2026-12-12T00:50:02+00:00"
           },
           "lastPostNumber": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 8
           },
           "canReply": {
             "type": "boolean",
@@ -652,7 +652,7 @@
           "shareUrl": {
             "type": "string",
             "format": "uri",
-            "example": "https://discuss.flarum.org/d/40474"
+            "example": "https://discuss.flarum.org/d/40652"
           },
           "fof-prevent-necrobumping": {
             "type": "null"
@@ -682,7 +682,7 @@
           },
           "firstPostExcerpt": {
             "type": "string",
-            "example": "Flarum 1.8.22 is out. It's a small maintenance release for Flarum 1 with thre..."
+            "example": "Hi everyone, Some exciting news for Flarum: the SBB Community (Swiss Federal ..."
           }
         }
       },
@@ -1067,7 +1067,7 @@
               "null"
             ],
             "format": "date-time",
-            "example": "2026-12-11T07:16:32+00:00"
+            "example": "2026-12-11T21:00:44+00:00"
           },
           "canStartDiscussion": {
             "type": "boolean",
@@ -1237,23 +1237,23 @@
         "properties": {
           "username": {
             "type": "string",
-            "example": "DYBM"
+            "example": "IanM"
           },
           "displayName": {
             "type": "string",
-            "example": "DYBM"
+            "example": "IanM"
           },
           "avatarUrl": {
             "type": "string",
             "format": "uri",
-            "example": "https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp"
+            "example": "https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp"
           },
           "avatarSrcset": {
             "type": [
               "string",
               "null"
             ],
-            "example": "https://discuss.flarum.org/assets/avatars/2WKY2AvXLcSZ6ath.webp 1x, https://d..."
+            "example": "https://discuss.flarum.org/assets/avatars/3PPnbjx2V4azrW1M.webp 1x, https://d..."
           },
           "hasUploadedAvatar": {
             "type": "boolean",
@@ -1261,27 +1261,22 @@
           },
           "slug": {
             "type": "string",
-            "example": "DYBM"
+            "example": "IanM"
           },
           "joinTime": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-10T10:49:16+00:00"
+            "example": "2019-04-25T14:46:30+00:00"
           },
           "discussionCount": {
             "type": "integer",
             "format": "int64",
-            "example": 4
+            "example": 133
           },
           "commentCount": {
             "type": "integer",
             "format": "int64",
-            "example": 13
-          },
-          "lastSeenAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-12-07T14:10:24+00:00"
+            "example": 2554
           },
           "canEdit": {
             "type": "boolean",
@@ -1314,12 +1309,12 @@
           "bestAnswerCount": {
             "type": "integer",
             "format": "int64",
-            "example": 0
+            "example": 33
           },
           "points": {
             "type": "integer",
             "format": "int64",
-            "example": 0
+            "example": 6
           },
           "canHaveVotingNotifications": {
             "type": "boolean",
@@ -1369,7 +1364,7 @@
           },
           "showIPCountry": {
             "type": "boolean",
-            "example": false
+            "example": true
           },
           "canSpamblock": {
             "type": "boolean",
@@ -1382,12 +1377,12 @@
           "fof-upload-uploadCountCurrent": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 154
           },
           "fof-upload-uploadCountAll": {
             "type": "integer",
             "format": "int64",
-            "example": 1
+            "example": 154
           },
           "followed": {
             "type": "null"
@@ -1395,7 +1390,7 @@
           "followerCount": {
             "type": "integer",
             "format": "int64",
-            "example": 0
+            "example": 11
           },
           "followingCount": {
             "type": "integer",
@@ -1406,6 +1401,11 @@
             "type": "integer",
             "format": "int64",
             "example": 0
+          },
+          "lastSeenAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-12T03:43:25+00:00"
           }
         }
       },

@@ -949,7 +949,7 @@
         "properties": {
           "lei": {
             "type": "string",
-            "example": "9845006C6D5B5DA85Y49"
+            "example": "787200LTAO61LR6AVW21"
           },
           "entity": {
             "type": "object",
@@ -959,11 +959,11 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "example": "Bridgesound OÜ"
+                    "example": "DENISA TRANSPORT AGREGATE SRL"
                   },
                   "language": {
                     "type": "string",
-                    "example": "et"
+                    "example": "ro"
                   }
                 }
               },
@@ -980,7 +980,7 @@
                 "properties": {
                   "language": {
                     "type": "string",
-                    "example": "et"
+                    "example": "ro"
                   },
                   "addressLines": {
                     "type": "array",
@@ -992,26 +992,27 @@
                     "type": "null"
                   },
                   "addressNumberWithinBuilding": {
-                    "type": "null"
+                    "type": "string",
+                    "example": "BLOC C20, sc.A, et.2, ap.10"
                   },
                   "mailRouting": {
                     "type": "null"
                   },
                   "city": {
                     "type": "string",
-                    "example": "Rae"
+                    "example": "Pitești"
                   },
                   "region": {
                     "type": "string",
-                    "example": "EE-37"
+                    "example": "RO-AG"
                   },
                   "country": {
                     "type": "string",
-                    "example": "EE"
+                    "example": "RO"
                   },
                   "postalCode": {
                     "type": "string",
-                    "example": "75301"
+                    "example": "110405"
                   }
                 }
               },
@@ -1020,7 +1021,7 @@
                 "properties": {
                   "language": {
                     "type": "string",
-                    "example": "et"
+                    "example": "ro"
                   },
                   "addressLines": {
                     "type": "array",
@@ -1032,26 +1033,27 @@
                     "type": "null"
                   },
                   "addressNumberWithinBuilding": {
-                    "type": "null"
+                    "type": "string",
+                    "example": "BLOC C20, sc.A, et.2, ap.10"
                   },
                   "mailRouting": {
                     "type": "null"
                   },
                   "city": {
                     "type": "string",
-                    "example": "Rae"
+                    "example": "Pitești"
                   },
                   "region": {
                     "type": "string",
-                    "example": "EE-37"
+                    "example": "RO-AG"
                   },
                   "country": {
                     "type": "string",
-                    "example": "EE"
+                    "example": "RO"
                   },
                   "postalCode": {
                     "type": "string",
-                    "example": "75301"
+                    "example": "110405"
                   }
                 }
               },
@@ -1060,7 +1062,7 @@
                 "properties": {
                   "id": {
                     "type": "string",
-                    "example": "RA000181"
+                    "example": "RA000497"
                   },
                   "other": {
                     "type": "null"
@@ -1069,11 +1071,11 @@
               },
               "registeredAs": {
                 "type": "string",
-                "example": "14730877"
+                "example": "16035854"
               },
               "jurisdiction": {
                 "type": "string",
-                "example": "EE"
+                "example": "RO"
               },
               "category": {
                 "type": "string",
@@ -1084,7 +1086,7 @@
                 "properties": {
                   "id": {
                     "type": "string",
-                    "example": "JC0Y"
+                    "example": "XHN1"
                   },
                   "other": {
                     "type": "null"
@@ -1135,7 +1137,7 @@
               "creationDate": {
                 "type": "string",
                 "format": "date-time",
-                "example": "2019-05-27T00:00:00Z"
+                "example": "2004-01-07T00:00:00Z"
               },
               "subCategory": {
                 "type": "null"
@@ -1156,12 +1158,12 @@
               "initialRegistrationDate": {
                 "type": "string",
                 "format": "date-time",
-                "example": "2026-12-10T22:52:16Z"
+                "example": "2026-12-11T16:57:44Z"
               },
               "lastUpdateDate": {
                 "type": "string",
                 "format": "date-time",
-                "example": "2026-12-10T22:52:16Z"
+                "example": "2026-12-11T16:57:44Z"
               },
               "status": {
                 "type": "string",
@@ -1170,11 +1172,11 @@
               "nextRenewalDate": {
                 "type": "string",
                 "format": "date-time",
-                "example": "2027-12-10T22:52:18Z"
+                "example": "2027-12-11T00:00:00Z"
               },
               "managingLou": {
                 "type": "string",
-                "example": "529900T8BM49AURSDO55"
+                "example": "254900LXHEVKYGERER05"
               },
               "corroborationLevel": {
                 "type": "string",
@@ -1185,7 +1187,7 @@
                 "properties": {
                   "id": {
                     "type": "string",
-                    "example": "RA000181"
+                    "example": "RA000497"
                   },
                   "other": {
                     "type": "null"
@@ -1194,7 +1196,7 @@
               },
               "validatedAs": {
                 "type": "string",
-                "example": "14730877"
+                "example": "16035854"
               },
               "otherValidationAuthorities": {
                 "type": "array",

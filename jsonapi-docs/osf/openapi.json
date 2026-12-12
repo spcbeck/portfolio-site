@@ -803,11 +803,11 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "COI-NET graminacee, obiettivo 2, sovrapposizione autoriale RCT e sintesi"
+            "example": "Capillary refill time documentation in two public ICU databases — study mater..."
           },
           "description": {
             "type": "string",
-            "example": "Misura la proporzione di revisioni sistematiche, meta-analisi e linee guida s..."
+            "example": "This project investigates capillary refill time (CRT) as an early, non-invasi..."
           },
           "category": {
             "type": "string",
@@ -819,12 +819,12 @@
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-08-02T16:32:21.799995"
+            "example": "2026-09-03T13:30:58.279820"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:27:33.368740"
+            "example": "2026-12-12T04:38:28.098430"
           },
           "registration": {
             "type": "boolean",
@@ -844,14 +844,28 @@
           },
           "tags": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "string"
+            }
           },
           "access_requests_enabled": {
             "type": "boolean",
             "example": true
           },
           "node_license": {
-            "type": "null"
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "copyright_holders": {
+                "type": "array",
+                "items": {}
+              },
+              "year": {
+                "type": "string"
+              }
+            }
           },
           "analytics_key": {
             "type": "string"
@@ -884,13 +898,56 @@
           },
           "subjects": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "example": "584240da54be81056cecaaaa"
+                  },
+                  "text": {
+                    "type": "string",
+                    "example": "Medicine and Health Sciences"
+                  }
+                }
+              }
+            }
           }
         }
       },
       "NodesRelationships": {
         "type": "object",
         "properties": {
+          "license": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "licenses"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
           "children": {
             "type": "object",
             "properties": {
@@ -1375,6 +1432,34 @@
                 "additionalProperties": true
               }
             }
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "nodes"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
           }
         }
       },
@@ -1465,38 +1550,34 @@
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T02:57:28.885034"
+            "example": "2026-12-11T18:38:05.998414"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:17:09.211977"
+            "example": "2026-12-11T20:40:22.917389"
           },
           "date_published": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:17:09.180331"
+            "example": "2026-12-11T20:40:22.891736"
           },
           "original_publication_date": {
             "type": "null"
           },
           "custom_publication_citation": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "example": "PESCHANSKI, João Alexandre; HILSENBECK FILHO, Alexander Maximilian; COSTA, Pe..."
+            "type": "null"
           },
           "doi": {
             "type": "null"
           },
           "title": {
             "type": "string",
-            "example": "“Do you eat avocados?”: A multimodal analysis of dominance in conversation on..."
+            "example": "Responsible vibe researching: how social scientists should use coding agents"
           },
           "description": {
             "type": "string",
-            "example": "This study examines how Piers Morgan establishes conversational dominance in ..."
+            "example": "Coding agents, AI systems that write and execute code, are entering social sc..."
           },
           "is_published": {
             "type": "boolean",
@@ -1520,7 +1601,9 @@
           },
           "tags": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "string"
+            }
           },
           "preprint_doi_created": {
             "type": "null"
@@ -1543,7 +1626,7 @@
           "date_last_transitioned": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T09:17:09.180331"
+            "example": "2026-12-11T20:40:22.891736"
           },
           "version": {
             "type": "integer",
@@ -1563,25 +1646,22 @@
             "example": false
           },
           "conflict_of_interest_statement": {
-            "type": "null"
-          },
-          "has_data_links": {
-            "type": "string",
-            "example": "available"
-          },
-          "why_no_data": {
             "type": [
               "string",
               "null"
             ],
-            "example": "Os dados brutos serão disponibilizados pela Wikimedia Brasil."
+            "example": "The authors declare their work in partnership with national UK retailers for ..."
+          },
+          "has_data_links": {
+            "type": "string",
+            "example": "not_applicable"
+          },
+          "why_no_data": {
+            "type": "null"
           },
           "data_links": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            }
+            "items": {}
           },
           "has_prereg_links": {
             "type": "string",
@@ -1595,11 +1675,7 @@
             "items": {}
           },
           "prereg_link_info": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "example": "prereg_both"
+            "type": "null"
           },
           "default_license_id": {
             "type": "string",

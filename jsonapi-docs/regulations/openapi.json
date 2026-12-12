@@ -856,11 +856,11 @@
         "properties": {
           "agencyId": {
             "type": "string",
-            "example": "SBA"
+            "example": "OPM"
           },
           "objectId": {
             "type": "string",
-            "example": "09000064838dfaef"
+            "example": "09000064b9320c00"
           },
           "documentType": {
             "type": "string",
@@ -876,16 +876,16 @@
           "postedDate": {
             "type": "string",
             "format": "date-time",
-            "example": "2018-11-16T05:00:00Z"
+            "example": "2026-06-17T04:00:00Z"
           },
           "lastModifiedDate": {
             "type": "string",
             "format": "date-time",
-            "example": "2018-11-16T18:41:16Z"
+            "example": "2026-06-18T02:24:26Z"
           },
           "title": {
             "type": "string",
-            "example": "Comment on FR Doc # 2018-20869"
+            "example": "Comment from Richard Howe"
           }
         }
       },
