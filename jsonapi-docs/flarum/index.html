@@ -175,6 +175,11 @@ a:hover { text-decoration: underline; }
   letter-spacing: 0.04em;
   opacity: 0.75;
 }
+.api-badge[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  cursor: help;
+}
 .api-title-wrap {
   display: inline-flex;
   align-items: center;
@@ -429,65 +434,65 @@ pre {
 <summary>Public JSON:API Catalog</summary>
 <div class="api-category-label">Reference Demo</div>
 <div class="api-switcher">
-<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge" title="Generated directly from Crystal jsonapi-crystal resource definitions">Crystal DSL</span></a>
 </div>
 <div class="api-category-label">Civic &amp; Transit</div>
 <div class="api-switcher">
-<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
-<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge" title="Generated from this API&#39;s published Swagger 2.0 specification">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 <div class="api-category-label">Science &amp; Health</div>
 <div class="api-switcher">
-<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../optimade/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>OPTIMADE Materials</span></span><span class="api-badge">OpenAPI 3.1</span></a>
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../optimade/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>OPTIMADE Materials</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.1 specification">OpenAPI 3.1</span></a>
 </div>
 <div class="api-category-label">Entertainment &amp; Culture</div>
 <div class="api-switcher">
-<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../exploratorium/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Exploratorium</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../pubg/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>PUBG Game API</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../exploratorium/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Exploratorium</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../pubg/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>PUBG Game API</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 <div class="api-category-label">Developer Tools</div>
 <div class="api-switcher">
-<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link is-active" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link is-active" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
 </div>
 <div class="api-category-label">Finance</div>
 <div class="api-switcher">
-<a class="api-link" href="../gleif/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>GLEIF Legal Entities</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../gleif/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>GLEIF Legal Entities</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
 </div>
 <div class="api-category-label">Commercial (Paid)</div>
 <div class="api-switcher">
-<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../twinehealth/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Fitbit Plus Health</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../roadgoat/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>RoadGoat Cities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../imgix/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>imgix Media CDN</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../flowroute/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flowroute Telecom</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
-<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../twinehealth/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Fitbit Plus Health</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../roadgoat/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>RoadGoat Cities</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../imgix/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>imgix Media CDN</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../flowroute/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flowroute Telecom</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge" title="Generated from this API&#39;s published Swagger 2.0 specification">Swagger 2.0</span></a>
+<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -584,13 +589,13 @@ pre {
       &quot;type&quot;: &quot;discussions&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;title&quot;: &quot;A Flarum community is nominated at the CMX Awards. Let&#39;s get it to the finals 🚆&quot;,
-        &quot;slug&quot;: &quot;40652-a-flarum-community-is-nominated-at-the-cmx-awards-lets-get-it-to-the-fi...&quot;,
-        &quot;commentCount&quot;: 7,
-        &quot;participantCount&quot;: 4,
-        &quot;createdAt&quot;: &quot;2026-12-10T09:29:45+00:00&quot;,
-        &quot;lastPostedAt&quot;: &quot;2026-12-12T00:50:02+00:00&quot;,
-        &quot;lastPostNumber&quot;: 8,
+        &quot;title&quot;: &quot;Flarum 1.8.22 Released&quot;,
+        &quot;slug&quot;: &quot;40474-flarum-1822-released&quot;,
+        &quot;commentCount&quot;: 1,
+        &quot;participantCount&quot;: 1,
+        &quot;createdAt&quot;: &quot;2026-11-20T10:04:13+00:00&quot;,
+        &quot;lastPostedAt&quot;: &quot;2026-11-20T10:04:13+00:00&quot;,
+        &quot;lastPostNumber&quot;: 1,
         &quot;canReply&quot;: false,
         &quot;canRename&quot;: false,
         &quot;canDelete&quot;: false,
@@ -613,7 +618,7 @@ pre {
         &quot;canVote&quot;: false,
         &quot;detectedLang&quot;: &quot;en&quot;,
         &quot;canSplit&quot;: false,
-        &quot;shareUrl&quot;: &quot;https://discuss.flarum.org/d/40652&quot;,
+        &quot;shareUrl&quot;: &quot;https://discuss.flarum.org/d/40474&quot;,
         &quot;fof-prevent-necrobumping&quot;: null,
         &quot;isFirstMoved&quot;: false,
         &quot;canMarkUnread&quot;: false,
@@ -621,7 +626,7 @@ pre {
         &quot;canManageReplyTemplates&quot;: false,
         &quot;bookmarked&quot;: false,
         &quot;hasPoll&quot;: false,
-        &quot;firstPostExcerpt&quot;: &quot;Hi everyone, Some exciting news for Flarum: the SBB Community (Swiss Federal ...&quot;
+        &quot;firstPostExcerpt&quot;: &quot;Flarum 1.8.22 is out. It&#39;s a small maintenance release for Flarum 1 with thre...&quot;
       },
       &quot;relationships&quot;: {
         &quot;firstPost&quot;: {
@@ -751,9 +756,10 @@ pre {
         &quot;avatarSrcset&quot;: &quot;[redacted]&quot;,
         &quot;hasUploadedAvatar&quot;: true,
         &quot;slug&quot;: &quot;[redacted]&quot;,
-        &quot;joinTime&quot;: &quot;2019-04-25T14:46:30+00:00&quot;,
-        &quot;discussionCount&quot;: 133,
-        &quot;commentCount&quot;: 2554,
+        &quot;joinTime&quot;: &quot;2026-10-10T10:49:16+00:00&quot;,
+        &quot;discussionCount&quot;: 4,
+        &quot;commentCount&quot;: 13,
+        &quot;lastSeenAt&quot;: &quot;2026-12-07T14:10:24+00:00&quot;,
         &quot;canEdit&quot;: false,
         &quot;canEditAvatar&quot;: false,
         &quot;canEditCredentials&quot;: false,
@@ -761,8 +767,8 @@ pre {
         &quot;canDelete&quot;: false,
         &quot;canSuspend&quot;: false,
         &quot;canModerateExports&quot;: false,
-        &quot;bestAnswerCount&quot;: 33,
-        &quot;points&quot;: 6,
+        &quot;bestAnswerCount&quot;: 0,
+        &quot;points&quot;: 0,
         &quot;canHaveVotingNotifications&quot;: true,
         &quot;bio&quot;: &quot;[redacted]&quot;,
         &quot;bioHtml&quot;: null,
@@ -775,16 +781,15 @@ pre {
         &quot;canDeleteWarnings&quot;: false,
         &quot;ignored&quot;: false,
         &quot;canBeIgnored&quot;: false,
-        &quot;showIPCountry&quot;: true,
+        &quot;showIPCountry&quot;: false,
         &quot;canSpamblock&quot;: false,
         &quot;canEditNickname&quot;: false,
-        &quot;fof-upload-uploadCountCurrent&quot;: 154,
-        &quot;fof-upload-uploadCountAll&quot;: 154,
+        &quot;fof-upload-uploadCountCurrent&quot;: 1,
+        &quot;fof-upload-uploadCountAll&quot;: 1,
         &quot;followed&quot;: null,
-        &quot;followerCount&quot;: 11,
+        &quot;followerCount&quot;: 0,
         &quot;followingCount&quot;: 0,
-        &quot;visibleWarningCount&quot;: 0,
-        &quot;lastSeenAt&quot;: &quot;2026-12-12T03:43:25+00:00&quot;
+        &quot;visibleWarningCount&quot;: 0
       },
       &quot;relationships&quot;: {
         &quot;groups&quot;: {
@@ -895,13 +900,13 @@ pre {
     &quot;type&quot;: &quot;discussions&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;title&quot;: &quot;A Flarum community is nominated at the CMX Awards. Let&#39;s get it to the finals 🚆&quot;,
-      &quot;slug&quot;: &quot;40652-a-flarum-community-is-nominated-at-the-cmx-awards-lets-get-it-to-the-fi...&quot;,
-      &quot;commentCount&quot;: 7,
-      &quot;participantCount&quot;: 4,
-      &quot;createdAt&quot;: &quot;2026-12-10T09:29:45+00:00&quot;,
-      &quot;lastPostedAt&quot;: &quot;2026-12-12T00:50:02+00:00&quot;,
-      &quot;lastPostNumber&quot;: 8,
+      &quot;title&quot;: &quot;Flarum 1.8.22 Released&quot;,
+      &quot;slug&quot;: &quot;40474-flarum-1822-released&quot;,
+      &quot;commentCount&quot;: 1,
+      &quot;participantCount&quot;: 1,
+      &quot;createdAt&quot;: &quot;2026-11-20T10:04:13+00:00&quot;,
+      &quot;lastPostedAt&quot;: &quot;2026-11-20T10:04:13+00:00&quot;,
+      &quot;lastPostNumber&quot;: 1,
       &quot;canReply&quot;: false,
       &quot;canRename&quot;: false,
       &quot;canDelete&quot;: false,
@@ -924,7 +929,7 @@ pre {
       &quot;canVote&quot;: false,
       &quot;detectedLang&quot;: &quot;en&quot;,
       &quot;canSplit&quot;: false,
-      &quot;shareUrl&quot;: &quot;https://discuss.flarum.org/d/40652&quot;,
+      &quot;shareUrl&quot;: &quot;https://discuss.flarum.org/d/40474&quot;,
       &quot;fof-prevent-necrobumping&quot;: null,
       &quot;isFirstMoved&quot;: false,
       &quot;canMarkUnread&quot;: false,
@@ -932,7 +937,7 @@ pre {
       &quot;canManageReplyTemplates&quot;: false,
       &quot;bookmarked&quot;: false,
       &quot;hasPoll&quot;: false,
-      &quot;firstPostExcerpt&quot;: &quot;Hi everyone, Some exciting news for Flarum: the SBB Community (Swiss Federal ...&quot;
+      &quot;firstPostExcerpt&quot;: &quot;Flarum 1.8.22 is out. It&#39;s a small maintenance release for Flarum 1 with thre...&quot;
     },
     &quot;relationships&quot;: {
       &quot;firstPost&quot;: {
@@ -1058,9 +1063,10 @@ pre {
         &quot;avatarSrcset&quot;: &quot;[redacted]&quot;,
         &quot;hasUploadedAvatar&quot;: true,
         &quot;slug&quot;: &quot;[redacted]&quot;,
-        &quot;joinTime&quot;: &quot;2019-04-25T14:46:30+00:00&quot;,
-        &quot;discussionCount&quot;: 133,
-        &quot;commentCount&quot;: 2554,
+        &quot;joinTime&quot;: &quot;2026-10-10T10:49:16+00:00&quot;,
+        &quot;discussionCount&quot;: 4,
+        &quot;commentCount&quot;: 13,
+        &quot;lastSeenAt&quot;: &quot;2026-12-07T14:10:24+00:00&quot;,
         &quot;canEdit&quot;: false,
         &quot;canEditAvatar&quot;: false,
         &quot;canEditCredentials&quot;: false,
@@ -1068,8 +1074,8 @@ pre {
         &quot;canDelete&quot;: false,
         &quot;canSuspend&quot;: false,
         &quot;canModerateExports&quot;: false,
-        &quot;bestAnswerCount&quot;: 33,
-        &quot;points&quot;: 6,
+        &quot;bestAnswerCount&quot;: 0,
+        &quot;points&quot;: 0,
         &quot;canHaveVotingNotifications&quot;: true,
         &quot;bio&quot;: &quot;[redacted]&quot;,
         &quot;bioHtml&quot;: null,
@@ -1082,16 +1088,15 @@ pre {
         &quot;canDeleteWarnings&quot;: false,
         &quot;ignored&quot;: false,
         &quot;canBeIgnored&quot;: false,
-        &quot;showIPCountry&quot;: true,
+        &quot;showIPCountry&quot;: false,
         &quot;canSpamblock&quot;: false,
         &quot;canEditNickname&quot;: false,
-        &quot;fof-upload-uploadCountCurrent&quot;: 154,
-        &quot;fof-upload-uploadCountAll&quot;: 154,
+        &quot;fof-upload-uploadCountCurrent&quot;: 1,
+        &quot;fof-upload-uploadCountAll&quot;: 1,
         &quot;followed&quot;: null,
-        &quot;followerCount&quot;: 11,
+        &quot;followerCount&quot;: 0,
         &quot;followingCount&quot;: 0,
-        &quot;visibleWarningCount&quot;: 0,
-        &quot;lastSeenAt&quot;: &quot;2026-12-12T03:43:25+00:00&quot;
+        &quot;visibleWarningCount&quot;: 0
       },
       &quot;relationships&quot;: {
         &quot;groups&quot;: {
@@ -1417,13 +1422,13 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>A Flarum community is nominated at the CMX Awards. Let&#39;s get it to the finals 🚆</code></span></td></tr>
-<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>40652-a-flarum-community-is-nominated-at-the-cmx-awards-lets-get-it-to-the-fi...</code></span></td></tr>
-<tr><td><code>commentCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>7</code></span></td></tr>
-<tr><td><code>participantCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>4</code></span></td></tr>
-<tr><td><code>createdAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-10T09:29:45+00:00</code></span></td></tr>
-<tr><td><code>lastPostedAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T00:50:02+00:00</code></span></td></tr>
-<tr><td><code>lastPostNumber</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>8</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Flarum 1.8.22 Released</code></span></td></tr>
+<tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>40474-flarum-1822-released</code></span></td></tr>
+<tr><td><code>commentCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>participantCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>createdAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-20T10:04:13+00:00</code></span></td></tr>
+<tr><td><code>lastPostedAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-11-20T10:04:13+00:00</code></span></td></tr>
+<tr><td><code>lastPostNumber</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
 <tr><td><code>canReply</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canRename</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canDelete</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -1446,7 +1451,7 @@ pre {
 <tr><td><code>canVote</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>detectedLang</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>en</code></span></td></tr>
 <tr><td><code>canSplit</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>shareUrl</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://discuss.flarum.org/d/40652</code></span></td></tr>
+<tr><td><code>shareUrl</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>uri</code> &middot; example: <code>https://discuss.flarum.org/d/40474</code></span></td></tr>
 <tr><td><code>fof-prevent-necrobumping</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>isFirstMoved</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canMarkUnread</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -1454,7 +1459,7 @@ pre {
 <tr><td><code>canManageReplyTemplates</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>bookmarked</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>hasPoll</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>firstPostExcerpt</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Hi everyone, Some exciting news for Flarum: the SBB Community (Swiss Federal ...</code></span></td></tr>
+<tr><td><code>firstPostExcerpt</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Flarum 1.8.22 is out. It&#39;s a small maintenance release for Flarum 1 with thre...</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>
@@ -1528,9 +1533,10 @@ pre {
 <tr><td><code>avatarSrcset</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
 <tr><td><code>hasUploadedAvatar</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
 <tr><td><code>slug</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
-<tr><td><code>joinTime</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2019-04-25T14:46:30+00:00</code></span></td></tr>
-<tr><td><code>discussionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>133</code></span></td></tr>
-<tr><td><code>commentCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>2554</code></span></td></tr>
+<tr><td><code>joinTime</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-10-10T10:49:16+00:00</code></span></td></tr>
+<tr><td><code>discussionCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>4</code></span></td></tr>
+<tr><td><code>commentCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>13</code></span></td></tr>
+<tr><td><code>lastSeenAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-07T14:10:24+00:00</code></span></td></tr>
 <tr><td><code>canEdit</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canEditAvatar</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canEditCredentials</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -1538,8 +1544,8 @@ pre {
 <tr><td><code>canDelete</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canSuspend</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canModerateExports</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>bestAnswerCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>33</code></span></td></tr>
-<tr><td><code>points</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>6</code></span></td></tr>
+<tr><td><code>bestAnswerCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
+<tr><td><code>points</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>canHaveVotingNotifications</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
 <tr><td><code>bio</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>[redacted]</code></span></td></tr>
 <tr><td><code>bioHtml</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
@@ -1552,16 +1558,15 @@ pre {
 <tr><td><code>canDeleteWarnings</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>ignored</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canBeIgnored</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>showIPCountry</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
+<tr><td><code>showIPCountry</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canSpamblock</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>canEditNickname</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>fof-upload-uploadCountCurrent</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>154</code></span></td></tr>
-<tr><td><code>fof-upload-uploadCountAll</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>154</code></span></td></tr>
+<tr><td><code>fof-upload-uploadCountCurrent</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
+<tr><td><code>fof-upload-uploadCountAll</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
 <tr><td><code>followed</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>followerCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>11</code></span></td></tr>
+<tr><td><code>followerCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>followingCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
 <tr><td><code>visibleWarningCount</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>0</code></span></td></tr>
-<tr><td><code>lastSeenAt</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T03:43:25+00:00</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>

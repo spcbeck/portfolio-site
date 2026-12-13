@@ -175,6 +175,11 @@ a:hover { text-decoration: underline; }
   letter-spacing: 0.04em;
   opacity: 0.75;
 }
+.api-badge[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  cursor: help;
+}
 .api-title-wrap {
   display: inline-flex;
   align-items: center;
@@ -429,65 +434,65 @@ pre {
 <summary>Public JSON:API Catalog</summary>
 <div class="api-category-label">Reference Demo</div>
 <div class="api-switcher">
-<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge" title="Generated directly from Crystal jsonapi-crystal resource definitions">Crystal DSL</span></a>
 </div>
 <div class="api-category-label">Civic &amp; Transit</div>
 <div class="api-switcher">
-<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
-<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge" title="Generated from this API&#39;s published Swagger 2.0 specification">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 <div class="api-category-label">Science &amp; Health</div>
 <div class="api-switcher">
-<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../optimade/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>OPTIMADE Materials</span></span><span class="api-badge">OpenAPI 3.1</span></a>
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../optimade/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>OPTIMADE Materials</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.1 specification">OpenAPI 3.1</span></a>
 </div>
 <div class="api-category-label">Entertainment &amp; Culture</div>
 <div class="api-switcher">
-<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../exploratorium/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Exploratorium</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../pubg/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>PUBG Game API</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../exploratorium/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Exploratorium</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../pubg/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>PUBG Game API</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 <div class="api-category-label">Developer Tools</div>
 <div class="api-switcher">
-<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
 </div>
 <div class="api-category-label">Finance</div>
 <div class="api-switcher">
-<a class="api-link" href="../gleif/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>GLEIF Legal Entities</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link is-active" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../gleif/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>GLEIF Legal Entities</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link is-active" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
 </div>
 <div class="api-category-label">Commercial (Paid)</div>
 <div class="api-switcher">
-<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../twinehealth/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Fitbit Plus Health</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../roadgoat/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>RoadGoat Cities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../imgix/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>imgix Media CDN</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../flowroute/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flowroute Telecom</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
-<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../twinehealth/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Fitbit Plus Health</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../roadgoat/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>RoadGoat Cities</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../imgix/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>imgix Media CDN</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../flowroute/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flowroute Telecom</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge" title="Generated from this API&#39;s published Swagger 2.0 specification">Swagger 2.0</span></a>
+<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -930,78 +935,78 @@ pre {
       &quot;type&quot;: &quot;pool&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;base_token_price_usd&quot;: &quot;0.00699602236765271&quot;,
-        &quot;base_token_price_native_currency&quot;: &quot;0.00000493845036367868&quot;,
-        &quot;quote_token_price_usd&quot;: &quot;1459.26&quot;,
+        &quot;base_token_price_usd&quot;: &quot;0.00862848132746016&quot;,
+        &quot;base_token_price_native_currency&quot;: &quot;0.00000579030528766049&quot;,
+        &quot;quote_token_price_usd&quot;: &quot;1490.16&quot;,
         &quot;quote_token_price_native_currency&quot;: &quot;1.0&quot;,
-        &quot;base_token_price_quote_token&quot;: &quot;0.000004938450364&quot;,
-        &quot;quote_token_price_base_token&quot;: &quot;202492.670039736&quot;,
-        &quot;address&quot;: &quot;0x85acd687836d1c1b55299516a74215d969a1438fc7ab4ad7ce6843bc7666b8bb&quot;,
-        &quot;name&quot;: &quot;FINE / ETH&quot;,
-        &quot;pool_created_at&quot;: &quot;2026-12-07T20:32:35Z&quot;,
-        &quot;fdv_usd&quot;: &quot;7206483.078&quot;,
-        &quot;market_cap_usd&quot;: &quot;1542584008.32243&quot;,
+        &quot;base_token_price_quote_token&quot;: &quot;0.000005790305288&quot;,
+        &quot;quote_token_price_base_token&quot;: &quot;172702.465642194&quot;,
+        &quot;address&quot;: &quot;0x69cdcc19da2d2d8d555ec211667d87245095cc253d2b1fe74c5a83e8e6ec5076&quot;,
+        &quot;name&quot;: &quot;BUNKER / ETH&quot;,
+        &quot;pool_created_at&quot;: &quot;2026-12-08T02:48:35Z&quot;,
+        &quot;fdv_usd&quot;: &quot;8480884.37111599&quot;,
+        &quot;market_cap_usd&quot;: &quot;24059239.3335754&quot;,
         &quot;price_change_percentage&quot;: {
-          &quot;m5&quot;: &quot;2.821&quot;,
-          &quot;m15&quot;: &quot;9.297&quot;,
-          &quot;m30&quot;: &quot;38.823&quot;,
-          &quot;h1&quot;: &quot;39.243&quot;,
-          &quot;h6&quot;: &quot;89.726&quot;,
-          &quot;h24&quot;: &quot;524.88&quot;
+          &quot;m5&quot;: &quot;0&quot;,
+          &quot;m15&quot;: &quot;0&quot;,
+          &quot;m30&quot;: &quot;5.814&quot;,
+          &quot;h1&quot;: &quot;-9.916&quot;,
+          &quot;h6&quot;: &quot;31.001&quot;,
+          &quot;h24&quot;: &quot;198.557&quot;
         },
         &quot;transactions&quot;: {
           &quot;m5&quot;: {
-            &quot;buys&quot;: 11,
-            &quot;sells&quot;: 3,
-            &quot;buyers&quot;: 11,
-            &quot;sellers&quot;: 3,
-            &quot;unique_traders&quot;: 14
+            &quot;buys&quot;: 0,
+            &quot;sells&quot;: 0,
+            &quot;buyers&quot;: 0,
+            &quot;sellers&quot;: 0,
+            &quot;unique_traders&quot;: 0
           },
           &quot;m15&quot;: {
-            &quot;buys&quot;: 40,
-            &quot;sells&quot;: 11,
-            &quot;buyers&quot;: 34,
-            &quot;sellers&quot;: 11,
-            &quot;unique_traders&quot;: 45
+            &quot;buys&quot;: 0,
+            &quot;sells&quot;: 0,
+            &quot;buyers&quot;: 0,
+            &quot;sellers&quot;: 0,
+            &quot;unique_traders&quot;: 0
           },
           &quot;m30&quot;: {
-            &quot;buys&quot;: 83,
-            &quot;sells&quot;: 23,
-            &quot;buyers&quot;: 61,
-            &quot;sellers&quot;: 21,
-            &quot;unique_traders&quot;: 82
+            &quot;buys&quot;: 7,
+            &quot;sells&quot;: 4,
+            &quot;buyers&quot;: 6,
+            &quot;sellers&quot;: 4,
+            &quot;unique_traders&quot;: 10
           },
           &quot;h1&quot;: {
-            &quot;buys&quot;: 171,
-            &quot;sells&quot;: 49,
-            &quot;buyers&quot;: 125,
-            &quot;sellers&quot;: 44,
-            &quot;unique_traders&quot;: 169
+            &quot;buys&quot;: 22,
+            &quot;sells&quot;: 12,
+            &quot;buyers&quot;: 15,
+            &quot;sellers&quot;: 12,
+            &quot;unique_traders&quot;: 27
           },
           &quot;h6&quot;: {
-            &quot;buys&quot;: 1452,
-            &quot;sells&quot;: 307,
-            &quot;buyers&quot;: 931,
-            &quot;sellers&quot;: 156,
-            &quot;unique_traders&quot;: 1084
+            &quot;buys&quot;: 236,
+            &quot;sells&quot;: 108,
+            &quot;buyers&quot;: 145,
+            &quot;sellers&quot;: 96,
+            &quot;unique_traders&quot;: 211
           },
           &quot;h24&quot;: {
-            &quot;buys&quot;: 4030,
-            &quot;sells&quot;: 750,
-            &quot;buyers&quot;: 2205,
-            &quot;sellers&quot;: 412,
-            &quot;unique_traders&quot;: 2606
+            &quot;buys&quot;: 1198,
+            &quot;sells&quot;: 700,
+            &quot;buyers&quot;: 326,
+            &quot;sellers&quot;: 299,
+            &quot;unique_traders&quot;: 508
           }
         },
         &quot;volume_usd&quot;: {
-          &quot;m5&quot;: &quot;16205.2978296405&quot;,
-          &quot;m15&quot;: &quot;49337.2657218941&quot;,
-          &quot;m30&quot;: &quot;108639.136600993&quot;,
-          &quot;h1&quot;: &quot;234114.59526755&quot;,
-          &quot;h6&quot;: &quot;1134293.04616815&quot;,
-          &quot;h24&quot;: &quot;2891728.48456871&quot;
+          &quot;m5&quot;: &quot;0.0&quot;,
+          &quot;m15&quot;: &quot;0.0&quot;,
+          &quot;m30&quot;: &quot;29644.2289863271&quot;,
+          &quot;h1&quot;: &quot;98869.5921430318&quot;,
+          &quot;h6&quot;: &quot;556644.370090618&quot;,
+          &quot;h24&quot;: &quot;2577895.88935685&quot;
         },
-        &quot;reserve_in_usd&quot;: &quot;203599.7836&quot;
+        &quot;reserve_in_usd&quot;: &quot;195314.2987&quot;
       },
       &quot;relationships&quot;: {
         &quot;base_token&quot;: {
@@ -1105,78 +1110,78 @@ pre {
     &quot;type&quot;: &quot;pool&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;base_token_price_usd&quot;: &quot;0.00699602236765271&quot;,
-      &quot;base_token_price_native_currency&quot;: &quot;0.00000493845036367868&quot;,
-      &quot;quote_token_price_usd&quot;: &quot;1459.26&quot;,
+      &quot;base_token_price_usd&quot;: &quot;0.00862848132746016&quot;,
+      &quot;base_token_price_native_currency&quot;: &quot;0.00000579030528766049&quot;,
+      &quot;quote_token_price_usd&quot;: &quot;1490.16&quot;,
       &quot;quote_token_price_native_currency&quot;: &quot;1.0&quot;,
-      &quot;base_token_price_quote_token&quot;: &quot;0.000004938450364&quot;,
-      &quot;quote_token_price_base_token&quot;: &quot;202492.670039736&quot;,
-      &quot;address&quot;: &quot;0x85acd687836d1c1b55299516a74215d969a1438fc7ab4ad7ce6843bc7666b8bb&quot;,
-      &quot;name&quot;: &quot;FINE / ETH&quot;,
-      &quot;pool_created_at&quot;: &quot;2026-12-07T20:32:35Z&quot;,
-      &quot;fdv_usd&quot;: &quot;7206483.078&quot;,
-      &quot;market_cap_usd&quot;: &quot;1542584008.32243&quot;,
+      &quot;base_token_price_quote_token&quot;: &quot;0.000005790305288&quot;,
+      &quot;quote_token_price_base_token&quot;: &quot;172702.465642194&quot;,
+      &quot;address&quot;: &quot;0x69cdcc19da2d2d8d555ec211667d87245095cc253d2b1fe74c5a83e8e6ec5076&quot;,
+      &quot;name&quot;: &quot;BUNKER / ETH&quot;,
+      &quot;pool_created_at&quot;: &quot;2026-12-08T02:48:35Z&quot;,
+      &quot;fdv_usd&quot;: &quot;8480884.37111599&quot;,
+      &quot;market_cap_usd&quot;: &quot;24059239.3335754&quot;,
       &quot;price_change_percentage&quot;: {
-        &quot;m5&quot;: &quot;2.821&quot;,
-        &quot;m15&quot;: &quot;9.297&quot;,
-        &quot;m30&quot;: &quot;38.823&quot;,
-        &quot;h1&quot;: &quot;39.243&quot;,
-        &quot;h6&quot;: &quot;89.726&quot;,
-        &quot;h24&quot;: &quot;524.88&quot;
+        &quot;m5&quot;: &quot;0&quot;,
+        &quot;m15&quot;: &quot;0&quot;,
+        &quot;m30&quot;: &quot;5.814&quot;,
+        &quot;h1&quot;: &quot;-9.916&quot;,
+        &quot;h6&quot;: &quot;31.001&quot;,
+        &quot;h24&quot;: &quot;198.557&quot;
       },
       &quot;transactions&quot;: {
         &quot;m5&quot;: {
-          &quot;buys&quot;: 11,
-          &quot;sells&quot;: 3,
-          &quot;buyers&quot;: 11,
-          &quot;sellers&quot;: 3,
-          &quot;unique_traders&quot;: 14
+          &quot;buys&quot;: 0,
+          &quot;sells&quot;: 0,
+          &quot;buyers&quot;: 0,
+          &quot;sellers&quot;: 0,
+          &quot;unique_traders&quot;: 0
         },
         &quot;m15&quot;: {
-          &quot;buys&quot;: 40,
-          &quot;sells&quot;: 11,
-          &quot;buyers&quot;: 34,
-          &quot;sellers&quot;: 11,
-          &quot;unique_traders&quot;: 45
+          &quot;buys&quot;: 0,
+          &quot;sells&quot;: 0,
+          &quot;buyers&quot;: 0,
+          &quot;sellers&quot;: 0,
+          &quot;unique_traders&quot;: 0
         },
         &quot;m30&quot;: {
-          &quot;buys&quot;: 83,
-          &quot;sells&quot;: 23,
-          &quot;buyers&quot;: 61,
-          &quot;sellers&quot;: 21,
-          &quot;unique_traders&quot;: 82
+          &quot;buys&quot;: 7,
+          &quot;sells&quot;: 4,
+          &quot;buyers&quot;: 6,
+          &quot;sellers&quot;: 4,
+          &quot;unique_traders&quot;: 10
         },
         &quot;h1&quot;: {
-          &quot;buys&quot;: 171,
-          &quot;sells&quot;: 49,
-          &quot;buyers&quot;: 125,
-          &quot;sellers&quot;: 44,
-          &quot;unique_traders&quot;: 169
+          &quot;buys&quot;: 22,
+          &quot;sells&quot;: 12,
+          &quot;buyers&quot;: 15,
+          &quot;sellers&quot;: 12,
+          &quot;unique_traders&quot;: 27
         },
         &quot;h6&quot;: {
-          &quot;buys&quot;: 1452,
-          &quot;sells&quot;: 307,
-          &quot;buyers&quot;: 931,
-          &quot;sellers&quot;: 156,
-          &quot;unique_traders&quot;: 1084
+          &quot;buys&quot;: 236,
+          &quot;sells&quot;: 108,
+          &quot;buyers&quot;: 145,
+          &quot;sellers&quot;: 96,
+          &quot;unique_traders&quot;: 211
         },
         &quot;h24&quot;: {
-          &quot;buys&quot;: 4030,
-          &quot;sells&quot;: 750,
-          &quot;buyers&quot;: 2205,
-          &quot;sellers&quot;: 412,
-          &quot;unique_traders&quot;: 2606
+          &quot;buys&quot;: 1198,
+          &quot;sells&quot;: 700,
+          &quot;buyers&quot;: 326,
+          &quot;sellers&quot;: 299,
+          &quot;unique_traders&quot;: 508
         }
       },
       &quot;volume_usd&quot;: {
-        &quot;m5&quot;: &quot;16205.2978296405&quot;,
-        &quot;m15&quot;: &quot;49337.2657218941&quot;,
-        &quot;m30&quot;: &quot;108639.136600993&quot;,
-        &quot;h1&quot;: &quot;234114.59526755&quot;,
-        &quot;h6&quot;: &quot;1134293.04616815&quot;,
-        &quot;h24&quot;: &quot;2891728.48456871&quot;
+        &quot;m5&quot;: &quot;0.0&quot;,
+        &quot;m15&quot;: &quot;0.0&quot;,
+        &quot;m30&quot;: &quot;29644.2289863271&quot;,
+        &quot;h1&quot;: &quot;98869.5921430318&quot;,
+        &quot;h6&quot;: &quot;556644.370090618&quot;,
+        &quot;h24&quot;: &quot;2577895.88935685&quot;
       },
-      &quot;reserve_in_usd&quot;: &quot;203599.7836&quot;
+      &quot;reserve_in_usd&quot;: &quot;195314.2987&quot;
     },
     &quot;relationships&quot;: {
       &quot;base_token&quot;: {
@@ -1287,21 +1292,21 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>base_token_price_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.00699602236765271</code></span></td></tr>
-<tr><td><code>base_token_price_native_currency</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.00000493845036367868</code></span></td></tr>
-<tr><td><code>quote_token_price_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>1459.26</code></span></td></tr>
+<tr><td><code>base_token_price_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.00862848132746016</code></span></td></tr>
+<tr><td><code>base_token_price_native_currency</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.00000579030528766049</code></span></td></tr>
+<tr><td><code>quote_token_price_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>1490.16</code></span></td></tr>
 <tr><td><code>quote_token_price_native_currency</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>1.0</code></span></td></tr>
-<tr><td><code>base_token_price_quote_token</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.000004938450364</code></span></td></tr>
-<tr><td><code>quote_token_price_base_token</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>202492.670039736</code></span></td></tr>
-<tr><td><code>address</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0x85acd687836d1c1b55299516a74215d969a1438fc7ab4ad7ce6843bc7666b8bb</code></span></td></tr>
-<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>FINE / ETH</code></span></td></tr>
-<tr><td><code>pool_created_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-07T20:32:35Z</code></span></td></tr>
-<tr><td><code>fdv_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>7206483.078</code></span></td></tr>
-<tr><td><code>market_cap_usd</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>1542584008.32243</code></span></td></tr>
+<tr><td><code>base_token_price_quote_token</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0.000005790305288</code></span></td></tr>
+<tr><td><code>quote_token_price_base_token</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>172702.465642194</code></span></td></tr>
+<tr><td><code>address</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>0x69cdcc19da2d2d8d555ec211667d87245095cc253d2b1fe74c5a83e8e6ec5076</code></span></td></tr>
+<tr><td><code>name</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>BUNKER / ETH</code></span></td></tr>
+<tr><td><code>pool_created_at</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-08T02:48:35Z</code></span></td></tr>
+<tr><td><code>fdv_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>8480884.37111599</code></span></td></tr>
+<tr><td><code>market_cap_usd</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>24059239.3335754</code></span></td></tr>
 <tr><td><code>price_change_percentage</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>transactions</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>volume_usd</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>reserve_in_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>203599.7836</code></span></td></tr>
+<tr><td><code>reserve_in_usd</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>195314.2987</code></span></td></tr>
 </tbody>
 </table>
 <div class="sublabel">Relationships</div>

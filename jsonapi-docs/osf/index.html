@@ -175,6 +175,11 @@ a:hover { text-decoration: underline; }
   letter-spacing: 0.04em;
   opacity: 0.75;
 }
+.api-badge[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  cursor: help;
+}
 .api-title-wrap {
   display: inline-flex;
   align-items: center;
@@ -429,65 +434,65 @@ pre {
 <summary>Public JSON:API Catalog</summary>
 <div class="api-category-label">Reference Demo</div>
 <div class="api-switcher">
-<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge">Crystal DSL</span></a>
+<a class="api-link" href="../"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Chinook Music Store</span></span><span class="api-badge" title="Generated directly from Crystal jsonapi-crystal resource definitions">Crystal DSL</span></a>
 </div>
 <div class="api-category-label">Civic &amp; Transit</div>
 <div class="api-switcher">
-<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge">Swagger 2.0</span></a>
-<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../boston/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>City of Boston</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../mbta/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>MBTA v3 Transit</span></span><span class="api-badge" title="Generated from this API&#39;s published Swagger 2.0 specification">Swagger 2.0</span></a>
+<a class="api-link" href="../regulations/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Regulations.gov v4</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../vafacilities/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>VA Facilities</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 <div class="api-category-label">Science &amp; Health</div>
 <div class="api-switcher">
-<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link is-active" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../optimade/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>OPTIMADE Materials</span></span><span class="api-badge">OpenAPI 3.1</span></a>
+<a class="api-link" href="../datacite/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>DataCite DOIs</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../mgnify/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>EMBL-EBI MGnify</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link is-active" href="../osf/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Open Science Framework</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../optimade/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>OPTIMADE Materials</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.1 specification">OpenAPI 3.1</span></a>
 </div>
 <div class="api-category-label">Entertainment &amp; Culture</div>
 <div class="api-switcher">
-<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../exploratorium/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Exploratorium</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../pubg/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>PUBG Game API</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../kitsu/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Kitsu Anime &amp; Manga</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../potterdb/"><span class="api-title-wrap"><span class="compliance-dot c-quirk" title="JSON:API Compliance: Minor Quirk"></span><span>Potter DB</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../dogapi/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Dog API v2</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../exploratorium/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Exploratorium</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../pubg/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>PUBG Game API</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 <div class="api-category-label">Developer Tools</div>
 <div class="api-switcher">
-<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../drupal/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Drupal.org</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../flarum/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flarum Forum</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../emberobserver/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Ember Observer</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
 </div>
 <div class="api-category-label">Finance</div>
 <div class="api-switcher">
-<a class="api-link" href="../gleif/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>GLEIF Legal Entities</span></span><span class="api-badge">Sampled</span></a>
-<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge">Sampled</span></a>
+<a class="api-link" href="../gleif/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>GLEIF Legal Entities</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
+<a class="api-link" href="../geckoterminal/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>GeckoTerminal DEX</span></span><span class="api-badge" title="Built from live example API responses because this API does not publish an OpenAPI spec">Sampled</span></a>
 </div>
 <div class="api-category-label">Commercial (Paid)</div>
 <div class="api-switcher">
-<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../twinehealth/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Fitbit Plus Health</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../roadgoat/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>RoadGoat Cities</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../imgix/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>imgix Media CDN</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../flowroute/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flowroute Telecom</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge">Swagger 2.0</span></a>
-<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge">OpenAPI 3.0</span></a>
-<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge">OpenAPI 3.0</span></a>
+<a class="api-link" href="../art19/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>ART19 Podcasts</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../twinehealth/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Fitbit Plus Health</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../roadgoat/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>RoadGoat Cities</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../imgix/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>imgix Media CDN</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../flowroute/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Flowroute Telecom</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../g2/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>G2 Software Reviews</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../outreach/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Outreach Sales</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../openfintech/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>OpenFinTech.io</span></span><span class="api-badge" title="Generated from this API&#39;s published Swagger 2.0 specification">Swagger 2.0</span></a>
+<a class="api-link" href="../klaviyo-profiles/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Profiles &amp; Lists</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-events/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Events &amp; Metrics</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-campaigns/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Campaigns &amp; Flows</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-catalogs/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Catalogs &amp; Coupons</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-content/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Klaviyo: Content &amp; Messaging</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../klaviyo-account/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Klaviyo: Objects &amp; Account</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-projects/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Projects &amp; Issues</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-access/"><span class="api-title-wrap"><span class="compliance-dot c-strict" title="JSON:API Compliance: Strict"></span><span>Snyk: Users &amp; Access</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-integrations/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Brokers &amp; Integrations</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-assets/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Assets &amp; Inventory</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../snyk-settings/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Snyk: Settings &amp; Rules</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-incidents/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Incidents</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-monitoring/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Monitors &amp; Metrics</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
+<a class="api-link" href="../datadog-teams/"><span class="api-title-wrap"><span class="compliance-dot c-partial" title="JSON:API Compliance: Partial"></span><span>Datadog: Users &amp; Teams</span></span><span class="api-badge" title="Generated from this API&#39;s published OpenAPI 3.0 specification">OpenAPI 3.0</span></a>
 </div>
 </details>
 <div class="nav-group">
@@ -587,12 +592,12 @@ pre {
       &quot;type&quot;: &quot;nodes&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;title&quot;: &quot;Phonological Patterns&quot;,
-        &quot;description&quot;: &quot;To map the published research on minimally invasive, robotic and endovascular...&quot;,
+        &quot;title&quot;: &quot;Interoceptive Ability Is Associated with Increased Moral Alignment and Decrea...&quot;,
+        &quot;description&quot;: &quot;The objectives of this review are to determine the global and regional preval...&quot;,
         &quot;category&quot;: &quot;project&quot;,
         &quot;custom_citation&quot;: null,
-        &quot;date_created&quot;: &quot;2025-06-20T15:35:13.857156&quot;,
-        &quot;date_modified&quot;: &quot;2026-12-12T05:03:44.436856&quot;,
+        &quot;date_created&quot;: &quot;2025-10-25T17:02:52.649019&quot;,
+        &quot;date_modified&quot;: &quot;2026-12-13T06:42:42.821523&quot;,
         &quot;registration&quot;: false,
         &quot;preprint&quot;: false,
         &quot;fork&quot;: false,
@@ -603,9 +608,9 @@ pre {
         &quot;access_requests_enabled&quot;: true,
         &quot;node_license&quot;: {
           &quot;copyright_holders&quot;: [
-            &quot;value&quot;
+            &quot;string&quot;
           ],
-          &quot;year&quot;: &quot;string&quot;
+          &quot;year&quot;: &quot;2023&quot;
         },
         &quot;analytics_key&quot;: &quot;string&quot;,
         &quot;current_user_can_comment&quot;: false,
@@ -881,6 +886,15 @@ pre {
           &quot;links&quot;: {
             &quot;self&quot;: &quot;https://example.com/api/resource&quot;
           }
+        },
+        &quot;parent&quot;: {
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;nodes&quot;,
+            &quot;id&quot;: &quot;1&quot;
+          },
+          &quot;links&quot;: {
+            &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+          }
         }
       },
       &quot;links&quot;: {
@@ -968,12 +982,12 @@ pre {
     &quot;type&quot;: &quot;nodes&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;title&quot;: &quot;Phonological Patterns&quot;,
-      &quot;description&quot;: &quot;To map the published research on minimally invasive, robotic and endovascular...&quot;,
+      &quot;title&quot;: &quot;Interoceptive Ability Is Associated with Increased Moral Alignment and Decrea...&quot;,
+      &quot;description&quot;: &quot;The objectives of this review are to determine the global and regional preval...&quot;,
       &quot;category&quot;: &quot;project&quot;,
       &quot;custom_citation&quot;: null,
-      &quot;date_created&quot;: &quot;2025-06-20T15:35:13.857156&quot;,
-      &quot;date_modified&quot;: &quot;2026-12-12T05:03:44.436856&quot;,
+      &quot;date_created&quot;: &quot;2025-10-25T17:02:52.649019&quot;,
+      &quot;date_modified&quot;: &quot;2026-12-13T06:42:42.821523&quot;,
       &quot;registration&quot;: false,
       &quot;preprint&quot;: false,
       &quot;fork&quot;: false,
@@ -984,9 +998,9 @@ pre {
       &quot;access_requests_enabled&quot;: true,
       &quot;node_license&quot;: {
         &quot;copyright_holders&quot;: [
-          &quot;value&quot;
+          &quot;string&quot;
         ],
-        &quot;year&quot;: &quot;string&quot;
+        &quot;year&quot;: &quot;2023&quot;
       },
       &quot;analytics_key&quot;: &quot;string&quot;,
       &quot;current_user_can_comment&quot;: false,
@@ -1262,6 +1276,15 @@ pre {
         &quot;links&quot;: {
           &quot;self&quot;: &quot;https://example.com/api/resource&quot;
         }
+      },
+      &quot;parent&quot;: {
+        &quot;data&quot;: {
+          &quot;type&quot;: &quot;nodes&quot;,
+          &quot;id&quot;: &quot;1&quot;
+        },
+        &quot;links&quot;: {
+          &quot;self&quot;: &quot;https://example.com/api/resource&quot;
+        }
       }
     },
     &quot;links&quot;: {
@@ -1348,14 +1371,14 @@ pre {
       &quot;type&quot;: &quot;preprints&quot;,
       &quot;id&quot;: &quot;1&quot;,
       &quot;attributes&quot;: {
-        &quot;date_created&quot;: &quot;2026-12-11T18:38:05.998414&quot;,
-        &quot;date_modified&quot;: &quot;2026-12-11T20:40:22.917389&quot;,
-        &quot;date_published&quot;: &quot;2026-12-11T20:40:22.891736&quot;,
-        &quot;original_publication_date&quot;: null,
-        &quot;custom_publication_citation&quot;: null,
-        &quot;doi&quot;: null,
-        &quot;title&quot;: &quot;Responsible vibe researching: how social scientists should use coding agents&quot;,
-        &quot;description&quot;: &quot;Coding agents, AI systems that write and execute code, are entering social sc...&quot;,
+        &quot;date_created&quot;: &quot;2026-12-12T11:24:07.477308&quot;,
+        &quot;date_modified&quot;: &quot;2026-12-12T19:37:42.124902&quot;,
+        &quot;date_published&quot;: &quot;2026-12-12T19:37:42.097096&quot;,
+        &quot;original_publication_date&quot;: &quot;2026-12-12T00:00:00&quot;,
+        &quot;custom_publication_citation&quot;: &quot;Monard, E., Maulidar, I., Padgett, J., Samdahl, A., Smith, J. A., Mentzer, R....&quot;,
+        &quot;doi&quot;: &quot;10.5281/zenodo.23422644&quot;,
+        &quot;title&quot;: &quot;Confronting the impact of anti-immigrant rhetoric on mental health outcomes a...&quot;,
+        &quot;description&quot;: &quot;Despite the rising sentiment of anti-immigrant rhetoric in the United Kingdom...&quot;,
         &quot;is_published&quot;: true,
         &quot;is_preprint_orphan&quot;: false,
         &quot;license_record&quot;: {
@@ -1365,7 +1388,7 @@ pre {
           &quot;year&quot;: null
         },
         &quot;tags&quot;: [
-          &quot;string&quot;
+          &quot;value&quot;
         ],
         &quot;preprint_doi_created&quot;: null,
         &quot;date_withdrawn&quot;: null,
@@ -1374,19 +1397,19 @@ pre {
         ],
         &quot;public&quot;: true,
         &quot;reviews_state&quot;: &quot;accepted&quot;,
-        &quot;date_last_transitioned&quot;: &quot;2026-12-11T20:40:22.891736&quot;,
+        &quot;date_last_transitioned&quot;: &quot;2026-12-12T19:37:42.097096&quot;,
         &quot;version&quot;: 1,
         &quot;is_latest_version&quot;: true,
         &quot;is_migrated&quot;: false,
         &quot;has_coi&quot;: false,
-        &quot;conflict_of_interest_statement&quot;: &quot;The authors declare their work in partnership with national UK retailers for ...&quot;,
-        &quot;has_data_links&quot;: &quot;not_applicable&quot;,
-        &quot;why_no_data&quot;: null,
+        &quot;conflict_of_interest_statement&quot;: null,
+        &quot;has_data_links&quot;: &quot;no&quot;,
+        &quot;why_no_data&quot;: &quot;Participants did not consent to public data sharing, so the data cannot be ma...&quot;,
         &quot;data_links&quot;: [
           &quot;value&quot;
         ],
-        &quot;has_prereg_links&quot;: &quot;not_applicable&quot;,
-        &quot;why_no_prereg&quot;: null,
+        &quot;has_prereg_links&quot;: &quot;no&quot;,
+        &quot;why_no_prereg&quot;: &quot;This study was not preregistered. The hypotheses and analysis plan were revie...&quot;,
         &quot;prereg_links&quot;: [
           &quot;value&quot;
         ],
@@ -1605,14 +1628,14 @@ pre {
     &quot;type&quot;: &quot;preprints&quot;,
     &quot;id&quot;: &quot;1&quot;,
     &quot;attributes&quot;: {
-      &quot;date_created&quot;: &quot;2026-12-11T18:38:05.998414&quot;,
-      &quot;date_modified&quot;: &quot;2026-12-11T20:40:22.917389&quot;,
-      &quot;date_published&quot;: &quot;2026-12-11T20:40:22.891736&quot;,
-      &quot;original_publication_date&quot;: null,
-      &quot;custom_publication_citation&quot;: null,
-      &quot;doi&quot;: null,
-      &quot;title&quot;: &quot;Responsible vibe researching: how social scientists should use coding agents&quot;,
-      &quot;description&quot;: &quot;Coding agents, AI systems that write and execute code, are entering social sc...&quot;,
+      &quot;date_created&quot;: &quot;2026-12-12T11:24:07.477308&quot;,
+      &quot;date_modified&quot;: &quot;2026-12-12T19:37:42.124902&quot;,
+      &quot;date_published&quot;: &quot;2026-12-12T19:37:42.097096&quot;,
+      &quot;original_publication_date&quot;: &quot;2026-12-12T00:00:00&quot;,
+      &quot;custom_publication_citation&quot;: &quot;Monard, E., Maulidar, I., Padgett, J., Samdahl, A., Smith, J. A., Mentzer, R....&quot;,
+      &quot;doi&quot;: &quot;10.5281/zenodo.23422644&quot;,
+      &quot;title&quot;: &quot;Confronting the impact of anti-immigrant rhetoric on mental health outcomes a...&quot;,
+      &quot;description&quot;: &quot;Despite the rising sentiment of anti-immigrant rhetoric in the United Kingdom...&quot;,
       &quot;is_published&quot;: true,
       &quot;is_preprint_orphan&quot;: false,
       &quot;license_record&quot;: {
@@ -1622,7 +1645,7 @@ pre {
         &quot;year&quot;: null
       },
       &quot;tags&quot;: [
-        &quot;string&quot;
+        &quot;value&quot;
       ],
       &quot;preprint_doi_created&quot;: null,
       &quot;date_withdrawn&quot;: null,
@@ -1631,19 +1654,19 @@ pre {
       ],
       &quot;public&quot;: true,
       &quot;reviews_state&quot;: &quot;accepted&quot;,
-      &quot;date_last_transitioned&quot;: &quot;2026-12-11T20:40:22.891736&quot;,
+      &quot;date_last_transitioned&quot;: &quot;2026-12-12T19:37:42.097096&quot;,
       &quot;version&quot;: 1,
       &quot;is_latest_version&quot;: true,
       &quot;is_migrated&quot;: false,
       &quot;has_coi&quot;: false,
-      &quot;conflict_of_interest_statement&quot;: &quot;The authors declare their work in partnership with national UK retailers for ...&quot;,
-      &quot;has_data_links&quot;: &quot;not_applicable&quot;,
-      &quot;why_no_data&quot;: null,
+      &quot;conflict_of_interest_statement&quot;: null,
+      &quot;has_data_links&quot;: &quot;no&quot;,
+      &quot;why_no_data&quot;: &quot;Participants did not consent to public data sharing, so the data cannot be ma...&quot;,
       &quot;data_links&quot;: [
         &quot;value&quot;
       ],
-      &quot;has_prereg_links&quot;: &quot;not_applicable&quot;,
-      &quot;why_no_prereg&quot;: null,
+      &quot;has_prereg_links&quot;: &quot;no&quot;,
+      &quot;why_no_prereg&quot;: &quot;This study was not preregistered. The hypotheses and analysis plan were revie...&quot;,
       &quot;prereg_links&quot;: [
         &quot;value&quot;
       ],
@@ -2284,12 +2307,12 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Phonological Patterns</code></span></td></tr>
-<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>To map the published research on minimally invasive, robotic and endovascular...</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Interoceptive Ability Is Associated with Increased Moral Alignment and Decrea...</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>The objectives of this review are to determine the global and regional preval...</code></span></td></tr>
 <tr><td><code>category</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>project</code></span></td></tr>
 <tr><td><code>custom_citation</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>date_created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-06-20T15:35:13.857156</code></span></td></tr>
-<tr><td><code>date_modified</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T05:03:44.436856</code></span></td></tr>
+<tr><td><code>date_created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2025-10-25T17:02:52.649019</code></span></td></tr>
+<tr><td><code>date_modified</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-13T06:42:42.821523</code></span></td></tr>
 <tr><td><code>registration</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>preprint</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>fork</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
@@ -2340,6 +2363,7 @@ pre {
 <tr><td><code>cedar_metadata_records</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>subjects_acceptable</code></td><td>to-one</td><td><code>any</code></td><td><span class="meta-note">includes links</span></td></tr>
 <tr><td><code>license</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-licenses">licenses</a></code></td><td><span class="meta-note">includes links</span></td></tr>
+<tr><td><code>parent</code></td><td>to-one</td><td><code><a class="ref-link" href="#res-nodes">nodes</a></code></td><td><span class="meta-note">includes links</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -2351,14 +2375,14 @@ pre {
 <table>
 <thead><tr><th>Key</th><th>Type</th><th>Details</th></tr></thead>
 <tbody>
-<tr><td><code>date_created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T18:38:05.998414</code></span></td></tr>
-<tr><td><code>date_modified</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T20:40:22.917389</code></span></td></tr>
-<tr><td><code>date_published</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T20:40:22.891736</code></span></td></tr>
-<tr><td><code>original_publication_date</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>custom_publication_citation</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>doi</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Responsible vibe researching: how social scientists should use coding agents</code></span></td></tr>
-<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Coding agents, AI systems that write and execute code, are entering social sc...</code></span></td></tr>
+<tr><td><code>date_created</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T11:24:07.477308</code></span></td></tr>
+<tr><td><code>date_modified</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T19:37:42.124902</code></span></td></tr>
+<tr><td><code>date_published</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T19:37:42.097096</code></span></td></tr>
+<tr><td><code>original_publication_date</code></td><td><code>string | null</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T00:00:00</code></span></td></tr>
+<tr><td><code>custom_publication_citation</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Monard, E., Maulidar, I., Padgett, J., Samdahl, A., Smith, J. A., Mentzer, R....</code></span></td></tr>
+<tr><td><code>doi</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>10.5281/zenodo.23422644</code></span></td></tr>
+<tr><td><code>title</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Confronting the impact of anti-immigrant rhetoric on mental health outcomes a...</code></span></td></tr>
+<tr><td><code>description</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>Despite the rising sentiment of anti-immigrant rhetoric in the United Kingdom...</code></span></td></tr>
 <tr><td><code>is_published</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
 <tr><td><code>is_preprint_orphan</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>license_record</code></td><td><code>object</code></td><td><span class="meta-note">&mdash;</span></td></tr>
@@ -2368,17 +2392,17 @@ pre {
 <tr><td><code>current_user_permissions</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>public</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
 <tr><td><code>reviews_state</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>accepted</code></span></td></tr>
-<tr><td><code>date_last_transitioned</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-11T20:40:22.891736</code></span></td></tr>
+<tr><td><code>date_last_transitioned</code></td><td><code>string</code></td><td><span class="meta-note">format: <code>date-time</code> &middot; example: <code>2026-12-12T19:37:42.097096</code></span></td></tr>
 <tr><td><code>version</code></td><td><code>integer</code></td><td><span class="meta-note">format: <code>int64</code> &middot; example: <code>1</code></span></td></tr>
 <tr><td><code>is_latest_version</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>true</code></span></td></tr>
 <tr><td><code>is_migrated</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
 <tr><td><code>has_coi</code></td><td><code>boolean</code></td><td><span class="meta-note">example: <code>false</code></span></td></tr>
-<tr><td><code>conflict_of_interest_statement</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>The authors declare their work in partnership with national UK retailers for ...</code></span></td></tr>
-<tr><td><code>has_data_links</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>not_applicable</code></span></td></tr>
-<tr><td><code>why_no_data</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>conflict_of_interest_statement</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>has_data_links</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>no</code></span></td></tr>
+<tr><td><code>why_no_data</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>Participants did not consent to public data sharing, so the data cannot be ma...</code></span></td></tr>
 <tr><td><code>data_links</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
-<tr><td><code>has_prereg_links</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>not_applicable</code></span></td></tr>
-<tr><td><code>why_no_prereg</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
+<tr><td><code>has_prereg_links</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>no</code></span></td></tr>
+<tr><td><code>why_no_prereg</code></td><td><code>string | null</code></td><td><span class="meta-note">example: <code>This study was not preregistered. The hypotheses and analysis plan were revie...</code></span></td></tr>
 <tr><td><code>prereg_links</code></td><td><code>array</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>prereg_link_info</code></td><td><code>null</code></td><td><span class="meta-note">&mdash;</span></td></tr>
 <tr><td><code>default_license_id</code></td><td><code>string</code></td><td><span class="meta-note">example: <code>563c1cf88c5e4a3877f9e96a</code></span></td></tr>

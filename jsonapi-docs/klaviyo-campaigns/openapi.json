@@ -644,11 +644,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -958,11 +961,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -1749,11 +1755,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -1912,11 +1921,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -2538,11 +2550,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -3478,11 +3493,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -4406,11 +4424,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -11945,58 +11966,6 @@
           "set_from_property"
         ]
       },
-      "PushCarouselCard": {
-        "type": "object",
-        "properties": {
-          "image_asset_id": {
-            "type": "string"
-          },
-          "action_type": {
-            "type": "string",
-            "enum": [
-              "deep_link",
-              "dismiss",
-              "open_app",
-              "open_url"
-            ],
-            "description": "The action type for a push notification action button."
-          },
-          "title": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "description": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "ios_deep_link": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "android_deep_link": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "image_asset_id",
-          "action_type"
-        ]
-      },
       "FlowPushNotification": {
         "type": "object",
         "properties": {
@@ -12209,7 +12178,7 @@
               "null"
             ],
             "items": {
-              "$ref": "#/components/schemas/PushCarouselCard"
+              "$ref": "#/components/schemas/PushCarouselCardV2"
             }
           },
           "fallback_title": {
@@ -20756,6 +20725,110 @@
           "action_type"
         ]
       },
+      "PushCarouselCardV2": {
+        "type": "object",
+        "properties": {
+          "image_asset_id": {
+            "type": "string"
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "deep_link",
+              "dismiss",
+              "open_app",
+              "open_url"
+            ],
+            "description": "The action type for a push notification action button."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ios_deep_link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "android_deep_link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "image_asset_id",
+          "action_type"
+        ]
+      },
+      "PushCarouselCardV0": {
+        "type": "object",
+        "properties": {
+          "image_asset_id": {
+            "type": "string"
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "deep_link",
+              "dismiss",
+              "open_app",
+              "open_url"
+            ],
+            "description": "The action type for a push notification action button."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ios_deep_link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "android_deep_link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "image_asset_id",
+          "action_type"
+        ]
+      },
       "PushChannelDetails": {
         "type": "object",
         "properties": {
@@ -20895,6 +20968,27 @@
             "items": {
               "$ref": "#/components/schemas/PushActionButtonV0"
             }
+          },
+          "carousel_cards": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PushCarouselCardV0"
+            }
+          },
+          "fallback_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fallback_body": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "push_platform_target": {
             "type": [

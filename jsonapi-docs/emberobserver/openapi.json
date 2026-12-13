@@ -562,7 +562,7 @@
           "last-month-downloads": {
             "type": "integer",
             "format": "int64",
-            "example": 81858
+            "example": 82515
           },
           "is-top-downloaded": {
             "type": "boolean",
@@ -578,7 +578,7 @@
           "updated-at": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-12T04:46:58.011Z"
+            "example": "2026-12-13T06:46:55.211Z"
           },
           "has-been-reviewed": {
             "type": "boolean",

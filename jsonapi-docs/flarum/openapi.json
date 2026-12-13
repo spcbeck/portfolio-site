@@ -532,36 +532,36 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "A Flarum community is nominated at the CMX Awards. Let's get it to the finals 🚆"
+            "example": "Flarum 1.8.22 Released"
           },
           "slug": {
             "type": "string",
-            "example": "40652-a-flarum-community-is-nominated-at-the-cmx-awards-lets-get-it-to-the-fi..."
+            "example": "40474-flarum-1822-released"
           },
           "commentCount": {
             "type": "integer",
             "format": "int64",
-            "example": 7
+            "example": 1
           },
           "participantCount": {
             "type": "integer",
             "format": "int64",
-            "example": 4
+            "example": 1
           },
           "createdAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-10T09:29:45+00:00"
+            "example": "2026-11-20T10:04:13+00:00"
           },
           "lastPostedAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-12T00:50:02+00:00"
+            "example": "2026-11-20T10:04:13+00:00"
           },
           "lastPostNumber": {
             "type": "integer",
             "format": "int64",
-            "example": 8
+            "example": 1
           },
           "canReply": {
             "type": "boolean",
@@ -652,7 +652,7 @@
           "shareUrl": {
             "type": "string",
             "format": "uri",
-            "example": "https://discuss.flarum.org/d/40652"
+            "example": "https://discuss.flarum.org/d/40474"
           },
           "fof-prevent-necrobumping": {
             "type": "null"
@@ -682,7 +682,7 @@
           },
           "firstPostExcerpt": {
             "type": "string",
-            "example": "Hi everyone, Some exciting news for Flarum: the SBB Community (Swiss Federal ..."
+            "example": "Flarum 1.8.22 is out. It's a small maintenance release for Flarum 1 with thre..."
           }
         }
       },
@@ -1266,17 +1266,22 @@
           "joinTime": {
             "type": "string",
             "format": "date-time",
-            "example": "2019-04-25T14:46:30+00:00"
+            "example": "2026-10-10T10:49:16+00:00"
           },
           "discussionCount": {
             "type": "integer",
             "format": "int64",
-            "example": 133
+            "example": 4
           },
           "commentCount": {
             "type": "integer",
             "format": "int64",
-            "example": 2554
+            "example": 13
+          },
+          "lastSeenAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-07T14:10:24+00:00"
           },
           "canEdit": {
             "type": "boolean",
@@ -1309,12 +1314,12 @@
           "bestAnswerCount": {
             "type": "integer",
             "format": "int64",
-            "example": 33
+            "example": 0
           },
           "points": {
             "type": "integer",
             "format": "int64",
-            "example": 6
+            "example": 0
           },
           "canHaveVotingNotifications": {
             "type": "boolean",
@@ -1364,7 +1369,7 @@
           },
           "showIPCountry": {
             "type": "boolean",
-            "example": true
+            "example": false
           },
           "canSpamblock": {
             "type": "boolean",
@@ -1377,12 +1382,12 @@
           "fof-upload-uploadCountCurrent": {
             "type": "integer",
             "format": "int64",
-            "example": 154
+            "example": 1
           },
           "fof-upload-uploadCountAll": {
             "type": "integer",
             "format": "int64",
-            "example": 154
+            "example": 1
           },
           "followed": {
             "type": "null"
@@ -1390,7 +1395,7 @@
           "followerCount": {
             "type": "integer",
             "format": "int64",
-            "example": 11
+            "example": 0
           },
           "followingCount": {
             "type": "integer",
@@ -1401,11 +1406,6 @@
             "type": "integer",
             "format": "int64",
             "example": 0
-          },
-          "lastSeenAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-12-12T03:43:25+00:00"
           }
         }
       },

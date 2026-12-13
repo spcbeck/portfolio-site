@@ -803,7 +803,7 @@
         "properties": {
           "doi": {
             "type": "string",
-            "example": "10.5281/zenodo.25096629"
+            "example": "10.5281/zenodo.25143132"
           },
           "identifiers": {
             "type": "array",
@@ -818,6 +818,12 @@
                   "type": "string",
                   "example": "Personal"
                 },
+                "affiliation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "givenName": {
                   "type": "string",
                   "example": "[redacted]"
@@ -828,15 +834,23 @@
                 },
                 "name": {
                   "type": "string",
-                  "example": "Wood, Matthew"
+                  "example": "Yin, Zihang"
                 },
                 "nameIdentifiers": {
                   "type": "array",
-                  "items": {}
-                },
-                "affiliation": {
-                  "type": "array",
-                  "items": {}
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "nameIdentifierScheme": {
+                        "type": "string",
+                        "example": "ORCID"
+                      },
+                      "nameIdentifier": {
+                        "type": "string",
+                        "example": "0009-0008-1391-326X"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -848,7 +862,7 @@
               "properties": {
                 "title": {
                   "type": "string",
-                  "example": "Spiral°∆•Core: Geometry Routing and edge OS computation"
+                  "example": "Optimal Multi-Item Auctions and the Cost of Dominant Strategies"
                 }
               }
             }
@@ -868,7 +882,15 @@
           },
           "subjects": {
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "example": "Multi-item auctions"
+                }
+              }
+            }
           },
           "contributors": {
             "type": "array",
@@ -881,7 +903,7 @@
               "properties": {
                 "date": {
                   "type": "string",
-                  "example": "2026-12-11"
+                  "example": "2026-12-13"
                 },
                 "dateType": {
                   "type": "string",
@@ -895,18 +917,18 @@
               "string",
               "null"
             ],
-            "example": "zh"
+            "example": "en"
           },
           "types": {
             "type": "object",
             "properties": {
               "schemaOrg": {
                 "type": "string",
-                "example": "SoftwareSourceCode"
+                "example": "CreativeWork"
               },
               "resourceTypeGeneral": {
                 "type": "string",
-                "example": "Software"
+                "example": "Preprint"
               },
               "citeproc": {
                 "type": "string",
@@ -918,7 +940,7 @@
               },
               "ris": {
                 "type": "string",
-                "example": "COMP"
+                "example": "GEN"
               },
               "resourceType": {
                 "type": "string"
@@ -936,7 +958,7 @@
                 },
                 "relatedIdentifier": {
                   "type": "string",
-                  "example": "10.5281/zenodo.25096630"
+                  "example": "10.5281/zenodo.25143133"
                 },
                 "relatedIdentifierType": {
                   "type": "string",
@@ -958,34 +980,20 @@
             "items": {}
           },
           "version": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "v1"
           },
           "rightsList": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "rightsIdentifierScheme": {
-                  "type": "string",
-                  "example": "SPDX"
-                },
-                "rightsUri": {
-                  "type": "string",
-                  "format": "uri",
-                  "example": "https://creativecommons.org/licenses/by/4.0/legalcode"
-                },
-                "schemeUri": {
-                  "type": "string",
-                  "format": "uri",
-                  "example": "https://spdx.org/licenses/"
-                },
                 "rights": {
                   "type": "string",
-                  "example": "Creative Commons Attribution 4.0 International"
-                },
-                "rightsIdentifier": {
-                  "type": "string",
-                  "example": "cc-by-4.0"
+                  "example": "All rights reserved"
                 }
               }
             }
@@ -1001,7 +1009,7 @@
                 },
                 "description": {
                   "type": "string",
-                  "example": "Spiral°∆•Core\n\n \n\nThis is a modification to existing machine logic and archit..."
+                  "example": "I study the sale of d ≥ 2 goods to n ≥ 2 buyers with additive preferences. Ea..."
                 }
               }
             }
@@ -1017,7 +1025,7 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "example": "https://zenodo.org/doi/10.5281/zenodo.25096629"
+            "example": "https://zenodo.org/doi/10.5281/zenodo.25143132"
           },
           "contentUrl": {
             "type": "null"
@@ -1025,7 +1033,7 @@
           "metadataVersion": {
             "type": "integer",
             "format": "int64",
-            "example": 4
+            "example": 0
           },
           "schemaVersion": {
             "type": "string",
@@ -1080,7 +1088,7 @@
           "versionCount": {
             "type": "integer",
             "format": "int64",
-            "example": 2
+            "example": 0
           },
           "versionOfCount": {
             "type": "integer",
@@ -1090,15 +1098,12 @@
           "created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T16:15:27Z"
+            "example": "2026-12-13T06:45:30Z"
           },
           "registered": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T16:15:28Z"
+            "example": "2026-12-13T06:45:31Z"
           },
           "published": {
             "type": "null"
@@ -1106,7 +1111,7 @@
           "updated": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-12T05:03:25Z"
+            "example": "2026-12-13T06:45:31Z"
           }
         }
       },

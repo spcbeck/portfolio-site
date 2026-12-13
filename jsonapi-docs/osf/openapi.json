@@ -803,11 +803,11 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "Phonological Patterns"
+            "example": "Interoceptive Ability Is Associated with Increased Moral Alignment and Decrea..."
           },
           "description": {
             "type": "string",
-            "example": "To map the published research on minimally invasive, robotic and endovascular..."
+            "example": "The objectives of this review are to determine the global and regional preval..."
           },
           "category": {
             "type": "string",
@@ -819,12 +819,12 @@
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-06-20T15:35:13.857156"
+            "example": "2025-10-25T17:02:52.649019"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-12T05:03:44.436856"
+            "example": "2026-12-13T06:42:42.821523"
           },
           "registration": {
             "type": "boolean",
@@ -858,10 +858,13 @@
             "properties": {
               "copyright_holders": {
                 "type": "array",
-                "items": {}
+                "items": {
+                  "type": "string"
+                }
               },
               "year": {
-                "type": "string"
+                "type": "string",
+                "example": "2023"
               }
             }
           },
@@ -1415,6 +1418,34 @@
                 "additionalProperties": true
               }
             }
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "nodes"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "links": {
+                "$ref": "#/components/schemas/Links"
+              },
+              "meta": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
           }
         }
       },
@@ -1505,34 +1536,47 @@
           "date_created": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T18:38:05.998414"
+            "example": "2026-12-12T11:24:07.477308"
           },
           "date_modified": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T20:40:22.917389"
+            "example": "2026-12-12T19:37:42.124902"
           },
           "date_published": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T20:40:22.891736"
+            "example": "2026-12-12T19:37:42.097096"
           },
           "original_publication_date": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": "2026-12-12T00:00:00"
           },
           "custom_publication_citation": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Monard, E., Maulidar, I., Padgett, J., Samdahl, A., Smith, J. A., Mentzer, R...."
           },
           "doi": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "10.5281/zenodo.23422644"
           },
           "title": {
             "type": "string",
-            "example": "Responsible vibe researching: how social scientists should use coding agents"
+            "example": "Confronting the impact of anti-immigrant rhetoric on mental health outcomes a..."
           },
           "description": {
             "type": "string",
-            "example": "Coding agents, AI systems that write and execute code, are entering social sc..."
+            "example": "Despite the rising sentiment of anti-immigrant rhetoric in the United Kingdom..."
           },
           "is_published": {
             "type": "boolean",
@@ -1556,9 +1600,7 @@
           },
           "tags": {
             "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "items": {}
           },
           "preprint_doi_created": {
             "type": "null"
@@ -1581,7 +1623,7 @@
           "date_last_transitioned": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-11T20:40:22.891736"
+            "example": "2026-12-12T19:37:42.097096"
           },
           "version": {
             "type": "integer",
@@ -1601,18 +1643,18 @@
             "example": false
           },
           "conflict_of_interest_statement": {
+            "type": "null"
+          },
+          "has_data_links": {
+            "type": "string",
+            "example": "no"
+          },
+          "why_no_data": {
             "type": [
               "string",
               "null"
             ],
-            "example": "The authors declare their work in partnership with national UK retailers for ..."
-          },
-          "has_data_links": {
-            "type": "string",
-            "example": "not_applicable"
-          },
-          "why_no_data": {
-            "type": "null"
+            "example": "Participants did not consent to public data sharing, so the data cannot be ma..."
           },
           "data_links": {
             "type": "array",
@@ -1620,10 +1662,14 @@
           },
           "has_prereg_links": {
             "type": "string",
-            "example": "not_applicable"
+            "example": "no"
           },
           "why_no_prereg": {
-            "type": "null"
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "This study was not preregistered. The hypotheses and analysis plan were revie..."
           },
           "prereg_links": {
             "type": "array",

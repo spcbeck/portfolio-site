@@ -2162,6 +2162,9 @@
                   "definition.data.display_options.layout_config",
                   "definition.data.display_options.layout_type",
                   "definition.data.display_options.show_on",
+                  "definition.data.display_options.variation",
+                  "definition.data.display_options.variation.group_key",
+                  "definition.data.display_options.variation.name",
                   "definition.data.display_options.visibility",
                   "definition.data.display_options.visibility.check",
                   "definition.data.display_options.visibility.definition",
@@ -2567,6 +2570,9 @@
                   "definition.data.display_options.layout_config",
                   "definition.data.display_options.layout_type",
                   "definition.data.display_options.show_on",
+                  "definition.data.display_options.variation",
+                  "definition.data.display_options.variation.group_key",
+                  "definition.data.display_options.variation.name",
                   "definition.data.display_options.visibility",
                   "definition.data.display_options.visibility.check",
                   "definition.data.display_options.visibility.definition",
@@ -2950,6 +2956,9 @@
                   "definition.data.display_options.layout_config",
                   "definition.data.display_options.layout_type",
                   "definition.data.display_options.show_on",
+                  "definition.data.display_options.variation",
+                  "definition.data.display_options.variation.group_key",
+                  "definition.data.display_options.variation.name",
                   "definition.data.display_options.visibility",
                   "definition.data.display_options.visibility.check",
                   "definition.data.display_options.visibility.definition",
@@ -3320,6 +3329,9 @@
                   "definition.data.display_options.layout_config",
                   "definition.data.display_options.layout_type",
                   "definition.data.display_options.show_on",
+                  "definition.data.display_options.variation",
+                  "definition.data.display_options.variation.group_key",
+                  "definition.data.display_options.variation.name",
                   "definition.data.display_options.visibility",
                   "definition.data.display_options.visibility.check",
                   "definition.data.display_options.visibility.definition",
@@ -4097,6 +4109,9 @@
                   "definition.data.display_options.layout_config",
                   "definition.data.display_options.layout_type",
                   "definition.data.display_options.show_on",
+                  "definition.data.display_options.variation",
+                  "definition.data.display_options.variation.group_key",
+                  "definition.data.display_options.variation.name",
                   "definition.data.display_options.visibility",
                   "definition.data.display_options.visibility.check",
                   "definition.data.display_options.visibility.definition",
@@ -5225,11 +5240,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -5621,11 +5639,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -6033,11 +6054,14 @@
                   "definition.details.badge_value",
                   "definition.details.bcc_email",
                   "definition.details.body",
+                  "definition.details.carousel_cards",
                   "definition.details.cc_email",
                   "definition.details.channel",
                   "definition.details.content_available",
                   "definition.details.cost",
                   "definition.details.dynamic_media_template",
+                  "definition.details.fallback_body",
+                  "definition.details.fallback_title",
                   "definition.details.from_email",
                   "definition.details.from_label",
                   "definition.details.inbox_ttl_seconds",
@@ -7920,6 +7944,58 @@
           "action_type"
         ]
       },
+      "PushCarouselCardV0": {
+        "type": "object",
+        "properties": {
+          "image_asset_id": {
+            "type": "string"
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "deep_link",
+              "dismiss",
+              "open_app",
+              "open_url"
+            ],
+            "description": "The action type for a push notification action button."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ios_deep_link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "android_deep_link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "image_asset_id",
+          "action_type"
+        ]
+      },
       "PushChannelDetails": {
         "type": "object",
         "properties": {
@@ -8059,6 +8135,27 @@
             "items": {
               "$ref": "#/components/schemas/PushActionButtonV0"
             }
+          },
+          "carousel_cards": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PushCarouselCardV0"
+            }
+          },
+          "fallback_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fallback_body": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "push_platform_target": {
             "type": [
@@ -8422,6 +8519,23 @@
           }
         }
       },
+      "Variation": {
+        "type": "object",
+        "properties": {
+          "group_key": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "group_key"
+        ]
+      },
       "DisplayOptions": {
         "type": "object",
         "properties": {
@@ -8467,6 +8581,16 @@
             "type": [
               "object",
               "null"
+            ]
+          },
+          "variation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Variation"
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         }
@@ -18662,6 +18786,27 @@
           }
         }
       },
+      "ImageBorderRadius": {
+        "type": "object",
+        "properties": {
+          "top_left": {
+            "type": "integer",
+            "default": 0
+          },
+          "top_right": {
+            "type": "integer",
+            "default": 0
+          },
+          "bottom_right": {
+            "type": "integer",
+            "default": 0
+          },
+          "bottom_left": {
+            "type": "integer",
+            "default": 0
+          }
+        }
+      },
       "ImageStyles": {
         "type": "object",
         "properties": {
@@ -18693,6 +18838,9 @@
           },
           "drop_shadow": {
             "$ref": "#/components/schemas/ImageDropShadowStyles"
+          },
+          "border_radius": {
+            "$ref": "#/components/schemas/ImageBorderRadius"
           }
         }
       },
