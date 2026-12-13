@@ -78,6 +78,171 @@ select {
 }
 
 /* ==========================================================================
+   Brutalist Theme
+   ========================================================================== */
+
+html[data-theme="brutalist"],
+html[data-theme="brutalist"] body {
+  background: #ffffff;
+  color: #000000;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html[data-theme="brutalist"] main-container {
+  display: block;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+html[data-theme="brutalist"] header {
+  text-align: left;
+  padding: 4.5rem 0 2rem;
+  border-bottom: 2px solid #000000;
+}
+
+html[data-theme="brutalist"] h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+  padding-top: 0;
+}
+
+html[data-theme="brutalist"] h1 + p {
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+}
+
+html[data-theme="brutalist"] address {
+  font-style: normal;
+}
+
+html[data-theme="brutalist"] section,
+html[data-theme="brutalist"] section.about {
+  max-width: none;
+  margin: 0;
+  padding: 2.25rem 0;
+  border-bottom: 2px solid #000000;
+}
+
+html[data-theme="brutalist"] section:last-of-type {
+  border-bottom: none;
+}
+
+html[data-theme="brutalist"] h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem;
+}
+
+html[data-theme="brutalist"] h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+html[data-theme="brutalist"] p,
+html[data-theme="brutalist"] li {
+  line-height: 1.55;
+}
+
+html[data-theme="brutalist"] i,
+html[data-theme="brutalist"] .svg-inline--fa {
+  display: none;
+}
+
+html[data-theme="brutalist"] hr {
+  border: 0;
+  border-top: 1px solid #000000;
+  margin: 2rem 0;
+}
+
+html[data-theme="brutalist"] .three-col-grid {
+  margin-top: 2rem;
+  gap: 1rem;
+}
+
+html[data-theme="brutalist"] .three-col-grid > div {
+  border: 1px solid #000000;
+  padding: 1.25rem;
+}
+
+html[data-theme="brutalist"] .three-col-grid > div > p {
+  margin: 0 0 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #000000;
+  font-weight: 700;
+}
+
+html[data-theme="brutalist"] .three-col-grid ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+html[data-theme="brutalist"] a {
+  color: #0000ee;
+  overflow-wrap: break-word;
+}
+
+html[data-theme="brutalist"] a:visited {
+  color: #551a8b;
+}
+
+html[data-theme="brutalist"] a:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+html[data-theme="brutalist"] .theme-selector {
+  top: 1rem;
+  right: 1rem;
+  background: #ffffff;
+  border: 2px solid #000000;
+  padding: 0.35rem 0.5rem;
+}
+
+html[data-theme="brutalist"] .theme-selector label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+html[data-theme="brutalist"] select {
+  font-family: inherit;
+  font-size: 0.85rem;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 0;
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  html[data-theme="brutalist"] main-container {
+    padding: 0 2rem 4rem;
+  }
+
+  html[data-theme="brutalist"] header {
+    padding: 3.5rem 0 2.5rem;
+  }
+
+  html[data-theme="brutalist"] h1 {
+    font-size: 3rem;
+  }
+
+  html[data-theme="brutalist"] section,
+  html[data-theme="brutalist"] section.about {
+    max-width: none;
+    padding: 3rem 0;
+  }
+
+  html[data-theme="brutalist"] .theme-selector {
+    right: 2rem;
+  }
+}
+
+/* ==========================================================================
    Supergraphics Theme (1960s-1970s Sea Ranch Architectural Wall Style)
    ========================================================================== */
 
