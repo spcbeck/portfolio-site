@@ -59,6 +59,10 @@ li {
   margin-top: 2rem;
 }
 
+.flickr-gallery + .flickr-gallery {
+  margin-top: 1.25rem;
+}
+
 html[data-theme] .flickr-gallery a.flickr-photo,
 html[data-theme] .flickr-gallery a.flickr-photo:visited,
 html[data-theme] .flickr-gallery a.flickr-photo:hover,
@@ -87,9 +91,16 @@ html[data-theme] .flickr-gallery a.flickr-photo:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center;
+}
+
+.flickr-gallery--square .flickr-photo img {
+  aspect-ratio: 1 / 1;
+}
+
+.flickr-gallery--35mm .flickr-photo img {
+  aspect-ratio: 3 / 2;
 }
 
 .theme-selector {
@@ -122,8 +133,12 @@ select {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .flickr-gallery {
+  .flickr-gallery--square {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .flickr-gallery--35mm {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
