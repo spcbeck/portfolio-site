@@ -312,6 +312,34 @@ html[data-theme="midcentury"] section:nth-of-type(3) ul a:focus-visible {
   color: var(--mcm-card);
 }
 
+html[data-theme="midcentury"] .flickr-gallery a.flickr-photo,
+html[data-theme="midcentury"] .flickr-gallery a.flickr-photo:visited {
+  background: var(--mcm-card);
+  border: 2px solid var(--mcm-walnut);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--mcm-teal);
+  color: var(--mcm-walnut);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+html[data-theme="midcentury"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="midcentury"] .flickr-gallery a.flickr-photo:focus-visible {
+  background: var(--mcm-card);
+  border: 2px solid var(--mcm-walnut);
+  border-radius: 8px;
+  color: var(--mcm-walnut);
+  padding: 0;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--mcm-orange);
+}
+
+html[data-theme="midcentury"] .flickr-photo figcaption {
+  border-top: 2px solid var(--mcm-walnut);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
 html[data-theme="midcentury"] section:nth-of-type(4) p {
   background: var(--mcm-card);
   border-radius: 28px 10px 28px 10px;

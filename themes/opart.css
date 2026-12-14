@@ -268,6 +268,39 @@ html[data-theme="opart"] section:nth-of-type(3) ul a:focus-visible {
   color: var(--op-black);
 }
 
+html[data-theme="opart"] .flickr-gallery a.flickr-photo,
+html[data-theme="opart"] .flickr-gallery a.flickr-photo:visited {
+  background: var(--op-white);
+  border: 2px solid var(--op-black);
+  box-shadow: 5px 5px 0 var(--op-black);
+  color: var(--op-black);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+html[data-theme="opart"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="opart"] .flickr-gallery a.flickr-photo:focus-visible {
+  background: var(--op-white);
+  border: 2px solid var(--op-black);
+  color: var(--op-black);
+  padding: 0;
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--op-black);
+}
+
+html[data-theme="opart"] .flickr-photo figcaption {
+  border-top: 2px solid var(--op-black);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html[data-theme="opart"] .flickr-gallery a.flickr-photo:hover figcaption,
+html[data-theme="opart"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
+  background: var(--op-black);
+  color: var(--op-white);
+}
+
 html[data-theme="opart"] section:nth-of-type(4) p {
   font-size: 1.1rem;
   font-weight: 500;

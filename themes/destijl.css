@@ -276,6 +276,48 @@ html[data-theme="destijl"] section:nth-of-type(3) ul a:focus-visible {
   color: var(--ds-white);
 }
 
+html[data-theme="destijl"] .flickr-gallery {
+  margin-top: 0;
+  padding: 0 2.25rem 2.25rem;
+  gap: 1.25rem;
+}
+
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo,
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:visited,
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:focus-visible {
+  background: var(--ds-white);
+  border: 4px solid var(--ds-black);
+  color: var(--ds-black);
+  padding: 0;
+}
+
+html[data-theme="destijl"] .flickr-photo figcaption {
+  border-top: 4px solid var(--ds-black);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:hover figcaption,
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
+  background: var(--ds-blue);
+  color: var(--ds-white);
+}
+
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:nth-child(3n+2):hover figcaption,
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:nth-child(3n+2):focus-visible figcaption {
+  background: var(--ds-red);
+  color: var(--ds-white);
+}
+
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:nth-child(3n):hover figcaption,
+html[data-theme="destijl"] .flickr-gallery a.flickr-photo:nth-child(3n):focus-visible figcaption {
+  background: var(--ds-yellow);
+  color: var(--ds-black);
+}
+
 html[data-theme="destijl"] section:nth-of-type(4) p {
   padding: 2.25rem;
   font-size: 1.15rem;
@@ -423,6 +465,10 @@ html[data-theme="destijl"] select {
   }
 
   html[data-theme="destijl"] section:nth-of-type(3) ul {
+    padding: 0 1.25rem 1.5rem;
+  }
+
+  html[data-theme="destijl"] .flickr-gallery {
     padding: 0 1.25rem 1.5rem;
   }
 

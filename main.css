@@ -52,6 +52,59 @@ li {
   gap: 20px;
 }
 
+.flickr-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+html[data-theme] .flickr-gallery a.flickr-photo,
+html[data-theme] .flickr-gallery a.flickr-photo:visited,
+html[data-theme] .flickr-gallery a.flickr-photo:hover,
+html[data-theme] .flickr-gallery a.flickr-photo:active,
+html[data-theme] .flickr-gallery a.flickr-photo:focus-visible {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  padding: 0;
+  margin: 0;
+  font-weight: inherit;
+  transform: none;
+}
+
+html[data-theme] .flickr-gallery a.flickr-photo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.flickr-photo figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.flickr-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.flickr-photo figcaption {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
 .theme-selector {
   position: fixed;
   right: 2rem;
@@ -60,6 +113,12 @@ li {
 
 select {
    padding: .5rem;
+}
+
+@media (min-width: 480px) {
+  .flickr-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 768px) {
@@ -73,6 +132,10 @@ select {
   }
 
   .three-col-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .flickr-gallery {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -190,6 +253,26 @@ html[data-theme="brutalist"] a:visited {
 }
 
 html[data-theme="brutalist"] a:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+html[data-theme="brutalist"] .flickr-gallery a.flickr-photo,
+html[data-theme="brutalist"] .flickr-gallery a.flickr-photo:visited,
+html[data-theme="brutalist"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="brutalist"] .flickr-gallery a.flickr-photo:focus-visible {
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+html[data-theme="brutalist"] .flickr-photo figcaption {
+  border-top: 1px solid #000000;
+  font-weight: 700;
+}
+
+html[data-theme="brutalist"] .flickr-gallery a.flickr-photo:hover figcaption,
+html[data-theme="brutalist"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
   background: #000000;
   color: #ffffff;
 }
@@ -709,6 +792,43 @@ html[data-theme="supergraphics"] section:nth-of-type(3) ul a:focus-visible {
   padding: 1rem 1.75rem;
 }
 
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo,
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo:visited,
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo:focus-visible {
+  background: var(--sg-surface);
+  border: none;
+  border-bottom: 4px solid var(--sg-blue);
+  padding: 0;
+  color: var(--sg-ink);
+}
+
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo:nth-child(4n+2) {
+  border-bottom-color: var(--sg-red);
+}
+
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo:nth-child(4n+3) {
+  border-bottom-color: var(--sg-orange);
+}
+
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo:nth-child(4n+4) {
+  border-bottom-color: var(--sg-yellow);
+}
+
+html[data-theme="supergraphics"] .flickr-photo figcaption {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sg-ink);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo:hover figcaption,
+html[data-theme="supergraphics"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
+  background: var(--sg-ink);
+  color: #ffffff;
+}
+
 html[data-theme="supergraphics"] section:nth-of-type(4) p {
   background: var(--sg-surface);
   border: none;
@@ -1202,6 +1322,32 @@ html[data-theme="suprematism"] section:nth-of-type(3) li:hover {
   box-shadow: 6px 6px 0 var(--sup-ink);
 }
 
+html[data-theme="suprematism"] .flickr-gallery a.flickr-photo,
+html[data-theme="suprematism"] .flickr-gallery a.flickr-photo:visited {
+  background: var(--sup-canvas-card);
+  border: 2px solid var(--sup-ink);
+  box-shadow: 4px 4px 0 var(--sup-ink);
+  color: var(--sup-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+html[data-theme="suprematism"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="suprematism"] .flickr-gallery a.flickr-photo:focus-visible {
+  background: var(--sup-canvas-card);
+  border: 2px solid var(--sup-ink);
+  color: var(--sup-ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--sup-ink);
+}
+
+html[data-theme="suprematism"] .flickr-photo figcaption {
+  border-top: 2px solid var(--sup-ink);
+  font-family: monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 /* Contact Section Callout */
 html[data-theme="suprematism"] section:last-of-type > p {
   background: #ffffff;
@@ -1672,6 +1818,40 @@ html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) section:nth-of-type(3)
 
 html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) section:nth-of-type(3) li {
   margin: 0;
+}
+
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .flickr-gallery a.flickr-photo,
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .flickr-gallery a.flickr-photo:visited,
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .flickr-gallery a.flickr-photo:active {
+  background: #ffffff;
+  padding: 0.4rem 0.4rem 0;
+  border: 1px solid var(--aqua-metal-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  color: #1f2937;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .flickr-gallery a.flickr-photo:hover,
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .flickr-gallery a.flickr-photo:focus-visible {
+  background: #ffffff;
+  padding: 0.4rem 0.4rem 0;
+  border: 1px solid var(--aqua-metal-border);
+  border-radius: 6px;
+  color: #1f2937;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(0, 0, 0, 0.28);
+}
+
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .flickr-photo img {
+  border-radius: 3px;
+}
+
+html:is([data-theme="skeuomorphic"], [data-theme="aqua"]) .flickr-photo figcaption {
+  font-weight: 600;
+  color: #1f2937;
+  padding: 0.5rem 0.25rem;
 }
 
 /* Glossy Candy Aqua Gel Pill Buttons & Links */
@@ -2186,6 +2366,40 @@ html:is([data-theme="functionalist"], [data-theme="rams"]) section:nth-of-type(3
   margin: 0;
 }
 
+html:is([data-theme="functionalist"], [data-theme="rams"]) .flickr-gallery a.flickr-photo,
+html:is([data-theme="functionalist"], [data-theme="rams"]) .flickr-gallery a.flickr-photo:visited,
+html:is([data-theme="functionalist"], [data-theme="rams"]) .flickr-gallery a.flickr-photo:active {
+  background: var(--functionalist-card-bg);
+  border: 1px solid var(--functionalist-card-border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 6px rgba(40, 32, 20, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: var(--functionalist-ink);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+html:is([data-theme="functionalist"], [data-theme="rams"]) .flickr-gallery a.flickr-photo:hover,
+html:is([data-theme="functionalist"], [data-theme="rams"]) .flickr-gallery a.flickr-photo:focus-visible {
+  background: var(--functionalist-card-bg);
+  border: 1px solid var(--functionalist-orange);
+  border-radius: 4px;
+  box-shadow:
+    0 4px 10px rgba(40, 32, 20, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: var(--functionalist-ink);
+  transform: translateY(-1px);
+}
+
+html:is([data-theme="functionalist"], [data-theme="rams"]) .flickr-photo figcaption {
+  border-top: 1px solid var(--functionalist-card-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* ET66 Calculator Spherical Beveled Pill Buttons */
 html:is([data-theme="functionalist"], [data-theme="rams"]) a {
   background: linear-gradient(180deg, #f5f2eb 0%, #ded9ce 100%);
@@ -2628,6 +2842,36 @@ html[data-theme="swiss"] section:nth-of-type(3) ul a:focus-visible {
   padding-left: 0.75rem;
   padding-right: 0.75rem;
   outline: none;
+}
+
+html[data-theme="swiss"] .flickr-gallery a.flickr-photo,
+html[data-theme="swiss"] .flickr-gallery a.flickr-photo:visited,
+html[data-theme="swiss"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="swiss"] .flickr-gallery a.flickr-photo:focus-visible {
+  background: #ffffff;
+  border: 1px solid var(--swiss-ink);
+  color: var(--swiss-ink);
+}
+
+html[data-theme="swiss"] .flickr-photo figcaption {
+  border-top: 1px solid var(--swiss-ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html[data-theme="swiss"] .flickr-photo figcaption::after {
+  content: "↗";
+  color: var(--swiss-green);
+}
+
+html[data-theme="swiss"] .flickr-gallery a.flickr-photo:hover figcaption,
+html[data-theme="swiss"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
+  background: var(--swiss-ink);
+  color: #ffffff;
 }
 
 html[data-theme="swiss"] section:nth-of-type(4) p {

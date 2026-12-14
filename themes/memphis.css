@@ -316,6 +316,52 @@ html[data-theme="memphis"] section:nth-of-type(3) ul a:focus-visible {
   color: #ffffff;
 }
 
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo,
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:visited {
+  background: var(--mem-card);
+  border: 3px solid var(--mem-ink);
+  box-shadow: 5px 5px 0 var(--mem-cyan);
+  color: var(--mem-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:nth-child(4n+2),
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:nth-child(4n+2):visited {
+  box-shadow: 5px 5px 0 var(--mem-pink);
+}
+
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:nth-child(4n+3),
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:nth-child(4n+3):visited {
+  box-shadow: 5px 5px 0 var(--mem-yellow);
+}
+
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:nth-child(4n+4),
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:nth-child(4n+4):visited {
+  box-shadow: 5px 5px 0 var(--mem-violet);
+}
+
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:focus-visible {
+  background: var(--mem-card);
+  border: 3px solid var(--mem-ink);
+  color: var(--mem-ink);
+  padding: 0;
+  transform: translate(-2px, -2px);
+}
+
+html[data-theme="memphis"] .flickr-photo figcaption {
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  border-top: 3px solid var(--mem-ink);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:hover figcaption,
+html[data-theme="memphis"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
+  background: var(--mem-pink);
+  color: #ffffff;
+}
+
 html[data-theme="memphis"] section:nth-of-type(4) p {
   background: var(--mem-card);
   border: 3px solid var(--mem-ink);
