@@ -609,19 +609,19 @@ html[data-theme="supergraphics"] section:nth-of-type(2) > div {
   border-left: 14px solid var(--sg-red);
 }
 
-html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(1) {
+html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(4n+1) {
   border-left-color: var(--sg-red);
 }
 
-html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(2) {
+html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(4n+2) {
   border-left-color: var(--sg-blue);
 }
 
-html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(3) {
+html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(4n+3) {
   border-left-color: var(--sg-orange);
 }
 
-html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(4) {
+html[data-theme="supergraphics"] section:nth-of-type(2) > div:nth-of-type(4n+4) {
   border-left-color: var(--sg-yellow);
 }
 
@@ -1091,19 +1091,19 @@ html[data-theme="suprematism"] section:nth-of-type(2) > div:hover::before {
 }
 
 /* Primary Color Accents per Experience Datum */
-html[data-theme="suprematism"] section:nth-of-type(2) > div:nth-of-type(1) {
+html[data-theme="suprematism"] section:nth-of-type(2) > div:nth-of-type(4n+1) {
   border-left: 8px solid var(--sup-red);
 }
 
-html[data-theme="suprematism"] section:nth-of-type(2) > div:nth-of-type(2) {
+html[data-theme="suprematism"] section:nth-of-type(2) > div:nth-of-type(4n+2) {
   border-left: 8px solid var(--sup-blue);
 }
 
-html[data-theme="suprematism"] section:nth-of-type(2) > div:nth-of-type(3) {
+html[data-theme="suprematism"] section:nth-of-type(2) > div:nth-of-type(4n+3) {
   border-left: 8px solid var(--sup-yellow);
 }
 
-html[data-theme="suprematism"] section:nth-of-type(2) > div:nth-of-type(4) {
+html[data-theme="suprematism"] section:nth-of-type(2) > div:nth-of-type(4n+4) {
   border-left: 8px solid var(--sup-ink);
 }
 
