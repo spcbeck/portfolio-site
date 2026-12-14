@@ -334,12 +334,6 @@ html[data-theme="midcentury"] .flickr-gallery a.flickr-photo:focus-visible {
   box-shadow: 6px 6px 0 var(--mcm-orange);
 }
 
-html[data-theme="midcentury"] .flickr-photo figcaption {
-  border-top: 2px solid var(--mcm-walnut);
-  font-weight: 700;
-  letter-spacing: 0.03em;
-}
-
 html[data-theme="midcentury"] section:nth-of-type(4) p {
   background: var(--mcm-card);
   border-radius: 28px 10px 28px 10px;

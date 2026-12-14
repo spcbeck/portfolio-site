@@ -287,20 +287,6 @@ html[data-theme="opart"] .flickr-gallery a.flickr-photo:focus-visible {
   box-shadow: 7px 7px 0 var(--op-black);
 }
 
-html[data-theme="opart"] .flickr-photo figcaption {
-  border-top: 2px solid var(--op-black);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  transition: background-color 0.12s ease, color 0.12s ease;
-}
-
-html[data-theme="opart"] .flickr-gallery a.flickr-photo:hover figcaption,
-html[data-theme="opart"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
-  background: var(--op-black);
-  color: var(--op-white);
-}
-
 html[data-theme="opart"] section:nth-of-type(4) p {
   font-size: 1.1rem;
   font-weight: 500;

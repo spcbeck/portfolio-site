@@ -317,21 +317,6 @@ html[data-theme="constructivism"] .flickr-gallery a.flickr-photo:focus-visible {
   box-shadow: 6px 6px 0 var(--con-ink);
 }
 
-html[data-theme="constructivism"] .flickr-photo figcaption {
-  font-family: "Oswald", sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 700;
-  border-top: 2px solid var(--con-ink);
-  transition: background-color 0.12s ease, color 0.12s ease;
-}
-
-html[data-theme="constructivism"] .flickr-gallery a.flickr-photo:hover figcaption,
-html[data-theme="constructivism"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
-  background: var(--con-red);
-  color: var(--con-bg);
-}
-
 html[data-theme="constructivism"] section:nth-of-type(4) p {
   background: var(--con-card);
   border: 4px solid var(--con-ink);

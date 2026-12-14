@@ -349,19 +349,6 @@ html[data-theme="memphis"] .flickr-gallery a.flickr-photo:focus-visible {
   transform: translate(-2px, -2px);
 }
 
-html[data-theme="memphis"] .flickr-photo figcaption {
-  font-family: "Syne", sans-serif;
-  font-weight: 700;
-  border-top: 3px solid var(--mem-ink);
-  transition: background-color 0.12s ease, color 0.12s ease;
-}
-
-html[data-theme="memphis"] .flickr-gallery a.flickr-photo:hover figcaption,
-html[data-theme="memphis"] .flickr-gallery a.flickr-photo:focus-visible figcaption {
-  background: var(--mem-pink);
-  color: #ffffff;
-}
-
 html[data-theme="memphis"] section:nth-of-type(4) p {
   background: var(--mem-card);
   border: 3px solid var(--mem-ink);
