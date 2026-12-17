@@ -1,11 +1,13 @@
 /**
  * Main application module for Sean Beck's portfolio site.
- * Handles theme persistence, Supergraphics architectural mural canvas, Suprematist kinetic parallax, Skeuomorphic audio FX,
+ * Handles theme persistence, Supergraphics architectural mural canvas, Suprematist kinetic parallax,
+ * Op Art kinetic canvas, Japanese Metabolism architectural elevation canvas, Skeuomorphic audio FX,
  * and Functionalist Style mechanical microswitch audio & hardware switch interactions.
  */
 
 import { initSupergraphicsCanvas } from './supergraphics-canvas.js';
 import { initOpArtCanvas } from './opart-canvas.js';
+import { initMetabolismCanvas } from './metabolism-canvas.js';
 import { initSuprematistCanvas } from './suprematism-canvas.js';
 import { initSkeuomorphicVuMeter, pulseVuMeter } from './skeuomorphic-vu-meter.js';
 import { initBrushedMetalCanvas } from './brushed-metal-canvas.js';
@@ -25,6 +27,7 @@ export const VALID_THEMES = [
   'midcentury',
   'opart',
   'memphis',
+  'metabolism',
 ];
 
 export function resolveTheme(themeKey) {
@@ -59,6 +62,7 @@ export function initTheme() {
       localStorage.setItem('theme', newTheme);
       initSupergraphicsCanvas();
       initOpArtCanvas();
+      initMetabolismCanvas();
       initSuprematistCanvas();
       initSkeuomorphicVuMeter();
       initBrushedMetalCanvas();
@@ -71,7 +75,7 @@ export function initTheme() {
  * Malevich Kinetic Parallax Engine (HTML5 Canvas Engine)
  */
 export const initParallax = initSuprematistCanvas;
-export { initSupergraphicsCanvas, initOpArtCanvas, initSuprematistCanvas };
+export { initSupergraphicsCanvas, initOpArtCanvas, initMetabolismCanvas, initSuprematistCanvas };
 
 /**
  * Skeuomorphic Web Audio Plink FX
@@ -186,6 +190,7 @@ function bootstrap() {
   initTheme();
   initSupergraphicsCanvas();
   initOpArtCanvas();
+  initMetabolismCanvas();
   initParallax();
   initSkeuomorphicVuMeter();
   initBrushedMetalCanvas();

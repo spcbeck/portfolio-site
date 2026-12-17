@@ -16,7 +16,7 @@ html[data-theme="opart"] {
 html[data-theme="opart"] body {
   background-color: var(--op-white);
   color: var(--op-black);
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "DM Sans", sans-serif;
   margin: 0;
   padding: 0;
   overflow-x: hidden;
@@ -61,12 +61,12 @@ html[data-theme="opart"] header {
 }
 
 html[data-theme="opart"] h1 {
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: clamp(2.85rem, 7.5vw, 5.25rem);
+  font-family: "Syncopate", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
   text-transform: uppercase;
-  letter-spacing: -0.04em;
-  line-height: 0.92;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
   color: var(--op-black);
   margin: 0 0 1.25rem;
   padding: 0;
@@ -74,7 +74,7 @@ html[data-theme="opart"] h1 {
 
 html[data-theme="opart"] .profession {
   display: inline-block;
-  font-family: "Inter", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-weight: 800;
   font-size: 0.95rem;
   letter-spacing: 0.16em;
@@ -111,11 +111,11 @@ html[data-theme="opart"] section.about {
 
 html[data-theme="opart"] section h2 {
   counter-increment: op-section;
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  font-family: "Syncopate", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.8vw, 1.9rem);
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   background: var(--op-black);
   color: var(--op-white);
   display: flex;
@@ -132,7 +132,7 @@ html[data-theme="opart"] section h2::before {
   justify-content: center;
   background: var(--op-white);
   color: var(--op-black);
-  font-family: "Inter", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-weight: 900;
   font-size: 1.05rem;
   padding: 0.3rem 0.55rem;
@@ -208,9 +208,9 @@ html[data-theme="opart"] hr {
 }
 
 html[data-theme="opart"] h3 {
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: 1.55rem;
+  font-family: "Syncopate", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
   text-transform: uppercase;
   letter-spacing: -0.02em;
   margin: 0 0 0.45rem;
@@ -230,7 +230,7 @@ html[data-theme="opart"] section:nth-of-type(2) > div > h3 + p {
 }
 
 html[data-theme="opart"] section:nth-of-type(2) > div > h3 + p + p {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Space Mono", monospace;
   font-size: 0.82rem;
   color: var(--op-muted);
   margin: 0 0 1.15rem;
@@ -342,7 +342,7 @@ html[data-theme="opart"] .theme-selector label {
 }
 
 html[data-theme="opart"] select {
-  font-family: "Inter", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-weight: 700;
   font-size: 0.8rem;
   background: var(--op-white);

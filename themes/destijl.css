@@ -14,7 +14,7 @@ html[data-theme="destijl"] {
 html[data-theme="destijl"] body {
   background-color: var(--ds-white);
   color: var(--ds-black);
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Work Sans", sans-serif;
   margin: 0;
   padding: 2rem 1.25rem 4rem;
   overflow-x: hidden;
@@ -40,7 +40,7 @@ html[data-theme="destijl"] header {
 }
 
 html[data-theme="destijl"] h1 {
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "League Spartan", sans-serif;
   font-weight: 800;
   font-size: clamp(3rem, 7.5vw, 5.75rem);
   line-height: 0.92;
@@ -53,6 +53,7 @@ html[data-theme="destijl"] h1 {
 }
 
 html[data-theme="destijl"] .profession {
+  font-family: "League Spartan", sans-serif;
   background: var(--ds-red);
   color: var(--ds-white);
   font-weight: 800;
@@ -65,6 +66,7 @@ html[data-theme="destijl"] .profession {
 }
 
 html[data-theme="destijl"] address {
+  font-family: "League Spartan", sans-serif;
   background: var(--ds-yellow);
   color: var(--ds-black);
   font-style: normal;
@@ -87,7 +89,7 @@ html[data-theme="destijl"] section {
 
 html[data-theme="destijl"] section h2 {
   counter-increment: ds-section;
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "League Spartan", sans-serif;
   font-weight: 800;
   font-size: 1.5rem;
   line-height: 1.08;
@@ -211,6 +213,7 @@ html[data-theme="destijl"] section:nth-of-type(2) > div {
 }
 
 html[data-theme="destijl"] h3 {
+  font-family: "League Spartan", sans-serif;
   font-weight: 800;
   font-size: 1.5rem;
   text-transform: uppercase;
@@ -360,6 +363,7 @@ html[data-theme="destijl"] .theme-stripe-indicator {
 }
 
 html[data-theme="destijl"] .theme-selector label {
+  font-family: "League Spartan", sans-serif;
   font-weight: 800;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -368,7 +372,7 @@ html[data-theme="destijl"] .theme-selector label {
 }
 
 html[data-theme="destijl"] select {
-  font-family: "Inter", sans-serif;
+  font-family: "Work Sans", sans-serif;
   font-weight: 700;
   font-size: 0.8rem;
   background: var(--ds-white);

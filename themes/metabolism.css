@@ -1,0 +1,559 @@
+/* ==========================================================================
+   Japanese Metabolism Theme (1960s Kenzo Tange / Kisho Kurokawa / Kikutake)
+   ========================================================================== */
+
+.metabolism-canvas-container {
+  display: none;
+}
+
+html[data-theme="metabolism"] {
+  --meta-concrete-bg: #d9d6ce;
+  --meta-concrete-mid: #c5c1b7;
+  --meta-capsule-bg: #f5f3ed;
+  --meta-capsule-inset: #eae6dc;
+  --meta-ink: #1e2226;
+  --meta-steel: #545b63;
+  --meta-vermilion: #d63e22;
+  --meta-vermilion-aa: #b83219;
+  --meta-ochre: #b87a14;
+  --meta-teal: #1c5761;
+  counter-reset: meta-section;
+}
+
+html[data-theme="metabolism"] body {
+  background-color: var(--meta-concrete-bg);
+  color: var(--meta-ink);
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+html[data-theme="metabolism"] .metabolism-canvas-container {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+html[data-theme="metabolism"] .metabolism-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html[data-theme="metabolism"] main-container {
+  display: block;
+  position: relative;
+  z-index: 10;
+  width: auto;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 4.75rem 1.5rem 5rem 3.5rem;
+  /* Horizontal steel coupling lug docking the header capsule into the concrete spine */
+  background-image: linear-gradient(
+    to bottom,
+    var(--meta-ink) 0 2px,
+    var(--meta-concrete-mid) 2px 5px,
+    var(--meta-vermilion) 5px 9px,
+    var(--meta-concrete-mid) 9px 12px,
+    var(--meta-ink) 12px 14px
+  );
+  background-size: 26px 14px;
+  background-position: 31px 7.25rem;
+  background-repeat: no-repeat;
+}
+
+/* Vertical Cast-Concrete Service Core Spine (Desktop & Tablet) */
+html[data-theme="metabolism"] main-container::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 4.75rem;
+  bottom: 5rem;
+  width: 22px;
+  box-sizing: border-box;
+  border-left: 2px solid var(--meta-ink);
+  border-right: 2px solid var(--meta-ink);
+  border-top: 3px solid var(--meta-ink);
+  border-bottom: 3px solid var(--meta-ink);
+  background-color: var(--meta-concrete-mid);
+  background-image:
+    radial-gradient(circle at 50% 24px, rgba(30, 34, 38, 0.38) 2px, transparent 2.5px),
+    radial-gradient(circle at 50% 72px, rgba(30, 34, 38, 0.38) 2px, transparent 2.5px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 47px,
+      rgba(30, 34, 38, 0.32) 47px 48px
+    );
+  background-size: 100% 96px, 100% 96px, 100% 48px;
+  box-shadow: 3px 0 0 rgba(30, 34, 38, 0.14);
+  pointer-events: none;
+}
+
+/* Master Header Capsule */
+html[data-theme="metabolism"] header {
+  position: relative;
+  text-align: left;
+  background: var(--meta-capsule-bg);
+  border: 3px solid var(--meta-ink);
+  border-radius: 6px;
+  box-shadow: 7px 7px 0 rgba(30, 34, 38, 0.24);
+  padding: 2.25rem 2.5rem;
+  margin: 0 0 2.75rem;
+}
+
+html[data-theme="metabolism"] h1 {
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 0.96;
+  color: var(--meta-ink);
+  padding-top: 0;
+  margin: 0 0 1rem;
+}
+
+html[data-theme="metabolism"] .profession {
+  display: inline-block;
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--meta-ink);
+  color: var(--meta-capsule-bg);
+  border-left: 6px solid var(--meta-vermilion);
+  padding: 0.45rem 1.15rem;
+  margin: 0;
+}
+
+html[data-theme="metabolism"] address {
+  font-family: "M PLUS 1 Code", monospace;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--meta-steel);
+  margin-top: 0.85rem;
+}
+
+/* Modular Section Capsules */
+html[data-theme="metabolism"] section,
+html[data-theme="metabolism"] section.about {
+  max-width: none;
+  position: relative;
+  background: var(--meta-capsule-bg);
+  border: 3px solid var(--meta-ink);
+  border-radius: 6px;
+  box-shadow: 7px 7px 0 rgba(30, 34, 38, 0.24);
+  padding: 2.25rem 2.5rem;
+  margin: 0 0 2.75rem;
+}
+
+html[data-theme="metabolism"] section:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Steel Coupling Lug Locking Each Section Capsule into Core Spine */
+html[data-theme="metabolism"] section::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 2.85rem;
+  width: 26px;
+  height: 16px;
+  box-sizing: border-box;
+  border-top: 2px solid var(--meta-ink);
+  border-bottom: 2px solid var(--meta-ink);
+  background-color: var(--meta-concrete-mid);
+  background-image: radial-gradient(circle at 12px 50%, var(--meta-vermilion) 3.5px, var(--meta-ink) 3.5px 4.5px, transparent 4.8px);
+  pointer-events: none;
+}
+
+html[data-theme="metabolism"] section h2 {
+  counter-increment: meta-section;
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--meta-ink);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px solid var(--meta-ink);
+  padding-bottom: 1rem;
+  margin: 0 0 1.75rem;
+}
+
+/* Circular Nakagin Porthole Module Badge */
+html[data-theme="metabolism"] section h2::before {
+  content: "0" counter(meta-section);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid var(--meta-ink);
+  box-shadow:
+    inset 0 0 0 3px var(--meta-capsule-bg),
+    inset 0 0 0 5px var(--meta-ink);
+  background: var(--meta-ink);
+  color: var(--meta-capsule-bg);
+  font-family: "M PLUS 1 Code", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+html[data-theme="metabolism"] section:nth-of-type(2) h2::before {
+  background: var(--meta-teal);
+}
+
+html[data-theme="metabolism"] section:nth-of-type(3) h2::before {
+  background: var(--meta-vermilion-aa);
+}
+
+html[data-theme="metabolism"] section:nth-of-type(4) h2::before {
+  background: var(--meta-ink);
+}
+
+/* About & Sub-Capsule Grid */
+html[data-theme="metabolism"] section.about > p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0 0 2rem;
+}
+
+html[data-theme="metabolism"] .three-col-grid {
+  gap: 1.25rem;
+}
+
+html[data-theme="metabolism"] .three-col-grid > div {
+  background: var(--meta-capsule-inset);
+  border: 2px solid var(--meta-ink);
+  border-radius: 6px;
+  padding: 1.35rem 1.25rem;
+}
+
+html[data-theme="metabolism"] .three-col-grid > div:nth-child(1) {
+  border-top: 6px solid var(--meta-vermilion);
+}
+
+html[data-theme="metabolism"] .three-col-grid > div:nth-child(2) {
+  border-top: 6px solid var(--meta-teal);
+}
+
+html[data-theme="metabolism"] .three-col-grid > div:nth-child(3) {
+  border-top: 6px solid var(--meta-ochre);
+}
+
+html[data-theme="metabolism"] .three-col-grid > div > p {
+  font-family: "M PLUS 1 Code", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--meta-ink);
+  border-bottom: 2px solid var(--meta-ink);
+  padding-bottom: 0.65rem;
+  margin: 0 0 0.9rem;
+}
+
+html[data-theme="metabolism"] .three-col-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+html[data-theme="metabolism"] .three-col-grid li {
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.48;
+  padding: 0.28rem 0;
+}
+
+html[data-theme="metabolism"] .three-col-grid li:not(:has(i))::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--meta-vermilion-aa);
+  border-radius: 50%;
+  margin-right: 0.55rem;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+html[data-theme="metabolism"] .three-col-grid li i {
+  color: var(--meta-teal);
+  margin-right: 0.35rem;
+}
+
+/* Work Experience Modules */
+html[data-theme="metabolism"] section:nth-of-type(2) > div {
+  background: var(--meta-capsule-inset);
+  border: 2px solid var(--meta-ink);
+  border-left: 6px solid var(--meta-ink);
+  border-radius: 6px;
+  padding: 1.5rem 1.75rem;
+}
+
+html[data-theme="metabolism"] hr {
+  border: none;
+  height: 14px;
+  margin: 1.25rem 0;
+  background:
+    linear-gradient(
+      to right,
+      transparent 0 12%,
+      var(--meta-ink) 12% 14%,
+      transparent 14% 48%,
+      var(--meta-vermilion) 48% 52%,
+      transparent 52% 86%,
+      var(--meta-ink) 86% 88%,
+      transparent 88% 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 6px,
+      rgba(30, 34, 38, 0.3) 6px 8px,
+      transparent 8px
+    );
+}
+
+html[data-theme="metabolism"] h3 {
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  color: var(--meta-ink);
+  margin: 0 0 0.35rem;
+}
+
+html[data-theme="metabolism"] section:nth-of-type(2) > div > p {
+  font-size: 0.98rem;
+  line-height: 1.62;
+}
+
+html[data-theme="metabolism"] section:nth-of-type(2) > div > h3 + p {
+  font-family: "M PLUS 1 Code", monospace;
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--meta-vermilion-aa);
+  margin: 0 0 0.25rem;
+}
+
+html[data-theme="metabolism"] section:nth-of-type(2) > div > h3 + p + p {
+  font-family: "M PLUS 1 Code", monospace;
+  font-size: 0.8rem;
+  color: var(--meta-steel);
+  margin: 0 0 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(30, 34, 38, 0.28);
+}
+
+html[data-theme="metabolism"] section:nth-of-type(2) i {
+  color: var(--meta-ink);
+  margin-right: 0.35rem;
+}
+
+/* Other Activities & Photography */
+html[data-theme="metabolism"] section:nth-of-type(3) h3 {
+  margin: 0 0 1rem;
+}
+
+html[data-theme="metabolism"] section:nth-of-type(3) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+html[data-theme="metabolism"] section:nth-of-type(3) ul a {
+  display: inline-block;
+  background: var(--meta-ink);
+  color: var(--meta-capsule-bg);
+  border: 2px solid var(--meta-ink);
+  border-left: 6px solid var(--meta-vermilion);
+  border-radius: 4px;
+  font-family: "M PLUS 1 Code", monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.6rem 1.25rem;
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+html[data-theme="metabolism"] section:nth-of-type(3) ul a:hover,
+html[data-theme="metabolism"] section:nth-of-type(3) ul a:focus-visible {
+  background: var(--meta-vermilion-aa);
+  border-color: var(--meta-ink);
+  color: var(--meta-capsule-bg);
+  padding: 0.6rem 1.25rem;
+}
+
+html[data-theme="metabolism"] .flickr-gallery a.flickr-photo,
+html[data-theme="metabolism"] .flickr-gallery a.flickr-photo:visited,
+html[data-theme="metabolism"] .flickr-gallery a.flickr-photo:active {
+  background: var(--meta-capsule-bg);
+  border: 3px solid var(--meta-ink);
+  border-radius: 5px;
+  padding: 6px;
+  box-shadow: 4px 4px 0 rgba(30, 34, 38, 0.22);
+  color: var(--meta-ink);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+html[data-theme="metabolism"] .flickr-gallery a.flickr-photo:hover,
+html[data-theme="metabolism"] .flickr-gallery a.flickr-photo:focus-visible {
+  background: var(--meta-capsule-bg);
+  border: 3px solid var(--meta-vermilion);
+  border-radius: 5px;
+  padding: 6px;
+  color: var(--meta-ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(30, 34, 38, 0.28);
+}
+
+/* Contact */
+html[data-theme="metabolism"] section:nth-of-type(4) p {
+  font-size: 1.06rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Inline Links */
+html[data-theme="metabolism"] a {
+  color: var(--meta-teal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+html[data-theme="metabolism"] a:hover,
+html[data-theme="metabolism"] a:focus-visible {
+  background: var(--meta-ink);
+  color: var(--meta-capsule-bg);
+  text-decoration: none;
+  outline: none;
+  padding: 1px 4px;
+}
+
+/* Theme Selector Control Unit */
+html[data-theme="metabolism"] .theme-selector {
+  background: var(--meta-capsule-bg);
+  border: 2px solid var(--meta-ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 rgba(30, 34, 38, 0.24);
+  padding: 0.4rem 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 100;
+}
+
+html[data-theme="metabolism"] .theme-stripe-indicator {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--meta-ink);
+  background: radial-gradient(circle, var(--meta-teal) 0 48%, var(--meta-capsule-bg) 48% 100%);
+  box-shadow: 0 0 0 1px var(--meta-vermilion);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+html[data-theme="metabolism"] .theme-selector label {
+  font-family: "M PLUS 1 Code", monospace;
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--meta-ink);
+}
+
+html[data-theme="metabolism"] select {
+  font-family: "M PLUS 1 Code", monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  background: var(--meta-capsule-inset);
+  color: var(--meta-ink);
+  border: 2px solid var(--meta-ink);
+  border-radius: 2px;
+  padding: 0.25rem 0.45rem;
+  cursor: pointer;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="metabolism"] main-container {
+    padding: 5rem 0.9rem 3rem;
+    background-image: none;
+  }
+
+  html[data-theme="metabolism"] main-container::before,
+  html[data-theme="metabolism"] section::before {
+    display: none;
+  }
+
+  html[data-theme="metabolism"] header {
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 5px 5px 0 rgba(30, 34, 38, 0.24);
+  }
+
+  html[data-theme="metabolism"] h1 {
+    padding-top: 0;
+  }
+
+  html[data-theme="metabolism"] section,
+  html[data-theme="metabolism"] section.about {
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 5px 5px 0 rgba(30, 34, 38, 0.24);
+  }
+
+  html[data-theme="metabolism"] section h2 {
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  html[data-theme="metabolism"] section h2::before {
+    width: 44px;
+    height: 44px;
+    font-size: 0.7rem;
+  }
+
+  html[data-theme="metabolism"] section:nth-of-type(2) > div {
+    padding: 1.15rem 1.1rem;
+  }
+
+  html[data-theme="metabolism"] .theme-selector {
+    right: 0.75rem;
+    top: 0.75rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  html[data-theme="metabolism"] select {
+    font-size: 0.72rem;
+    max-width: 100%;
+  }
+}

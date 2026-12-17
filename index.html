@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-theme="brutalist">
   <head>
     <meta charset="utf-8" />
     <title>Sean Beck - Software Engineer person</title>
@@ -9,15 +9,37 @@
       name="description"
       content="Sean Beck is a software engineer and designer based in Somerville, MA, specializing in modern web development, frontend architecture, and design systems."
     />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) return;
+          if (t === 'rams') t = 'functionalist';
+          else if (t === 'aqua' || t === 'skeuemorphic') t = 'skeuomorphic';
+          var valid = [
+            'brutalist', 'supergraphics', 'suprematism', 'skeuomorphic',
+            'functionalist', 'swiss', 'constructivism', 'destijl',
+            'midcentury', 'opart', 'memphis', 'metabolism'
+          ];
+          if (valid.indexOf(t) !== -1) {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script type="module" src="main.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&family=Jost:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Oswald:wght@600;700&family=PT+Sans:wght@400;700&family=League+Spartan:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Oswald:wght@600;700&family=Righteous&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Righteous&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&family=Syncopate:wght@700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=M+PLUS+1+Code:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <script
@@ -35,6 +57,7 @@
     <link href="themes/midcentury.css" rel="stylesheet" />
     <link href="themes/opart.css" rel="stylesheet" />
     <link href="themes/memphis.css" rel="stylesheet" />
+    <link href="themes/metabolism.css" rel="stylesheet" />
 
     <!-- Favicon Suite: Bauhaus Blue Cool S -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
@@ -51,6 +74,9 @@
     <div class="swiss-grid-overlay" aria-hidden="true"></div>
     <div class="opart-canvas-container" aria-hidden="true">
       <canvas id="opartCanvas" class="opart-canvas"></canvas>
+    </div>
+    <div class="metabolism-canvas-container" aria-hidden="true">
+      <canvas id="metabolismCanvas" class="metabolism-canvas"></canvas>
     </div>
     <div class="suprematist-canvas-container" aria-hidden="true">
       <div class="sup-corner-square" title="The Black Square (0,10 Petrograd)"></div>
@@ -111,11 +137,13 @@
             <option value="midcentury">09 // mid-century modern (1950s)</option>
             <option value="opart">10 // op art (1960s)</option>
             <option value="memphis">11 // memphis group (1981)</option>
+            <option value="metabolism">12 // japanese metabolism (1960s)</option>
           </select>
         </div>
       </header>
 
-      <section class="about">
+      <main>
+        <section class="about">
         <h2>About Me</h2>
         <p>
           I am a freelance and professional software engineer and designer
@@ -539,6 +567,7 @@
           <a href="mailto:spcbeck@gmail.com">spcbeck@gmail.com</a>
         </p>
       </section>
+      </main>
     </main-container>
 
   </body>

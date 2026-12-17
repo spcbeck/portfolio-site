@@ -25,7 +25,7 @@ html[data-theme="constructivism"] body {
       transparent 18% 100%
     );
   color: var(--con-ink);
-  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-family: "PT Sans", sans-serif;
   margin: 0;
   padding: 0;
   overflow-x: hidden;
@@ -371,7 +371,7 @@ html[data-theme="constructivism"] .theme-selector label {
 }
 
 html[data-theme="constructivism"] select {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "PT Sans", sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   background: var(--con-bg);
